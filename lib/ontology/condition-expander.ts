@@ -4,13 +4,7 @@
  * for use in SQL retrieval queries.
  */
 
-import Anthropic from "@anthropic-ai/sdk";
-
-let _client: Anthropic | null = null;
-function getClient() {
-  if (!_client) _client = new Anthropic();
-  return _client;
-}
+import { llmComplete } from "@/lib/llm/client";
 
 export interface ConditionExpansion {
   original: string;
@@ -51,15 +45,16 @@ export async function expandCondition(
   if (cache.has(key)) return cache.get(key)!;
 
   try {
-    const message = await getClient().messages.create({
-      model: "claude-sonnet-4-6",
-      max_tokens: 512,
+    const text = await llmComplete({
       messages: [{ role: "user", content: EXPANSION_PROMPT(condition) }],
+      maxTokens: 512,
+      json: true,
     });
 
-    const text =
-      message.content[0].type === "text" ? message.content[0].text : "";
-    const parsed = JSON.parse(text) as Omit<ConditionExpansion, "original">;
+    // Extract the JSON object even if the model wraps it in prose/fences.
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error("No JSON in expansion response");
+    const parsed = JSON.parse(jsonMatch[0]) as Omit<ConditionExpansion, "original">;
 
     const result: ConditionExpansion = { original: condition, ...parsed };
     cache.set(key, result);

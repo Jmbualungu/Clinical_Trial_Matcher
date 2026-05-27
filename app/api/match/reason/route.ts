@@ -13,7 +13,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { reasonCandidate, type UserProfile } from "@/lib/matching/reasoning";
-import { parseEligibility } from "@/lib/parsers/eligibility-parser";
+import { parseEligibility, PARSER_VERSION } from "@/lib/parsers/eligibility-parser";
+import { upsertEligibilityStructured } from "@/lib/parsers/eligibility-cache";
 import type { RetrievalCandidate } from "@/lib/matching/retrieval";
 import type { TrialMatchResult } from "@/lib/schema/ctml";
 
@@ -53,14 +54,19 @@ export async function POST(req: NextRequest) {
     const results: TrialMatchResult[] = [];
 
     for (const candidate of candidates) {
-      // 1. Load pre-parsed CTML if available, otherwise parse on-the-fly
+      // 1. Load pre-parsed CTML if available, otherwise parse on-the-fly.
+      //    A cached row only counts as a hit if it was produced by the current
+      //    parser version — stale rows are re-parsed and overwritten below.
       const { data: structured } = await supabase
         .from("trial_eligibility_structured")
-        .select("ctml_json")
+        .select("ctml_json, parser_version")
         .eq("nct_id", candidate.nct_id)
         .single();
 
-      let ctml = structured?.ctml_json;
+      let ctml =
+        structured?.parser_version === PARSER_VERSION
+          ? structured.ctml_json
+          : undefined;
 
       if (!ctml) {
         // Parse on-the-fly from raw text
@@ -79,6 +85,20 @@ export async function POST(req: NextRequest) {
             sex: raw.sex,
             accepts_healthy_volunteers: raw.accepts_healthy_volunteers,
           });
+
+          // Write back to the cache so this trial is never re-parsed on a later
+          // request. Best-effort: a cache-write failure must not break the match.
+          // Don't cache failed parses — leave them for a future retry.
+          if (ctml.parse_confidence !== "failed") {
+            try {
+              await upsertEligibilityStructured(supabase, ctml);
+            } catch (cacheErr) {
+              console.warn(
+                `[/api/match/reason] cache write-back failed for ${candidate.nct_id}:`,
+                (cacheErr as Error).message
+              );
+            }
+          }
         }
       }
 

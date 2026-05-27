@@ -6,13 +6,7 @@
  * a TrialMatchResult per trial.
  */
 
-import Anthropic from "@anthropic-ai/sdk";
-
-let _client: Anthropic | null = null;
-function getClient() {
-  if (!_client) _client = new Anthropic();
-  return _client;
-}
+import { llmComplete } from "@/lib/llm/client";
 import type {
   CTMLDocument,
   CriterionMatchResult,
@@ -113,9 +107,7 @@ export async function reasonCandidate(
   profile: UserProfile
 ): Promise<Omit<TrialMatchResult, "user_id" | "created_at">> {
   try {
-    const message = await getClient().messages.create({
-      model: "claude-sonnet-4-6",
-      max_tokens: 4096,
+    const text = await llmComplete({
       messages: [
         {
           role: "user",
@@ -127,10 +119,10 @@ export async function reasonCandidate(
           ),
         },
       ],
+      maxTokens: 4096,
+      json: true,
     });
 
-    const text =
-      message.content[0].type === "text" ? message.content[0].text : "";
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) throw new Error("No JSON in reasoning response");
 

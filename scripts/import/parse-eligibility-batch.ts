@@ -12,6 +12,7 @@ config({ path: resolve(process.cwd(), ".env.local") });
 
 import { createClient } from "@supabase/supabase-js";
 import { parseEligibility } from "@/lib/parsers/eligibility-parser";
+import { upsertEligibilityStructured } from "@/lib/parsers/eligibility-cache";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -65,22 +66,13 @@ async function run() {
         accepts_healthy_volunteers: row.accepts_healthy_volunteers,
       });
 
-      const { error: insertError } = await supabase
-        .from("trial_eligibility_structured")
-        .upsert({
-          nct_id: ctml.nct_id,
-          ctml_json: ctml,
-          parser_version: ctml.parser_version,
-          parse_confidence: ctml.parse_confidence,
-          parsed_at: ctml.parsed_at,
-        });
-
-      if (insertError) {
-        console.error(`  ${row.nct_id} DB error:`, insertError.message);
-        failed++;
-      } else {
+      try {
+        await upsertEligibilityStructured(supabase, ctml);
         console.log(`  ✓ ${row.nct_id} [${ctml.parse_confidence}]`);
         succeeded++;
+      } catch (dbErr) {
+        console.error(`  ${row.nct_id} DB error:`, (dbErr as Error).message);
+        failed++;
       }
     } catch (err) {
       console.error(`  ✗ ${row.nct_id}:`, (err as Error).message);

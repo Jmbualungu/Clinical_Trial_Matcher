@@ -6,7 +6,7 @@
  * cohort hierarchy.
  */
 
-import Anthropic from "@anthropic-ai/sdk";
+import { llmComplete } from "@/lib/llm/client";
 import type {
   CTMLDocument,
   Criterion,
@@ -14,13 +14,7 @@ import type {
   ParseConfidence,
 } from "@/lib/schema/ctml";
 
-let _client: Anthropic | null = null;
-function getClient() {
-  if (!_client) _client = new Anthropic();
-  return _client;
-}
-
-const PARSER_VERSION = "1.0.0";
+export const PARSER_VERSION = "1.0.0";
 
 const PARSE_PROMPT = (
   nct_id: string,
@@ -146,19 +140,16 @@ export async function parseEligibility(params: {
 
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const message = await getClient().messages.create({
-        model: "claude-sonnet-4-6",
-        max_tokens: 4096,
+      const text = await llmComplete({
         messages: [
           {
             role: "user",
             content: PARSE_PROMPT(nct_id, truncated, min_age, max_age, sex),
           },
         ],
+        maxTokens: 4096,
+        json: true,
       });
-
-      const text =
-        message.content[0].type === "text" ? message.content[0].text : "";
 
       // Extract JSON from response (strip any markdown fences)
       const jsonMatch = text.match(/\{[\s\S]*\}/);
