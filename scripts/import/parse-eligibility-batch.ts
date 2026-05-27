@@ -29,16 +29,26 @@ async function run() {
 
   console.log(`Parsing up to ${limit} eligibility records...`);
 
+  // Determine which nct_ids are already parsed. PostgREST does not support a
+  // subquery inside `in`, so fetch the parsed ids and exclude them explicitly.
+  const { data: parsedRows, error: parsedErr } = await supabase
+    .from("trial_eligibility_structured")
+    .select("nct_id");
+  if (parsedErr) {
+    console.error("Failed to fetch parsed ids:", parsedErr.message);
+    process.exit(1);
+  }
+  const parsedIds = (parsedRows ?? []).map((r) => r.nct_id);
+
   // Fetch unprocessed raw records
-  const { data: rawRecords, error } = await supabase
+  let query = supabase
     .from("trial_eligibility_raw")
     .select("nct_id, raw_criteria_text, min_age, max_age, sex, accepts_healthy_volunteers")
-    .not(
-      "nct_id",
-      "in",
-      `(SELECT nct_id FROM trial_eligibility_structured)`
-    )
     .limit(limit);
+  if (parsedIds.length > 0) {
+    query = query.not("nct_id", "in", `(${parsedIds.join(",")})`);
+  }
+  const { data: rawRecords, error } = await query;
 
   if (error) {
     console.error("Failed to fetch raw records:", error.message);
