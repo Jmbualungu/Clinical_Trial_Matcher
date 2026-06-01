@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# MCP config — contains project refs and potentially secrets. Keep .mcp.json.example committed instead.
+.mcp.json
+
 # vercel
 .vercel
 

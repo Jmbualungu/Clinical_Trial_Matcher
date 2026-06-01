@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,9 +14,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { emitMatcherEvent, isEmbedModeFromWindow } from "@/lib/embed/events";
 
 export default function ClinicianMatchPage() {
   const router = useRouter();
+  const [embedded, setEmbedded] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState({
@@ -27,6 +30,11 @@ export default function ClinicianMatchPage() {
     medications: "",
     additional_notes: "",
   });
+
+  useEffect(() => {
+    setEmbedded(isEmbedModeFromWindow());
+    emitMatcherEvent("started", { mode: "clinician" });
+  }, []);
 
   function update(field: keyof typeof form, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
@@ -58,15 +66,23 @@ export default function ClinicianMatchPage() {
       if (!res.ok) { const d = await res.json(); setError(d.error ?? "Server error"); return; }
 
       const data = await res.json();
+      emitMatcherEvent("submitted", {
+        mode: "clinician",
+        payload: { candidate_count: data?.candidates?.length ?? 0 },
+      });
       sessionStorage.setItem("clinicianMatchResults", JSON.stringify(data));
       sessionStorage.setItem("clinicianMatchProfile", JSON.stringify({
         ...body,
         medications: form.medications ? form.medications.split(",").map((m) => m.trim()) : [],
         additional_notes: form.additional_notes,
       }));
-      router.push("/clinician/match/results");
+      const resultsHref = embedded
+        ? "/clinician/match/results?embed=1"
+        : "/clinician/match/results";
+      router.push(resultsHref);
     } catch {
       setError("Unable to reach server.");
+      emitMatcherEvent("error", { mode: "clinician", payload: { stage: "network" } });
     } finally {
       setLoading(false);
     }
@@ -74,12 +90,14 @@ export default function ClinicianMatchPage() {
 
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col">
-      <nav className="border-b border-gray-100 bg-white px-6 py-4 flex items-center justify-between">
-        <a href="/" className="font-semibold text-gray-900">ClinicalMatchMate</a>
-        <span className="text-xs font-medium text-blue-700 bg-blue-50 border border-blue-100 rounded px-2 py-1">
-          Clinician Mode
-        </span>
-      </nav>
+      {!embedded && (
+        <nav className="border-b border-gray-100 bg-white px-6 py-4 flex items-center justify-between">
+          <Link href="/" className="font-semibold text-gray-900">ClinicalMatchMate</Link>
+          <span className="text-xs font-medium text-blue-700 bg-blue-50 border border-blue-100 rounded px-2 py-1">
+            Clinician Mode
+          </span>
+        </nav>
+      )}
 
       <div className="flex-1 flex items-start justify-center px-4 py-10">
         <div className="w-full max-w-lg space-y-6">
@@ -148,7 +166,10 @@ export default function ClinicianMatchPage() {
             </div>
 
             {error && (
-              <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded px-3 py-2">
+              <p
+                role="alert"
+                className="text-sm text-red-600 bg-red-50 border border-red-100 rounded px-3 py-2"
+              >
                 {error}
               </p>
             )}
@@ -158,6 +179,12 @@ export default function ClinicianMatchPage() {
               {loading ? "Searching…" : "Search trials"}
             </Button>
           </div>
+
+          <p className="text-xs text-center text-gray-400 leading-relaxed">
+            Plain-language prescreening for review by the study team. Final eligibility
+            determinations are made by the study team. AI-assisted prescreening supports —
+            does not replace — professional judgment.
+          </p>
         </div>
       </div>
     </main>

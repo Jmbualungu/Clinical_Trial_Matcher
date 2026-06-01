@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ProgressStepper } from "@/components/intake/ProgressStepper";
+import { emitMatcherEvent, isEmbedModeFromWindow } from "@/lib/embed/events";
 
 const STEPS = ["Condition", "About you", "Location"];
 
@@ -26,6 +28,7 @@ interface FormData {
 
 export default function MatchPage() {
   const router = useRouter();
+  const [embedded, setEmbedded] = useState(false);
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -36,6 +39,11 @@ export default function MatchPage() {
     city: "",
     state: "",
   });
+
+  useEffect(() => {
+    setEmbedded(isEmbedModeFromWindow());
+    emitMatcherEvent("started", { mode: "patient" });
+  }, []);
 
   function update(field: keyof FormData, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
@@ -81,12 +89,18 @@ export default function MatchPage() {
       }
 
       const data = await res.json();
+      emitMatcherEvent("submitted", {
+        mode: "patient",
+        payload: { candidate_count: data?.candidates?.length ?? 0 },
+      });
       // Store results in sessionStorage and navigate to results page
       sessionStorage.setItem("matchResults", JSON.stringify(data));
       sessionStorage.setItem("matchProfile", JSON.stringify(body));
-      router.push("/match/results");
+      const resultsHref = embedded ? "/match/results?embed=1" : "/match/results";
+      router.push(resultsHref);
     } catch {
       setError("Unable to reach the server. Please check your connection.");
+      emitMatcherEvent("error", { mode: "patient", payload: { stage: "network" } });
     } finally {
       setLoading(false);
     }
@@ -94,9 +108,11 @@ export default function MatchPage() {
 
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col">
-      <nav className="border-b border-gray-100 bg-white px-6 py-4">
-        <a href="/" className="font-semibold text-gray-900">ClinicalMatchMate</a>
-      </nav>
+      {!embedded && (
+        <nav className="border-b border-gray-100 bg-white px-6 py-4">
+          <Link href="/" className="font-semibold text-gray-900">ClinicalMatchMate</Link>
+        </nav>
+      )}
 
       <div className="flex-1 flex items-start justify-center px-4 py-12">
         <div className="w-full max-w-md space-y-6">
@@ -205,7 +221,10 @@ export default function MatchPage() {
             )}
 
             {error && (
-              <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded px-3 py-2">
+              <p
+                role="alert"
+                className="text-sm text-red-600 bg-red-50 border border-red-100 rounded px-3 py-2"
+              >
                 {error}
               </p>
             )}

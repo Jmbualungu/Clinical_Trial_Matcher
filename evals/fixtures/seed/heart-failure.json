@@ -1,0 +1,3958 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06447467",
+          "orgStudyIdInfo": {
+            "id": "Soh-Med-24-05-13MS"
+          },
+          "organization": {
+            "fullName": "Sohag University",
+            "class": "OTHER"
+          },
+          "briefTitle": "Short Term Outcome of Acute Heart Failure in Diabetic and Non Diabetic Patients",
+          "officialTitle": "Short Term Outcome of Acute Heart Failure in Diabetic and Non Diabetic Patients"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2024-06",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2024-06-01",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2024-12-01",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2024-12-01",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2024-06-03",
+          "studyFirstSubmitQcDate": "2024-06-03",
+          "studyFirstPostDateStruct": {
+            "date": "2024-06-07",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2024-06-17",
+          "lastUpdatePostDateStruct": {
+            "date": "2024-06-20",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "PRINCIPAL_INVESTIGATOR",
+            "investigatorFullName": "Mena Monir Thabet",
+            "investigatorTitle": "Resident at Internal medicine departement Sohag Universirty Hospital",
+            "investigatorAffiliation": "Sohag University"
+          },
+          "leadSponsor": {
+            "name": "Sohag University",
+            "class": "OTHER"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "Around 26 million people suffer from heart failure (HF) globally, and the prevalence is increasing with an increasing longevity, prevalence of risk factors, and improved survival in patients with cardiovascular diseases In Egypt, HF is the primary cause of hospitalization among patients aged \\> 65 years . Hospitalization for HF is associated with a high mortality and rate of re-hospitalization . Around 75% patients with HF have ≥ 1 comorbidity, and these comorbidities make overall clinical outcomes worse . In a recent meta-analysis, patients with diabetes mellitus (DM) were suggested to have a two-fold increase in the risk of HF . DM is present in \\~ 35% patients hospitalized with acute HF . Multiple factors such as ischemia, hypertension, and extracellular fluid volume expansion are involved in the pathogenesis of HF in DM.",
+          "detailedDescription": "The prevalence of both heart failure (HF) and diabetes has increased over the last decades and is expected to do so in the upcoming decades . Therefore, the presence of diabetes in patients with HF is also likely to increase and this is anticipated to become a major health concern. The actual prevalence of diabetes in patients with acute HF in different registries has varied but may be as high as 45% . Because the structure and function of the heart is directly influenced by the presence of diabetes, diabetes is to be considered to represent more than just a co morbid condition in HF .\n\nDiabetes has been shown to be an independent risk factor for the development of HF . Moreover, this risk has been shown to be age and sex dependent. Compared with patients without diabetes, the presence of diabetes doubles the risk of HF in men, and the risk of developing HF in women may be as much as four times higher . These associations may even be stronger in younger patients. Furthermore, the presence of diabetes has been associated with a longer duration of hospitalization and higher rates of rehospitalization among patients with acute HF. Importantly, in patients with HF, it has been established that the presence of diabetes is not only associated with an increased cardiovascular morbidity but also with an increased mortality"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Acute Heart Failure",
+            "Diabetes Mellitus"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "patientRegistry": false,
+          "designInfo": {
+            "observationalModel": "COHORT",
+            "timePerspective": "PROSPECTIVE"
+          },
+          "enrollmentInfo": {
+            "count": 100,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Diabetic patients",
+              "description": "Diabetic patients",
+              "interventionNames": [
+                "Diagnostic Test: pro BNP"
+              ]
+            },
+            {
+              "label": "Non Diabetic patients",
+              "description": "Non Diabetic patients",
+              "interventionNames": [
+                "Diagnostic Test: pro BNP"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "DIAGNOSTIC_TEST",
+              "name": "pro BNP",
+              "description": "Test is mainly used to help diagnose or rule out heart failure in a person who is having symptoms",
+              "armGroupLabels": [
+                "Diabetic patients",
+                "Non Diabetic patients"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Pro BNP level",
+              "description": "A pro BNP test is mainly used to help diagnose or rule out heart failure in a person who is having symptoms",
+              "timeFrame": "6 months"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Aged 18 years old or older .\n* Admitted to the Coronary Care Unit with acute HF.\n* Patients with new onset heart failure.\n* Decompensated chronic HF.\n\nExclusion Criteria:\n\n* Aged under 18 years old.\n* Patients with chronic HF",
+          "healthyVolunteers": true,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ],
+          "studyPopulation": "* Aged 18 years old or older .\n* Admitted to the Coronary Care Unit with acute HF.\n* Patients with new onset heart failure.\n* Decompensated chronic HF.",
+          "samplingMethod": "NON_PROBABILITY_SAMPLE"
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Mina M Thabet, Resident",
+              "role": "CONTACT",
+              "phone": "01018318271",
+              "email": "menamonir@med.sohag.edu.eg"
+            },
+            {
+              "name": "Ali T Ali, Professor",
+              "role": "CONTACT"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Magdy M Amin, Professor",
+              "affiliation": "Sohag University",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "Sohag University Hospital",
+              "status": "RECRUITING",
+              "city": "Sohag",
+              "country": "Egypt",
+              "contacts": [
+                {
+                  "name": "Magdy M Amin, Professor",
+                  "role": "CONTACT"
+                }
+              ],
+              "geoPoint": {
+                "lat": 26.55695,
+                "lon": 31.69478
+              }
+            }
+          ]
+        },
+        "referencesModule": {
+          "references": [
+            {
+              "pmid": "21060326",
+              "type": "BACKGROUND",
+              "citation": "Bui AL, Horwich TB, Fonarow GC. Epidemiology and risk profile of heart failure. Nat Rev Cardiol. 2011 Jan;8(1):30-41. doi: 10.1038/nrcardio.2010.165. Epub 2010 Nov 9."
+            },
+            {
+              "pmid": "19896746",
+              "type": "BACKGROUND",
+              "citation": "Shaw JE, Sicree RA, Zimmet PZ. Global estimates of the prevalence of diabetes for 2010 and 2030. Diabetes Res Clin Pract. 2010 Jan;87(1):4-14. doi: 10.1016/j.diabres.2009.10.007. Epub 2009 Nov 6."
+            },
+            {
+              "pmid": "24491689",
+              "type": "BACKGROUND",
+              "citation": "Ambrosy AP, Fonarow GC, Butler J, Chioncel O, Greene SJ, Vaduganathan M, Nodari S, Lam CSP, Sato N, Shah AN, Gheorghiade M. The global health and economic burden of hospitalizations for heart failure: lessons learned from hospitalized heart failure registries. J Am Coll Cardiol. 2014 Apr 1;63(12):1123-1133. doi: 10.1016/j.jacc.2013.11.053. Epub 2014 Feb 5."
+            },
+            {
+              "pmid": "19797329",
+              "type": "BACKGROUND",
+              "citation": "Cook SA, Varela-Carver A, Mongillo M, Kleinert C, Khan MT, Leccisotti L, Strickland N, Matsui T, Das S, Rosenzweig A, Punjabi P, Camici PG. Abnormal myocardial insulin signalling in type 2 diabetes and left-ventricular dysfunction. Eur Heart J. 2010 Jan;31(1):100-11. doi: 10.1093/eurheartj/ehp396. Epub 2009 Oct 1."
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "UNDECIDED"
+        }
+      },
+      "annotationSection": {
+        "annotationModule": {
+          "unpostedAnnotation": {
+            "unpostedResponsibleParty": "Mena Monir Thabet, Resident at Internal medicine departement Sohag Universirty Hospital, Sohag University",
+            "unpostedEvents": [
+              {
+                "type": "RELEASE",
+                "date": "2025-01-14"
+              },
+              {
+                "type": "RESET",
+                "date": "2025-02-06"
+              }
+            ]
+          }
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11",
+          "submissionTracking": {
+            "estimatedResultsFirstSubmitDate": "2025-01-14",
+            "submissionInfos": [
+              {
+                "releaseDate": "2025-01-14",
+                "resetDate": "2025-02-06"
+              }
+            ]
+          }
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D003920",
+              "term": "Diabetes Mellitus"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D044882",
+              "term": "Glucose Metabolism Disorders"
+            },
+            {
+              "id": "D008659",
+              "term": "Metabolic Diseases"
+            },
+            {
+              "id": "D009750",
+              "term": "Nutritional and Metabolic Diseases"
+            },
+            {
+              "id": "D004700",
+              "term": "Endocrine System Diseases"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06342492",
+          "orgStudyIdInfo": {
+            "id": "KCHRRF_CS Lead Failure_0025"
+          },
+          "organization": {
+            "fullName": "Kansas City Heart Rhythm Research Foundation",
+            "class": "OTHER"
+          },
+          "briefTitle": "Conduction System Vs Surgical Left Ventricular Epicardial Pacing For Coronary Sinus Lead Failure",
+          "officialTitle": "Conduction System Vs Surgical Left Ventricular Epicardial Pacing For Coronary Sinus Lead Failure"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2024-10",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2023-11-07",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2024-11",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2024-12",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2024-02-06",
+          "studyFirstSubmitQcDate": "2024-04-01",
+          "studyFirstPostDateStruct": {
+            "date": "2024-04-02",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2024-10-25",
+          "lastUpdatePostDateStruct": {
+            "date": "2024-10-28",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "Kansas City Heart Rhythm Research Foundation",
+            "class": "OTHER"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "This a single-center, retrospective, observational study of patients that undergo coronary sinus(CS) lead revision, comparing epicardial lead placement to coronary sinus pacing(CSP) in those that had lead failure.",
+          "detailedDescription": "Cardiac resynchronization therapy with defibrillator(CRT-D) improves quality of life, functionality, and even mortality for select patients with severe heart failure with reduced ejection fraction (HFrEF). It traditionally consists of three leads placed endovascularly into the right atrium, right ventricle, and left ventricle (LV) \\[typically placed into the CS\\], known as biventricular pacing resynchronization (BVP-CRT), respectively, from which electrical stimulation enables improved cardiac synchrony. Nonetheless, the placement of a CRT-D is not without risks. Lead-related complication is high and CRT-D implantation fails in up to 30% of patients due to lead placement alone.\n\nEpicardial lead placement and CSP have been deemed viable alternatives to CRT-D. It has even been shown to be options in patients that fail conventional BVP-CRT. This is primarily due to increased accuracy, decreased complications, and even durability. However, guidelines for decision between a transthoracic approach and CSP is unclear, even more so after lead failure. Instead, this decision is currently individualized to the patient. There is a lack of prospective and head-to-head data between the two, and this study is aimed to compare transthoracic LV epicardial lead placement and CSP in patients with lead failure after BVP-CRT."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Heart Failure With Reduced Ejection Fraction"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "patientRegistry": false,
+          "designInfo": {
+            "observationalModel": "COHORT",
+            "timePerspective": "RETROSPECTIVE"
+          },
+          "enrollmentInfo": {
+            "count": 100,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Conduction System Pacing",
+              "description": "Subjects who had lead placement via conduction system pacing approach",
+              "interventionNames": [
+                "Other: Coronary Sinus Lead Revision"
+              ]
+            },
+            {
+              "label": "Epicardial Lead Placement",
+              "description": "Subjects who had lead placement via transthoracic, epicardial approach",
+              "interventionNames": [
+                "Other: Coronary Sinus Lead Revision"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "OTHER",
+              "name": "Coronary Sinus Lead Revision",
+              "description": "Coronary Sinus Lead Revision",
+              "armGroupLabels": [
+                "Conduction System Pacing",
+                "Epicardial Lead Placement"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Need for lead revision",
+              "description": "Compare the need for lead revision between conduction system pacing (CSP) and transthoracic left ventricular (LV) epicardial pacing approach",
+              "timeFrame": "Procedure Day"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "Electrocardiography characteristics - QRS Interval",
+              "description": "Compare electrocardiography characteristics - QRS Interval measured in seconds between conduction system pacing (CSP) and transthoracic left ventricular (LV) epicardial pacing approach",
+              "timeFrame": "Procedure Day"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* All patients older than 18 years of age\n* Patients with HFrEF that underwent BVP-CRT\n* Experienced CS lead failure, whether initial or recurrent, subsequently replaced with transthoracic epicardial lead placement or CSP\n* Underwent Medtronic, Boston Scientific, or Abbott lead placement\n\nExclusion Criteria:\n\n* Patients younger than 18 years of age\n* Transthoracic epicardial lead placement or CSP performed as the initial approach or for other reasons than lead replacement\n* Those for which CRT no longer provides symptom relief or mortality benefit.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ],
+          "studyPopulation": "Adults who underwent CS lead revision, comparing epicardial lead placement to CSP in those that had lead failure.",
+          "samplingMethod": "PROBABILITY_SAMPLE"
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Donita Atkins",
+              "role": "CONTACT",
+              "phone": "816-651-1969",
+              "email": "datkins@kchrf.com"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Naga Venkata K. Pothineni",
+              "affiliation": "Kansas City Heart Rhythm Institute",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "Kansas City Heart Rhythm Institute",
+              "status": "RECRUITING",
+              "city": "Overland Park",
+              "state": "Kansas",
+              "zip": "66211",
+              "country": "United States",
+              "contacts": [
+                {
+                  "name": "Donita Atkins",
+                  "role": "CONTACT",
+                  "phone": "816-651-1969",
+                  "email": "Datkins@kchrf.com"
+                },
+                {
+                  "name": "Naga Venkata K. Pothineni, MD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 38.98223,
+                "lon": -94.67079
+              }
+            }
+          ]
+        },
+        "referencesModule": {
+          "references": [
+            {
+              "pmid": "12063368",
+              "type": "BACKGROUND",
+              "citation": "Abraham WT, Fisher WG, Smith AL, Delurgio DB, Leon AR, Loh E, Kocovic DZ, Packer M, Clavell AL, Hayes DL, Ellestad M, Trupp RJ, Underwood J, Pickering F, Truex C, McAtee P, Messenger J; MIRACLE Study Group. Multicenter InSync Randomized Clinical Evaluation. Cardiac resynchronization in chronic heart failure. N Engl J Med. 2002 Jun 13;346(24):1845-53. doi: 10.1056/NEJMoa013168."
+            },
+            {
+              "pmid": "34495452",
+              "type": "BACKGROUND",
+              "citation": "Butter C, Georgi C, Stockburger M. Optimal CRT Implantation-Where and How To Place the Left-Ventricular Lead? Curr Heart Fail Rep. 2021 Oct;18(5):329-344. doi: 10.1007/s11897-021-00528-9. Epub 2021 Sep 8."
+            },
+            {
+              "pmid": "27371720",
+              "type": "BACKGROUND",
+              "citation": "Daubert C, Behar N, Martins RP, Mabo P, Leclercq C. Avoiding non-responders to cardiac resynchronization therapy: a practical guide. Eur Heart J. 2017 May 14;38(19):1463-1472. doi: 10.1093/eurheartj/ehw270."
+            },
+            {
+              "pmid": "36072440",
+              "type": "BACKGROUND",
+              "citation": "Pothineni NVK, Gondi S, Cherian T, Kovelamudi S, Schaller RD, Lakkireddy D, Gopinathannair R, Deshmukh A. Complications of Cardiac Resynchronization Therapy: Comparison of Safety Outcomes from Real-world Studies and Clinical Trials. J Innov Card Rhythm Manag. 2022 Aug 15;13(8):5121-5125. doi: 10.19102/icrm.2022.130805. eCollection 2022 Aug."
+            },
+            {
+              "pmid": "11559679",
+              "type": "BACKGROUND",
+              "citation": "Alonso C, Leclercq C, d'Allonnes FR, Pavin D, Victor F, Mabo P, Daubert JC. Six year experience of transvenous left ventricular lead implantation for permanent biventricular pacing in patients with advanced heart failure: technical aspects. Heart. 2001 Oct;86(4):405-10. doi: 10.1136/heart.86.4.405."
+            },
+            {
+              "pmid": "23315159",
+              "type": "BACKGROUND",
+              "citation": "Ahsan SY, Saberwal B, Lambiase PD, Chaubey S, Segal OR, Gopalamurugan AB, McCready J, Rogers DP, Lowe MD, Chow AW. An 8-year single-centre experience of cardiac resynchronisation therapy: procedural success, early and late complications, and left ventricular lead performance. Europace. 2013 May;15(5):711-7. doi: 10.1093/europace/eus401. Epub 2013 Jan 12."
+            },
+            {
+              "pmid": "15854930",
+              "type": "BACKGROUND",
+              "citation": "Navia JL, Atik FA, Grimm RA, Garcia M, Vega PR, Myhre U, Starling RC, Wilkoff BL, Martin D, Houghtaling PL, Blackstone EH, Cosgrove DM. Minimally invasive left ventricular epicardial lead placement: surgical techniques for heart failure resynchronization therapy. Ann Thorac Surg. 2005 May;79(5):1536-44; discussion 1536-44. doi: 10.1016/j.athoracsur.2004.10.041."
+            },
+            {
+              "pmid": "33936744",
+              "type": "BACKGROUND",
+              "citation": "Sharma PS, Vijayaraman P. Conduction System Pacing for Cardiac Resynchronisation. Arrhythm Electrophysiol Rev. 2021 Apr;10(1):51-58. doi: 10.15420/aer.2020.45."
+            },
+            {
+              "pmid": "34718539",
+              "type": "BACKGROUND",
+              "citation": "Chen X, Ye Y, Wang Z, Jin Q, Qiu Z, Wang J, Qin S, Bai J, Wang W, Liang Y, Chen H, Sheng X, Gao F, Zhao X, Fu G, Ellenbogen KA, Su Y, Ge J. Cardiac resynchronization therapy via left bundle branch pacing vs. optimized biventricular pacing with adaptive algorithm in heart failure with left bundle branch block: a prospective, multi-centre, observational study. Europace. 2022 May 3;24(5):807-816. doi: 10.1093/europace/euab249."
+            },
+            {
+              "pmid": "31633187",
+              "type": "BACKGROUND",
+              "citation": "Burger H, Pecha S, Hakmi S, Opalka B, Schoenburg M, Ziegelhoeffer T. Five-year follow-up of transvenous and epicardial left ventricular leads: experience with more than 1000 leads. Interact Cardiovasc Thorac Surg. 2020 Jan 1;30(1):74-80. doi: 10.1093/icvts/ivz239."
+            },
+            {
+              "pmid": "35621871",
+              "type": "BACKGROUND",
+              "citation": "Kim HR, Lim K, Park SJ, Park JS, Kim JY, Chung S, Jung DS, Park KM, On YK, Kim JS. Thoracoscopic Implantation of Epicardial Left Ventricular Lead for Cardiac Resynchronization Therapy. J Cardiovasc Dev Dis. 2022 May 16;9(5):160. doi: 10.3390/jcdd9050160."
+            },
+            {
+              "pmid": "32387225",
+              "type": "BACKGROUND",
+              "citation": "Wu S, Su L, Vijayaraman P, Zheng R, Cai M, Xu L, Shi R, Huang Z, Whinnett ZI, Huang W. Left Bundle Branch Pacing for Cardiac Resynchronization Therapy: Nonrandomized On-Treatment Comparison With His Bundle Pacing and Biventricular Pacing. Can J Cardiol. 2021 Feb;37(2):319-328. doi: 10.1016/j.cjca.2020.04.037. Epub 2020 May 7."
+            },
+            {
+              "pmid": "36424012",
+              "type": "BACKGROUND",
+              "citation": "Pujol-Lopez M, Jimenez-Arjona R, Garre P, Guasch E, Borras R, Doltra A, Ferro E, Garcia-Ribas C, Niebla M, Carro E, Puente JL, Vazquez-Calvo S, Invers-Rubio E, Roca-Luque I, Castel MA, Arbelo E, Sitges M, Brugada J, Tolosana JM, Mont L. Conduction System Pacing vs Biventricular Pacing in Heart Failure and Wide QRS Patients: LEVEL-AT Trial. JACC Clin Electrophysiol. 2022 Nov;8(11):1431-1445. doi: 10.1016/j.jacep.2022.08.001. Epub 2022 Oct 26."
+            },
+            {
+              "pmid": "35504539",
+              "type": "BACKGROUND",
+              "citation": "Vijayaraman P, Herweg B, Verma A, Sharma PS, Batul SA, Ponnusamy SS, Schaller RD, Cano O, Molina-Lerma M, Curila K, Huybrechts W, Wilson DR, Rademakers LM, Sreekumar P, Upadhyay G, Vernooy K, Subzposh FA, Huang W, Jastrzebski M, Ellenbogen KA. Rescue left bundle branch area pacing in coronary venous lead failure or nonresponse to biventricular pacing: Results from International LBBAP Collaborative Study Group. Heart Rhythm. 2022 Aug;19(8):1272-1280. doi: 10.1016/j.hrthm.2022.04.024. Epub 2022 Apr 30."
+            },
+            {
+              "pmid": "15691676",
+              "type": "BACKGROUND",
+              "citation": "Mair H, Sachweh J, Meuris B, Nollert G, Schmoeckel M, Schuetz A, Reichart B, Daebritz S. Surgical epicardial left ventricular lead versus coronary sinus lead placement in biventricular pacing. Eur J Cardiothorac Surg. 2005 Feb;27(2):235-42. doi: 10.1016/j.ejcts.2004.09.029."
+            }
+          ]
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06932081",
+          "orgStudyIdInfo": {
+            "id": "2022-068"
+          },
+          "organization": {
+            "fullName": "Leiden University Medical Center",
+            "class": "OTHER"
+          },
+          "briefTitle": "Adult Congenital Heart Disease International EValuation of the Effectiveness of SGLT2i Registry",
+          "officialTitle": "Adult Congenital Heart Disease International EValuation of the Effectiveness of SGLT2i (ACHIEVE-SGLT2i) Registry",
+          "acronym": "ACHIEVE-SGLT2i"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2026-02",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2023-01-01",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2027-12-31",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2027-12-31",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2025-03-02",
+          "studyFirstSubmitQcDate": "2025-04-09",
+          "studyFirstPostDateStruct": {
+            "date": "2025-04-17",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2026-02-11",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-02-13",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "PRINCIPAL_INVESTIGATOR",
+            "investigatorFullName": "Anastasia D. Egorova, MD, PhD",
+            "investigatorTitle": "Principal Investigator",
+            "investigatorAffiliation": "Leiden University Medical Center"
+          },
+          "leadSponsor": {
+            "name": "Leiden University Medical Center",
+            "class": "OTHER"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": true,
+          "isFdaRegulatedDevice": false,
+          "isUsExport": false
+        },
+        "descriptionModule": {
+          "briefSummary": "This real-world, international registry aims to evaluate the current experience with sodium-glucose cotransporter 2 inhibitors (SGLT2i) in adult congenital heart disease (ACHD) patients by investigating the prescription patterns, safety, tolerability, and potential beneficial effects on heart failure-related outcomes.",
+          "detailedDescription": "In the adult congenital heart disease (ACHD) population, heart failure currently represents the main cause of morbidity and mortality. The etiology of ACHD-related heart failure is heterogenous, and there is limited evidence for pharmacological treatment options for this population.\n\nSodium-glucose cotransporter 2 inhibitors (SGLT2i) are a novel pillar in the treatment of conventional LV heart failure. SGLT2i have been shown to reduce the risk of worsening heart failure and cardiovascular-related death in patients with LV heart failure.\n\nWhile the exact mechanisms of action are still to be elucidated, SGLT2i seem to address heart failure by targeting several pathways. These include but are not limited to; a decrease in renin-angiotensin and sympathetic nervous system activation, a decrease in pressure overload-induced myocardial fibrosis, reverse cardiac remodeling, and improvement in myocardial energetics.\n\nGiven the compelling evidence on the effectiveness of SGLT2i over a broad range of cardiac dysfunction and initial promising reports of its utilization in the field of ACHD, SGLT2i deserve further exploration in the group of ACHD patients.\n\nThis real-world, international registry aims to evaluate the current experience with SGLT2i in ACHD patients by investigating the prescription patterns, safety, tolerability, and potential beneficial effects on heart failure-related outcomes.\n\nProject design:\n\nData of all ACHD patients who were started on an SGLT2i will be collected in a real-world, international registry. Only data resulting from routine clinical care will be collected from the electronic health records at the participating centers, and participants will not undergo any interventions for this project. Data will be collected from 1 year before starting with the SGLT2i to most recent follow-up after starting with the SGLT2i, to evaluate if SGLT2i therapy halts the progression of clinical deterioration in ACHD patients with heart failure and can improve heart failure-related outcomes."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Adult Congenital Heart Disease",
+            "Congenital Heart Disease",
+            "Systemic Right Ventricle",
+            "Transposition of the Great Arteries",
+            "Congenitally Corrected Transposition of the Great Arteries",
+            "Fontan",
+            "Single Ventricle",
+            "Tetralogy of Fallot (TOF)"
+          ],
+          "keywords": [
+            "adult congenital heart disease",
+            "ACHD",
+            "congenital heart disease",
+            "CHD",
+            "sodium-glucose cotransporter 2 inhibitors",
+            "SGLT2i",
+            "SGLT2",
+            "heart failure",
+            "HF",
+            "transposition of the great arteries",
+            "TGA",
+            "systemic right ventricle",
+            "sRV",
+            "Fontan",
+            "single ventricle",
+            "tetralogy of fallot",
+            "ToF"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "patientRegistry": true,
+          "targetDuration": "1 Year",
+          "designInfo": {
+            "observationalModel": "COHORT",
+            "timePerspective": "OTHER"
+          },
+          "enrollmentInfo": {
+            "count": 400,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "ACHD patients treated with SGLT2i",
+              "description": "All participants included in the registry have to have a congenital heart defect, be ≥ 18 years old, and receive (or have received) treatment with SGLT2i.",
+              "interventionNames": [
+                "Drug: SGLT2 inhibitors"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "SGLT2 inhibitors",
+              "description": "Treatment with any type and dose of sodium-glucose cotransporter 2 inhibitor.",
+              "armGroupLabels": [
+                "ACHD patients treated with SGLT2i"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Prescription patterns",
+              "description": "The primary outcome of this registry is an overview of the prescription patterns of SGLT2i in the ACHD population.",
+              "timeFrame": "Baseline information."
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "Side effects [Safety and Tolerability]",
+              "description": "Incidence and specification of any experienced side effects.",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "SGLT2i-related complications [Safety and Tolerability]",
+              "description": "Incidence and specification of any SGLT2i-related complications.",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "SGLT2i discontinuation [Safety and Tolerability]",
+              "description": "Incidence of any discontinuation of SGLT2i (including reason for discontinuation).",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Mortality [Safety and Tolerability]",
+              "description": "Mortality and documentation of cause of death.",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Admissions [Heart Failure-related Efficacy]",
+              "description": "Documentation of number of hospitalizations, including number of heart failure-related hospitalizations and number of urgent heart failure visits.",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Clinical parameters - weight [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on weight (kg)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Clinical parameters - systolic blood pressure [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on systolic blood pressure (mmHg)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Clinical parameters - diastolic blood pressure [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on diastolic blood pressure (mmHg)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Clinical parameters - heart rate [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on heart rate (beats per minute)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Clinical parameters - saturation [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on oxygen saturation (%)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Laboratory parameters - sodium [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on serum sodium (mmol/L)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Laboratory parameters - potassium [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on serum potassium (mmol/L)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Laboratory parameters - creatinine [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on serum creatinine (µmol/L)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Laboratory parameters - eGFR [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on estimated glomerular filtration rate (eGFR, ml/min/1.73m2)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Laboratory parameters - NT-proBNP [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on serum NT-proBNP (ng/L)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Laboratory parameters - glucose [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on serum glucose (mmol/L)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Laboratory parameters - HbA1c [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on serum HbA1c (mmol/mol Hb)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Transthoracic echocardiography - LV function [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on systolic left ventricular (LV) function (categorical: good, mildly reduced, moderately reduced, severely reduced function)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Transthoracic echocardiography - LV GLS [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on LV global longitudinal strain (GLS, %) assessed with transthoracic echocardiography",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Transthoracic echocardiography - LV FAC [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on LV fractional area change (FAC, %) assessed with transthoracic echocardiography",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Transthoracic echocardiography - RV function [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on systolic right ventricular (RV) function (categorical: good, mildly reduced, moderately reduced, severely reduced function) assessed with transthoracic echocardiography",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Transthoracic echocardiography - RV GLS [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on RV GLS (%) assessed with transthoracic echocardiography",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Transthoracic echocardiography - RV FAC [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on RV FAC (%) assessed with transthoracic echocardiography",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Transthoracic echocardiography - RV S' [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on RV S' (cm/s) assessed with transthoracic echocardiography",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Transthoracic echocardiography - TAPSE [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on tricuspid annular plane systolic excursion (TAPSE, mm) assessed with transthoracic echocardiography",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Exercise parameters - 6MWT [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on exercise parameter 6-minute walk test (6MWT, meters)",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Exercise parameters - maximum performance [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on maximum performance (Watt) with bicycle ergometry.",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Exercise parameters - validity [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on validity (%-predicted of the maximum performance) with bicycle ergometry.",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Exercise parameters - VO2 max [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on VO2 max (mL/kg/min) with bicycle ergometry.",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Exercise parameters - %-predicted VO2 max [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the longitudinal effect of SGLT2i on %-predicted of VO2 max (% of the VO2 max) with bicycle ergometry.",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            },
+            {
+              "measure": "Concomitant medication changes [Heart Failure-related Efficacy]",
+              "description": "Evaluation of the concomitant changes in other heart failure pharmacotherapy.",
+              "timeFrame": "From enrollment through study completion, with an average follow-up duration of 1 year."
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Congenital heart defect.\n* Age ≥ 18 years.\n* Initiated on treatment with an SGLT2i.\n\nExclusion Criteria:\n\n\\- No consent for data collection.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ],
+          "studyPopulation": "All adult patients (≥ 18 years) with congenital heart disease who have been treated with an SGLT2i are eligible for inclusion in the registry.",
+          "samplingMethod": "NON_PROBABILITY_SAMPLE"
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Ralph M.L. Neijenhuis, MD",
+              "role": "CONTACT",
+              "phone": "+31 71 5262020",
+              "email": "r.m.l.neijenhuis@lumc.nl"
+            },
+            {
+              "name": "Björn N. Westdorp, MD",
+              "role": "CONTACT",
+              "phone": "+31 71 5262020",
+              "email": "b.n.westdorp@lumc.nl"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Anastasia D. Egorova, MD PhD",
+              "affiliation": "Leiden University Medical Center",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "Johns Hopkins University",
+              "status": "RECRUITING",
+              "city": "Baltimore",
+              "state": "Maryland",
+              "zip": "21205",
+              "country": "United States",
+              "contacts": [
+                {
+                  "name": "Ari M. Cedars, MD PhD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 39.29038,
+                "lon": -76.61219
+              }
+            },
+            {
+              "facility": "Helen DeVos Children's Hospital",
+              "status": "RECRUITING",
+              "city": "Grand Rapids",
+              "state": "Michigan",
+              "zip": "49503",
+              "country": "United States",
+              "contacts": [
+                {
+                  "name": "Gruschen R. Veldtman, MBChB FRCP",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 42.96336,
+                "lon": -85.66809
+              }
+            },
+            {
+              "facility": "Mount Sinai Fuster Heart Hospital",
+              "status": "RECRUITING",
+              "city": "New York",
+              "state": "New York",
+              "zip": "10029",
+              "country": "United States",
+              "contacts": [
+                {
+                  "name": "Ali Zaidi, MD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 40.71427,
+                "lon": -74.00597
+              }
+            },
+            {
+              "facility": "Heart Center Duisburg (Evangelical Hospital Niederrhein)",
+              "status": "RECRUITING",
+              "city": "Duisburg",
+              "country": "Germany",
+              "contacts": [
+                {
+                  "name": "Paul Hacke, MD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                },
+                {
+                  "name": "Anas Shihab, MD",
+                  "role": "SUB_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 51.43247,
+                "lon": 6.76516
+              }
+            },
+            {
+              "facility": "Leiden University Medical Center (LUMC)",
+              "status": "RECRUITING",
+              "city": "Leiden",
+              "state": "South Holland",
+              "zip": "2333ZA",
+              "country": "Netherlands",
+              "contacts": [
+                {
+                  "name": "Ralph M.L. Neijenhuis, MD",
+                  "role": "CONTACT",
+                  "phone": "+31 71 5262020",
+                  "email": "r.m.l.neijenhuis@lumc.nl"
+                },
+                {
+                  "name": "Björn N. Westdorp, MD",
+                  "role": "CONTACT",
+                  "phone": "+31 71 5262020",
+                  "email": "b.n.westdorp@lumc.nl"
+                },
+                {
+                  "name": "Anastasia D. Egorova, MD PhD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                },
+                {
+                  "name": "Ralph M.L. Neijenhuis, MD",
+                  "role": "SUB_INVESTIGATOR"
+                },
+                {
+                  "name": "Björn N. Westdorp, MD",
+                  "role": "SUB_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 52.15833,
+                "lon": 4.49306
+              }
+            },
+            {
+              "facility": "Amsterdam University Medical Center",
+              "status": "RECRUITING",
+              "city": "Amsterdam",
+              "country": "Netherlands",
+              "contacts": [
+                {
+                  "name": "Berto J. Bouma, MD PhD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 52.37403,
+                "lon": 4.88969
+              }
+            },
+            {
+              "facility": "University Medical Center Utrecht",
+              "status": "RECRUITING",
+              "city": "Utrecht",
+              "country": "Netherlands",
+              "contacts": [
+                {
+                  "name": "Heleen B. Van Der Zwaan, MD PhD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 52.09083,
+                "lon": 5.12222
+              }
+            },
+            {
+              "facility": "Zan Mitrev Clinic",
+              "status": "RECRUITING",
+              "city": "Skopje",
+              "country": "North Macedonia",
+              "contacts": [
+                {
+                  "name": "Milka Klinceva, MD PhD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 41.99646,
+                "lon": 21.43141
+              }
+            },
+            {
+              "facility": "University Hospital of Wales",
+              "status": "RECRUITING",
+              "city": "Cardiff",
+              "country": "United Kingdom",
+              "contacts": [
+                {
+                  "name": "Simon T. MacDonald, MD DPhil",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 51.48,
+                "lon": -3.18
+              }
+            },
+            {
+              "facility": "Golden Jubilee University National Hospital",
+              "status": "RECRUITING",
+              "city": "Glasgow",
+              "country": "United Kingdom",
+              "contacts": [
+                {
+                  "name": "Niki L. Walker, MBChB PhD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 55.86515,
+                "lon": -4.25763
+              }
+            },
+            {
+              "facility": "Barts Heart Centre",
+              "status": "RECRUITING",
+              "city": "London",
+              "country": "United Kingdom",
+              "contacts": [
+                {
+                  "name": "Filip Zemrak, MD PhD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 51.50853,
+                "lon": -0.12574
+              }
+            }
+          ]
+        },
+        "referencesModule": {
+          "references": [
+            {
+              "pmid": "40695536",
+              "type": "RESULT",
+              "citation": "Neijenhuis RM, Regeer MV, Walker NL, Mertens BJ, Hunter A, Kies P, Swan L, Vliegen HW, MacDonald ST, Zemrak F, Zaidi AN, Cedars AM, Jongbloed MR, Jukema JW, Veldtman GR, Egorova AD. Effect of sodium-glucose cotransporter 2 inhibitors on ventricular function in systemic right ventricular failure. Open Heart. 2025 Jul 21;12(2):e003445. doi: 10.1136/openhrt-2025-003445."
+            },
+            {
+              "pmid": "40689152",
+              "type": "RESULT",
+              "citation": "Neijenhuis RML, Regeer MV, Walker NL, Hunter A, Kies P, Holman ER, Jukema JW, Jongbloed MRM, Veldtman GR, Egorova AD. Echocardiographic effects of sodium-glucose cotransporter 2 inhibitors in single ventricle circulatory failure. Int J Cardiol Congenit Heart Dis. 2025 Jun 21;21:100603. doi: 10.1016/j.ijcchd.2025.100603. eCollection 2025 Sep."
+            },
+            {
+              "pmid": "38530688",
+              "type": "RESULT",
+              "citation": "Neijenhuis RML, MacDonald ST, Zemrak F, Mertens BJA, Dinsdale A, Hunter A, Walker NL, Swan L, Reddy S, Rotmans JI, Jukema JW, Jongbloed MRM, Veldtman GR, Egorova AD. Effect of Sodium-Glucose Cotransporter 2 Inhibitors in Adults With Congenital Heart Disease. J Am Coll Cardiol. 2024 Apr 16;83(15):1403-1414. doi: 10.1016/j.jacc.2024.02.017. Epub 2024 Mar 25."
+            },
+            {
+              "pmid": "37435053",
+              "type": "RESULT",
+              "citation": "Neijenhuis RML, Nederend M, Jongbloed MRM, Kies P, Rotmans JI, Vliegen HW, Jukema JW, Egorova AD. The potential of sodium-glucose cotransporter 2 inhibitors for the treatment of systemic right ventricular failure in adults with congenital heart disease. Front Cardiovasc Med. 2023 Jun 26;10:1093201. doi: 10.3389/fcvm.2023.1093201. eCollection 2023."
+            },
+            {
+              "pmid": "35355435",
+              "type": "RESULT",
+              "citation": "Egorova AD, Nederend M, Tops LF, Vliegen HW, Jongbloed MRM, Kies P. The first experience with sodium-glucose cotransporter 2 inhibitor for the treatment of systemic right ventricular failure. ESC Heart Fail. 2022 Jun;9(3):2007-2012. doi: 10.1002/ehf2.13871. Epub 2022 Mar 30."
+            }
+          ]
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D006330",
+              "term": "Heart Defects, Congenital"
+            },
+            {
+              "id": "D014188",
+              "term": "Transposition of Great Vessels"
+            },
+            {
+              "id": "D000080041",
+              "term": "Congenitally Corrected Transposition of the Great Arteries"
+            },
+            {
+              "id": "D000080039",
+              "term": "Univentricular Heart"
+            },
+            {
+              "id": "D013771",
+              "term": "Tetralogy of Fallot"
+            },
+            {
+              "id": "D006333",
+              "term": "Heart Failure"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D018376",
+              "term": "Cardiovascular Abnormalities"
+            },
+            {
+              "id": "D002318",
+              "term": "Cardiovascular Diseases"
+            },
+            {
+              "id": "D006331",
+              "term": "Heart Diseases"
+            },
+            {
+              "id": "D000013",
+              "term": "Congenital Abnormalities"
+            },
+            {
+              "id": "D009358",
+              "term": "Congenital, Hereditary, and Neonatal Diseases and Abnormalities"
+            }
+          ]
+        },
+        "interventionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D000077203",
+              "term": "Sodium-Glucose Transporter 2 Inhibitors"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D045504",
+              "term": "Molecular Mechanisms of Pharmacological Action"
+            },
+            {
+              "id": "D020228",
+              "term": "Pharmacologic Actions"
+            },
+            {
+              "id": "D020164",
+              "term": "Chemical Actions and Uses"
+            },
+            {
+              "id": "D007004",
+              "term": "Hypoglycemic Agents"
+            },
+            {
+              "id": "D045505",
+              "term": "Physiological Effects of Drugs"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03772275",
+          "orgStudyIdInfo": {
+            "id": "Heart failure"
+          },
+          "organization": {
+            "fullName": "Tanta University",
+            "class": "OTHER"
+          },
+          "briefTitle": "Utility of Some Novel Biomarkers of Patients With Chronic Heart Failure",
+          "officialTitle": "Clinical and Economical Study Evaluating the Utility of Some Novel Biomarkers of Patients With Chronic Heart Failure"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2018-12",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2018-10-01",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2026-10",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2027-10",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2018-12-07",
+          "studyFirstSubmitQcDate": "2018-12-08",
+          "studyFirstPostDateStruct": {
+            "date": "2018-12-11",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2018-12-08",
+          "lastUpdatePostDateStruct": {
+            "date": "2018-12-11",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR_INVESTIGATOR",
+            "investigatorFullName": "Sherief Abd-Elsalam",
+            "investigatorTitle": "Ass. Prof. Tropical Medicine",
+            "investigatorAffiliation": "Tanta University"
+          },
+          "leadSponsor": {
+            "name": "Sherief Abd-Elsalam",
+            "class": "OTHER"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "Clinical and Economic study of some new biomarkers in chronic heart failure.",
+          "detailedDescription": "The study aimed at evaluation of the clinical and economic value of some new biomarkers in chronic heart failure."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Heart Failure"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ],
+          "designInfo": {
+            "allocation": "NON_RANDOMIZED",
+            "interventionModel": "PARALLEL",
+            "primaryPurpose": "DIAGNOSTIC",
+            "maskingInfo": {
+              "masking": "NONE"
+            }
+          },
+          "enrollmentInfo": {
+            "count": 60,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "New york Heart Association Class II-IV",
+              "type": "ACTIVE_COMPARATOR",
+              "description": "New york Heart Association Class II-IV heart failure",
+              "interventionNames": [
+                "Diagnostic Test: New york Heart Association Class II-IV"
+              ]
+            },
+            {
+              "label": "New york Heart Association Class I",
+              "type": "ACTIVE_COMPARATOR",
+              "description": "New york Heart Association Class I with no heart failure",
+              "interventionNames": [
+                "Diagnostic Test: New york Heart Association Class I"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "DIAGNOSTIC_TEST",
+              "name": "New york Heart Association Class II-IV",
+              "description": "New york Heart Association Class II-IV \" study of markers\"",
+              "armGroupLabels": [
+                "New york Heart Association Class II-IV"
+              ],
+              "otherNames": [
+                "Severe heart failure"
+              ]
+            },
+            {
+              "type": "DIAGNOSTIC_TEST",
+              "name": "New york Heart Association Class I",
+              "description": "New york Heart Association Class I",
+              "armGroupLabels": [
+                "New york Heart Association Class I"
+              ],
+              "otherNames": [
+                "No heart failure"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of participants with elevated markers (IL17)",
+              "description": "Number of participants with elevated markers (IL17)",
+              "timeFrame": "6 months"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* NYHA-Class II-IV\n\nExclusion Criteria:\n\n* Liver or renal dysfunction. --DM",
+          "healthyVolunteers": true,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "maximumAge": "75 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ]
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Sherief Abd-Elsalam, Ph D",
+              "role": "CONTACT",
+              "phone": "00201147773440",
+              "email": "sheriefabdelsalam@yahoo.com"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Osama M Ibrahim, Prof",
+              "affiliation": "Prof of Clinical Pharmacy",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            },
+            {
+              "name": "Medhat M Eshmawy, Prof",
+              "affiliation": "Cardiology Department- Tanta University",
+              "role": "STUDY_DIRECTOR"
+            },
+            {
+              "name": "Nermin W Ishaq, Msc",
+              "affiliation": "Clinical pharmacy Department- Tanta University",
+              "role": "STUDY_CHAIR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "Sherief Abd-Elsalam",
+              "status": "RECRUITING",
+              "city": "Tanta",
+              "state": "Elgharbia",
+              "zip": "35111",
+              "country": "Egypt",
+              "contacts": [
+                {
+                  "name": "Nermin W Ishak, Msc",
+                  "role": "CONTACT"
+                }
+              ],
+              "geoPoint": {
+                "lat": 30.78847,
+                "lon": 31.00192
+              }
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "UNDECIDED"
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D006333",
+              "term": "Heart Failure"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D006331",
+              "term": "Heart Diseases"
+            },
+            {
+              "id": "D002318",
+              "term": "Cardiovascular Diseases"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03103932",
+          "orgStudyIdInfo": {
+            "id": "806"
+          },
+          "organization": {
+            "fullName": "Ottawa Heart Institute Research Corporation",
+            "class": "OTHER"
+          },
+          "briefTitle": "Biomarker Guided Discharge of Heart Failure Patients",
+          "officialTitle": "BiomarkeR cAndidates to Guide Discharge of Patients Admitted to Hospital With heARt Failure",
+          "acronym": "RADAR"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2026-01",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2017-08-26",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2026-12-30",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2026-12-30",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2017-03-28",
+          "studyFirstSubmitQcDate": "2017-03-31",
+          "studyFirstPostDateStruct": {
+            "date": "2017-04-07",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2026-04-29",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-05-06",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "Ottawa Heart Institute Research Corporation",
+            "class": "OTHER"
+          },
+          "collaborators": [
+            {
+              "name": "Genome Canada",
+              "class": "OTHER"
+            },
+            {
+              "name": "Roche Diagnostics GmbH",
+              "class": "INDUSTRY"
+            }
+          ]
+        },
+        "oversightModule": {
+          "oversightHasDmc": true,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "This is a multi-centre, single blind, randomized study. Patients admitted to hospital with acute decompensated heart failure will be randomized to biomarker guided discharge algorithm vs usual care in a 2:1 ratio. NTproBNP and other biomarkers will be measured within 24 hours of admission. The NTproBNP results will be used to further stratify participants randomized to the biomarker guided group into lower and medium to higher risk pathways. Biomarkers will be repeated after 2-3 days and again prior to discharge. Specific care pathways will be followed for each of the lower risk and medium-higher risk groups. Biomarkers will be repeated 30 days post discharge. Participants will be followed with a phone call at 3 months and return for a follow up visit at 6 months post discharge for outcome evaluation.",
+          "detailedDescription": "Care Pathways:\n\nUsual care: Participants will be treated for their heart failure symptoms as is usual at each participating institution. NTproBNP results will not be revealed to the care providers.\n\nNTproBNP levels of participants randomized to the biomarker guided discharge algorithm will be posted on the participant's medical records. The results will be used by the care providers for decision making according to the predetermined care pathway.\n\nLower risk group: Participants who's admission NTproBNP is below 3,000 pg/ml will be placed into the lower risk group. Discharge planning will start within 24 hours of hospital admission. Symptoms will be treated aggressively. If the NTproBNP level drops to 1,500 pg/ml or below on Day 2-3, the participant will be discharged home. If the NTproBNP level does not drop to below 1,500 pg/ml, the participant will continue on treatment for another day or two and be discharged home when medically stabilized.\n\nMedium-higher risk group: Participants who's admission NTproBNP is 3,000 pg/ml or above will be placed into the medium-higher risk group. Symptoms will be treated aggressively. If the NTproBNP level drops to below 3,000 pg/ml on Day 2-3, the participant will follow the lower risk pathway until discharge. If the NTproBNP level remains above 3,000 pg/ml, aggressive treatment of symptoms will continue. Biomarkers will be repeated on Day 6-7. If the NTproBNP level has dropped by at least 30% from admission and the participant is medically stabilized, the participant will be discharged home. If the NTproBNP level has not dropped by at least 30% from admission, treatment will continue until the participant is medically stabilized. This last group will be discharged home on telehealth with daily monitoring.\n\nAll participants will complete a Quality of Life questionnaire at admission and at the 30 day post discharge follow up."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Heart Failure; With Decompensation"
+          ],
+          "keywords": [
+            "biomarkers",
+            "heart failure",
+            "hospital admission"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ],
+          "designInfo": {
+            "allocation": "RANDOMIZED",
+            "interventionModel": "PARALLEL",
+            "interventionModelDescription": "single blind, strategy based, randomized trial consisting of two main study arms",
+            "primaryPurpose": "HEALTH_SERVICES_RESEARCH",
+            "maskingInfo": {
+              "masking": "DOUBLE",
+              "maskingDescription": "The assigned care pathway will not be revealed to the participant NTproBNP levels will not be revealed to care providers for the group randomized to usual care.",
+              "whoMasked": [
+                "PARTICIPANT",
+                "CARE_PROVIDER"
+              ]
+            }
+          },
+          "enrollmentInfo": {
+            "count": 750,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Usual care",
+              "type": "NO_INTERVENTION",
+              "description": "Participants will be treated as is usual at each institution. Biomarkers will be measured on Day 2-3 and again prior to discharge from hospital. NTproBNP levels will not be revealed to care providers."
+            },
+            {
+              "label": "Biomarker guided discharge pathway",
+              "type": "EXPERIMENTAL",
+              "description": "Admission NTproBNP levels will be used to stratify participants into lower and medium-higher risk care pathways. NTproBNP levels will be repeated on Day 2-3 and again prior to discharge. Each care pathway is designed to optimize discharge time according to NTproBNP levels. All NTproBNP results will be displayed on the front of the participant's chart along with the care pathway that the participant has been randomized to. The care providers will be reminded daily by the study team that the participant is in the biomarker guided discharge pathway arm of the study and that the designated care pathway should be followed as closely as possible.",
+              "interventionNames": [
+                "Other: Biomarker guided discharge algorithm"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "OTHER",
+              "name": "Biomarker guided discharge algorithm",
+              "description": "participants randomized to the biomarker guided discharge algorithm will follow a pre-determined care pathway for treatment of heart failure symptoms based on admission NTproBNP levels",
+              "armGroupLabels": [
+                "Biomarker guided discharge pathway"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "the total number of days alive and out of hospital during the first 30 days of heart failure diagnosis",
+              "description": "The investigator will measure te total number of days in hospital for each group",
+              "timeFrame": "Randomization to 30 days post randomization"
+            },
+            {
+              "measure": "the total number of days alive and out of hospital during the first 30 days of heart failure diagnosis",
+              "description": "The investigator will measure the number of rehospitalizations in each group",
+              "timeFrame": "Randomization to 30 days post randomization"
+            },
+            {
+              "measure": "the total number of days alive and out of hospital during the first 30 days of heart failure diagnosis",
+              "description": "The investigator will measure the total number of deaths and hospitalization episodes in each group",
+              "timeFrame": "Randomization to 30 days post randomization"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "the total number of days alive and out of hospital during the first 6 months of follow up",
+              "description": "The investigator will measure the total number of days in hospital in each group",
+              "timeFrame": "Randomization to 6 months post randomization"
+            },
+            {
+              "measure": "the total number of days alive and out of hospital during the first 6 months of follow up",
+              "description": "The investigator will measure The number of rehospitalizations in each group",
+              "timeFrame": "Randomization to 6 months post randomization"
+            },
+            {
+              "measure": "the total number of days alive and out of hospital during the first 6 months of follow up",
+              "description": "The investigator will measure the number of deaths/hospitalization episodes in each group",
+              "timeFrame": "Randomization to 6 months post randomization"
+            }
+          ],
+          "otherOutcomes": [
+            {
+              "measure": "Total cost savings for hospitalizations over the course of the study",
+              "description": "The investigator will measure the cost associated with each hospitalization in each group",
+              "timeFrame": "From enrollment of first patient to completion of the study - expected to be about 2 years"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Patients admitted to hospital with a primary diagnosis of acute decompensated heart failure, compatible with the modified Framingham criteria\n\nExclusion Criteria:\n\n* Patient unable to provide blood samples or cannot participate in follow-up\n* Patient with end stage organ failure\n\n  * Kidney: creatinine \\>350 μmol/L or Estimated GFR ≤15 ml/min\n  * Liver dysfunction: liver function test \\>2.5 times normal\n  * Lungs: pulmonary FEV1\\<50% predicted\n* Patient requiring intubation\n* Patient with an admission NTproBNP measurement of \\>30,000 pg/ml\n* Patient listed for heart transplant, or admitted specifically for transplant workup\n* Patient in cardiogenic shock\n* Patient with life expectancy of less than 6 months, or has major co-morbidities such as new stroke, cancer, pneumonia, or other serious life threatening illness\n* Patient with conditions that will make it difficult to discharge from hospital such as a fall or waiting for a long term care bed\n* Any other significant disease or disorder which, in the opinion of the Investigator, may either put the patient at risk because of participation in the trial, or may bias the result of the trial, or the patient's ability to participate in the trial\n* Patient who has participated in another research trial involving an investigational product in the past 30 days",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ]
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Ermina Moga, MD",
+              "role": "CONTACT",
+              "phone": "613-696-7000",
+              "phoneExt": "10945",
+              "email": "emoga@ottawaheart.ca"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Peter Liu, MD",
+              "affiliation": "Ottawa Heart Institute Research Corporation",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "University of Ottawa Heart Institute",
+              "status": "RECRUITING",
+              "city": "Ottawa",
+              "state": "Ontario",
+              "zip": "K1Y 4W7",
+              "country": "Canada",
+              "contacts": [
+                {
+                  "name": "Ermina Moga, MD",
+                  "role": "CONTACT",
+                  "phone": "613-696-7000",
+                  "phoneExt": "10945",
+                  "email": "emoga@ottawaheart.ca"
+                }
+              ],
+              "geoPoint": {
+                "lat": 45.41117,
+                "lon": -75.69812
+              }
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "NO",
+          "description": "IPD will not be available to other researchers. Only results will be shared."
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D006333",
+              "term": "Heart Failure"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D006331",
+              "term": "Heart Diseases"
+            },
+            {
+              "id": "D002318",
+              "term": "Cardiovascular Diseases"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06707532",
+          "orgStudyIdInfo": {
+            "id": "4_2024"
+          },
+          "organization": {
+            "fullName": "4th Military Clinical Hospital with Polyclinic, Poland",
+            "class": "OTHER"
+          },
+          "briefTitle": "The Potential Protective Effect of Using Muscle Relaxants During Electroporation Ablation (PFA)",
+          "officialTitle": "The Use of Muscle Relaxants During Electroporation Ablation (PFA) as a Potential Protective Factor Against Damage to Transverse Striated Muscle Tissue and the Heart"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2024-11",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2024-08-01",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2025-12-01",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2025-12-01",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2024-11-24",
+          "studyFirstSubmitQcDate": "2024-11-26",
+          "studyFirstPostDateStruct": {
+            "date": "2024-11-27",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2024-11-26",
+          "lastUpdatePostDateStruct": {
+            "date": "2024-11-27",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "PRINCIPAL_INVESTIGATOR",
+            "investigatorFullName": "Marek Szamborski",
+            "investigatorTitle": "Medical Doctor",
+            "investigatorAffiliation": "4th Military Clinical Hospital with Polyclinic, Poland"
+          },
+          "leadSponsor": {
+            "name": "4th Military Clinical Hospital with Polyclinic, Poland",
+            "class": "OTHER"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "The study aims to improve the safety of the electroporation ablation (PFA) procedure by using muscle relaxants to reduce skeletal muscle damage during the procedure. It will also assess myocardial damage to improve the procedure's quality and speed up recovery after the procedure.",
+          "detailedDescription": "The procedure of electroporation (PFA) is a method of atrial fibrillation ablation introduced in Poland in 2022. A biphasic high voltage current (2000 volts) is applied to the electrode placement site. Local coagulation of the site is followed by myocardial scarring and interruption of the pathological conduction pathway of premature electrical impulses in the heart. The patient, once qualified by the cardiologist for the procedure of electroporation ablation (PFA), will undergo a standard anaesthetic qualification process with assessment of basic demographics, comorbid conditions, medications taken, determination on the surgical risk scale.\n\nParticipants will be randomized into 2 groups. Group I will consist of patients undergoing general anaesthesia without the muscle relaxant rocuronium. Group II will consist of patients undergoing general anaesthesia with the muscle relaxant rocuronium. A total of 32 patients were initially planned for the study (16 patients in each of the two groups). Before the procedure, the anaesthetist will be given a sealed envelope by a person unrelated to the project (hospital administration staff) with a randomised method of anaesthesia based on simple randomisation. Before the procedure, each patient will have a transthoracic ultrasound of the heart (TTE). The patient will not know which study group he/she has been assigned to. The operator performing the procedure will not be informed about the type of anaesthesia used \\[double blind randomisation\\]."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Kidney Failure, Acute",
+            "Myopathy; Drugs",
+            "Heart Arrhythmia",
+            "Succinylcholine Sensitivity",
+            "Muscle Relaxation",
+            "General Anesthetic Drug Adverse Reaction",
+            "Projection"
+          ],
+          "keywords": [
+            "electroporation ablation (PFA)",
+            "muscle relaxants",
+            "rocuronium",
+            "chronic pain",
+            "acute kidney failure",
+            "chronic heart failure",
+            "drug protection"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ],
+          "designInfo": {
+            "allocation": "RANDOMIZED",
+            "interventionModel": "PARALLEL",
+            "interventionModelDescription": "The subjects will be randomly divided into 2 groups. Group I will consist of patients undergoing general anaesthesia without the use of the muscle relaxant rocuronium during electric current application. Group II will consist of patients undergoing general anaesthesia with the muscle relaxant rocuronium. A total of 32 patients were initially planned for the study (16 patients in each of the two groups).",
+            "primaryPurpose": "SCREENING",
+            "maskingInfo": {
+              "masking": "DOUBLE",
+              "maskingDescription": "Before the procedure, the anaesthetist will be given a sealed envelope by a person unrelated to the project (hospital administrative staff), with a randomised method of anaesthesia based on simple randomisation. Before the procedure, each patient will have a transthoracic cardiac ultrasound (TTE). The patient will not know which study group he/she has been classified into. The operator performing the procedure will not be informed about the type of anaesthesia performed -\\[randomisation by double-blinding\\].",
+              "whoMasked": [
+                "PARTICIPANT",
+                "CARE_PROVIDER"
+              ]
+            }
+          },
+          "enrollmentInfo": {
+            "count": 32,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Group I (no muscular relaxant)",
+              "type": "ACTIVE_COMPARATOR",
+              "description": "Group I - 16 patients undergoing general anaesthesia with endotracheal intubation, during the induction of anaesthesia, the patients will be administered a muscle relaxant from the depolarising group (Chlorsuccilin®) for the endotracheal intubation procedure (using precurarisation). This is a method of pharmacologically preventing the muscle fasciculations characteristic of depolarising agents. For this purpose, a low-dose muscle relaxant from the non-depolarising group - (rocuronium, Esmeron®) will be administered just before the actual dose of the depolarising agent. No muscle relaxant will be used during the actual procedure, but the level of muscle relaxation will be continuously monitored through the use of the NMT - TOF % technique (a method of measuring neuromuscular excitability that allows real-time assessment of muscle strength).",
+              "interventionNames": [
+                "Drug: Propofol"
+              ]
+            },
+            {
+              "label": "Group II (muscular relaxant)",
+              "type": "ACTIVE_COMPARATOR",
+              "description": "Group II -16 patients undergoing general anaesthesia with endotracheal intubation, during the induction of anaesthesia the patients will be administered a muscle relaxant from the depolarising group (rocuronium, Esmeron®) for the endotracheal intubation procedure (using precurarisation). This is a method of pharmacological prevention of muscle fasciculation, characteristic of depolarising agents. For this purpose, a low-dose muscle relaxant from the non-depolarising group (rocuronium, Esmeron®) will be administered just before the actual dose of the depolarising agent. During the procedure itself, the level of relaxation will be continuously monitored by using the NMT - TOF % technique (a method of measuring neuromuscular excitability that allows real-time assessment of muscle strength). During the ablation performed, the patient will be under the influence of a muscle relaxant from the non-depolarising group (rocuronium, Esmeron®).",
+              "interventionNames": [
+                "Drug: Rocuronium"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Propofol",
+              "description": "Induction of anaesthesia:\n\n* Fentanyl 1-3ug/kg/m.c i.v.\n* Ketamine 50mg i.v.\n* Propofol 1.5-2mg/kg/m.c i.v.\n* Rocuronium 5mg (b.w.\\<60kg) 10mg (b.w.\\>60kg) i.v. Precurarisation\n* Chlorucinylcholine 1-1.5mg/kg/m.c i.v. -\\> Intubation\n\nApplication (cycle of 5 pulses with 2000V biphasic alternating current) - during PFA:\n\n\\- In case of ventilatory distress pPeak \\>30 cm H2O ad hoc Propofol 0.25-0.75mg/kg/m.c i.v.\n\nElimination of neuromuscular blockade:\n\n\\- To exclude residual relaxation after pre-curative: 1mg Atropine i.v. + 0.5mg Neostigmine i.v.",
+              "armGroupLabels": [
+                "Group I (no muscular relaxant)"
+              ],
+              "otherNames": [
+                "no muscular relaxant",
+                "general anaesthesia"
+              ]
+            },
+            {
+              "type": "DRUG",
+              "name": "Rocuronium",
+              "description": "Induction of anaesthesia:\n\n* Fentanyl 1-3ug/kg/m.c i.v.\n* Ketamine 50mg i.v.\n* Propofol 1.5-2mg/kg/m.c i.v.\n* Rocuronium 5mg (b.w.\\<60kg) 10mg (b.w.\\>60kg) i.v. Precurarisation\n* Chlorucinylcholine 1-1.5mg/kg/m.c i.v. -\\> Intubation\n\nApplication (cycle of 5 pulses with 2000V biphasic alternating current) - during PFA:\n\n\\- rocuronium 0.1-0.3mg/kg/m.c i.v. For TOF \\<2\n\nAbolition of neuromuscular blockade:\n\n\\- Atropine 1-1.5mg i.v. + 1-3mg Neostigmine i.v. Or Sugammadex 2-4mg/kg/m.c i.v.",
+              "armGroupLabels": [
+                "Group II (muscular relaxant)"
+              ],
+              "otherNames": [
+                "muscular relaxant",
+                "general anaesthesia"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Baseline laboratory parameters and additional tests",
+              "description": "Serum creatinine Serum potassium General morphology evaluation of HGB and PLT values Assessment of QoR-15 Measurement of heart size and mass on TTE ultrasound",
+              "timeFrame": "up to 24 hours before procedure"
+            },
+            {
+              "measure": "During the procedure (before the start of current application)",
+              "description": "Serum myoglobin Serum troponin Serum CPK",
+              "timeFrame": "before the start of current application"
+            },
+            {
+              "measure": "Endline laboratory parameters and additional tests",
+              "description": "Serum myoglobin Serum troponin Serum CPK Serum creatinine Serum potassium Total morphology evaluation of HGB and PLT values",
+              "timeFrame": "12 hours after procedure"
+            },
+            {
+              "measure": "NRS",
+              "description": "numerical pain scale 0-10 points",
+              "timeFrame": "Checked before procedure and every 6 hours for the first 24 hours after the procedure"
+            },
+            {
+              "measure": "QoR - 15",
+              "description": "post-operative quality of life and improvement scale 0-150 points",
+              "timeFrame": "Administered to the patient before surgery and 24 hours after surgery"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "BMI",
+              "description": "Body mass index 15-45",
+              "timeFrame": "Before performing procedure"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Patients with requirement for PFA ablation for cardiac indications and ability to provide informed consent for study participation\n\nExclusion Criteria:\n\n* Patients with allergies to the general anaesthetics used, genetic diseases of the neuromuscular plateau - e.g. Duchenne dystrophy, myasthenia gravis - and patients who do not gived informed consent to participate in the study will be excluded from the study.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "maximumAge": "90 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ]
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Marek Szamborski, MD",
+              "role": "CONTACT",
+              "phone": "698-448-639",
+              "phoneExt": "+48",
+              "email": "mszamborski@4wsk.pl"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Marek Szamborski, MD",
+              "affiliation": "Senior Assistant",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "4th Military Clinical Hospital with Polyclinic",
+              "status": "RECRUITING",
+              "city": "Wroclaw",
+              "state": "Lower Silesian Voivodeship",
+              "zip": "50-981",
+              "country": "Poland",
+              "contacts": [
+                {
+                  "name": "Marek Szamborski, MD",
+                  "role": "CONTACT",
+                  "phone": "698-448-639",
+                  "phoneExt": "+48",
+                  "email": "mszamborski@4wsk.pl"
+                }
+              ],
+              "geoPoint": {
+                "lat": 51.10286,
+                "lon": 17.03006
+              }
+            }
+          ]
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D058186",
+              "term": "Acute Kidney Injury"
+            },
+            {
+              "id": "D000081030",
+              "term": "Myotoxicity"
+            },
+            {
+              "id": "D001145",
+              "term": "Arrhythmias, Cardiac"
+            },
+            {
+              "id": "C537417",
+              "term": "Butyrylcholinesterase deficiency"
+            },
+            {
+              "id": "D009123",
+              "term": "Muscle Hypotonia"
+            },
+            {
+              "id": "D059350",
+              "term": "Chronic Pain"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D051437",
+              "term": "Renal Insufficiency"
+            },
+            {
+              "id": "D007674",
+              "term": "Kidney Diseases"
+            },
+            {
+              "id": "D014570",
+              "term": "Urologic Diseases"
+            },
+            {
+              "id": "D052776",
+              "term": "Female Urogenital Diseases"
+            },
+            {
+              "id": "D005261",
+              "term": "Female Urogenital Diseases and Pregnancy Complications"
+            },
+            {
+              "id": "D000091642",
+              "term": "Urogenital Diseases"
+            },
+            {
+              "id": "D052801",
+              "term": "Male Urogenital Diseases"
+            },
+            {
+              "id": "D009135",
+              "term": "Muscular Diseases"
+            },
+            {
+              "id": "D009140",
+              "term": "Musculoskeletal Diseases"
+            },
+            {
+              "id": "D009468",
+              "term": "Neuromuscular Diseases"
+            },
+            {
+              "id": "D009422",
+              "term": "Nervous System Diseases"
+            },
+            {
+              "id": "D010335",
+              "term": "Pathologic Processes"
+            },
+            {
+              "id": "D013568",
+              "term": "Pathological Conditions, Signs and Symptoms"
+            },
+            {
+              "id": "D064420",
+              "term": "Drug-Related Side Effects and Adverse Reactions"
+            },
+            {
+              "id": "D064419",
+              "term": "Chemically-Induced Disorders"
+            },
+            {
+              "id": "D011832",
+              "term": "Radiation Injuries"
+            },
+            {
+              "id": "D014947",
+              "term": "Wounds and Injuries"
+            },
+            {
+              "id": "D006331",
+              "term": "Heart Diseases"
+            },
+            {
+              "id": "D002318",
+              "term": "Cardiovascular Diseases"
+            },
+            {
+              "id": "D020879",
+              "term": "Neuromuscular Manifestations"
+            },
+            {
+              "id": "D009461",
+              "term": "Neurologic Manifestations"
+            },
+            {
+              "id": "D012816",
+              "term": "Signs and Symptoms"
+            },
+            {
+              "id": "D010146",
+              "term": "Pain"
+            }
+          ]
+        },
+        "interventionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D015742",
+              "term": "Propofol"
+            },
+            {
+              "id": "D000768",
+              "term": "Anesthesia, General"
+            },
+            {
+              "id": "D000077123",
+              "term": "Rocuronium"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D010636",
+              "term": "Phenols"
+            },
+            {
+              "id": "D001555",
+              "term": "Benzene Derivatives"
+            },
+            {
+              "id": "D006841",
+              "term": "Hydrocarbons, Aromatic"
+            },
+            {
+              "id": "D006844",
+              "term": "Hydrocarbons, Cyclic"
+            },
+            {
+              "id": "D006838",
+              "term": "Hydrocarbons"
+            },
+            {
+              "id": "D009930",
+              "term": "Organic Chemicals"
+            },
+            {
+              "id": "D000758",
+              "term": "Anesthesia"
+            },
+            {
+              "id": "D000760",
+              "term": "Anesthesia and Analgesia"
+            },
+            {
+              "id": "D000732",
+              "term": "Androstanols"
+            },
+            {
+              "id": "D000731",
+              "term": "Androstanes"
+            },
+            {
+              "id": "D013256",
+              "term": "Steroids"
+            },
+            {
+              "id": "D000072473",
+              "term": "Fused-Ring Compounds"
+            },
+            {
+              "id": "D011083",
+              "term": "Polycyclic Compounds"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07247032",
+          "orgStudyIdInfo": {
+            "id": "2025-A01507-42"
+          },
+          "organization": {
+            "fullName": "Implicity",
+            "class": "INDUSTRY"
+          },
+          "briefTitle": "Heart Failure Management for Patient With CIED Remotely Monitored",
+          "officialTitle": "Prospective Real World Heart Failure Management for Patient With CIED Remotely Monitored",
+          "acronym": "PROACT-HF"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2025-12",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2025-12-19",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2027-05",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2027-05",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2025-11-19",
+          "studyFirstSubmitQcDate": "2025-11-19",
+          "studyFirstPostDateStruct": {
+            "date": "2025-11-25",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2026-03-26",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-03-31",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "Implicity",
+            "class": "INDUSTRY"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": true,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "This randomized, controlled, open-label, parallel, multicenter clinical study evaluates the efficacy of SmartSignalHF compared with heart failure (HF) remote monitoring (RM) standard of care in implanted patients with heart failure. The primary objective is to determine whether SmartSignalHF reduces all-cause mortality and HF hospitalizations at 12 months.",
+          "detailedDescription": "SmartSignalHF is a novel digital health solution designed to support clinical decision-making by continuously analyzing Cardiac Implantable Electronic Devices (CIED) and patient data and providing actionable alerts to healthcare teams. By integrating this digital solution into the remote monitoring of HF patients, the study aims to enhance early detection of decompensation events and optimize therapeutic treatments.\n\nEligible patients implanted with an Implantable Cardioverter Defibrillator (ICD) or a Cardiac Resynchronization Therapy Defibrillator (CRT-D) and diagnosed with chronic heart failure will be randomized in a 1:1 ratio to either SmartSignalHF remote monitoring solution or standard HF remote monitoring solution.\n\nThe primary endpoint is a composite of all-cause mortality and HF hospitalizations within 12 months after randomization. Secondary endpoints include individual components of the primary endpoint, quality-of-life measures, and adherence to guideline-directed medical therapy (GDMT)."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Heart Failure",
+            "Heart Failure NYHA Class II",
+            "Heart Failure NYHA Class III",
+            "Heart Failure With Reduced Ejection Fraction (HFrEF)",
+            "Heart Failure With Decompensation",
+            "CRT and/or ICD"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "NA"
+          ],
+          "designInfo": {
+            "allocation": "RANDOMIZED",
+            "interventionModel": "PARALLEL",
+            "primaryPurpose": "PREVENTION",
+            "maskingInfo": {
+              "masking": "NONE"
+            }
+          },
+          "enrollmentInfo": {
+            "count": 1132,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Standard remote monitoring",
+              "type": "ACTIVE_COMPARATOR",
+              "description": "Standard remote monitoring of ICD or CRT-D and standard remote monitoring of heart failure",
+              "interventionNames": [
+                "Device: HF RM standard of care"
+              ]
+            },
+            {
+              "label": "Remote monitoring with SmartSignalHF",
+              "type": "EXPERIMENTAL",
+              "description": "Remote monitoring with the SmartSignalHF device",
+              "interventionNames": [
+                "Device: SmartSignalHF"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "DEVICE",
+              "name": "SmartSignalHF",
+              "description": "SmartSignalHF; a solution aiming to predict episodes of cardiac decompensation in patients implanted with an ICD or CRT-D",
+              "armGroupLabels": [
+                "Remote monitoring with SmartSignalHF"
+              ]
+            },
+            {
+              "type": "DEVICE",
+              "name": "HF RM standard of care",
+              "description": "HF RM standard of care defined in the country (France or Germany)",
+              "armGroupLabels": [
+                "Standard remote monitoring"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Composite measure of all-cause mortality and HF hospitalizations",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "All-cause mortality",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            },
+            {
+              "measure": "HF mortality",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            },
+            {
+              "measure": "HF hospitalizations",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            },
+            {
+              "measure": "HF readmissions",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            },
+            {
+              "measure": "HF outpatient visits",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            },
+            {
+              "measure": "All cause hospitalizations",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            },
+            {
+              "measure": "HF hospitalization duration",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            },
+            {
+              "measure": "Proportion of patients without contraindications receiving 4- drug GDMT",
+              "timeFrame": "At 12 months"
+            },
+            {
+              "measure": "Proportion of patients achieving ≥ 50% target doses or maximum tolerated doses for each drug class",
+              "timeFrame": "At 12 months"
+            },
+            {
+              "measure": "Proportion of patients achieving 100% target doses or maximum tolerated doses for each drug class",
+              "timeFrame": "At 12 months"
+            },
+            {
+              "measure": "Minnesota Living with Heart Failure Questionnaire (MLHFQ) total score",
+              "description": "The Minnesota Living With Heart Failure Questionnaire (MLHFQ) total score ranges from a minimum of 0 (best possible health-related quality of life) to a maximum of 105 (worst possible health-related quality of life).",
+              "timeFrame": "At baseline and at 12 months"
+            },
+            {
+              "measure": "Rate of patients who completed the study follow-up",
+              "timeFrame": "At 12 months"
+            },
+            {
+              "measure": "Rate of premature study discontinuation due to withdrawal of consent for remote monitoring",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            },
+            {
+              "measure": "Data completion rate",
+              "timeFrame": "At 12 months"
+            },
+            {
+              "measure": "Adverse events linked to the device during the follow-up",
+              "timeFrame": "From enrollment to the end of follow-up at 12 months"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Patient aged 18-85\n* Patient diagnosed with a New York Heart Association (NYHA) class II or III\n* Patients with left ventricular ejection fraction ≼ 40 %\n* Patient implanted with an ICD or CRT-D (BiV and/or LBBA pacing) since at least 30 days and compatible with SignalHF (Biotronik, Boston Scientific and Medtronic)\n* Non-activation of others HF multisensor algorithms\n* Patient remote monitored on Implicity CIED platform\n* Patient with a documented diagnosis of heart failure, eligible to reimbursement in France or Germany for HF remote monitoring\n* Patient is willing to be remotely monitored for heart failure\n* HF treated according to European Society of Cardiology (ESC) guidelines\n\nExclusion Criteria:\n\n* Patients undergoing or awaiting heart transplant or left ventricular assist device (LVAD) procedures\n* Patients with a life expectancy of less than 12 months\n* Patients enrolled in concurrent clinical studies\n* Patients with a history of non-compliance with medical care or inability to comply with the study protocol\n* Patients already receiving remote monitoring for heart failure\n* Pregnant or breastfeeding women\n* Subjects under legal protection",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "maximumAge": "85 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ]
+        },
+        "contactsLocationsModule": {
+          "locations": [
+            {
+              "facility": "Implicity",
+              "status": "RECRUITING",
+              "city": "Paris",
+              "zip": "75002",
+              "country": "France",
+              "contacts": [
+                {
+                  "name": "Arnaud Rosier, MD",
+                  "role": "CONTACT",
+                  "phone": "+33(0) 7 43 39 91 48",
+                  "email": "contact@implicity.com"
+                }
+              ],
+              "geoPoint": {
+                "lat": 48.85341,
+                "lon": 2.3488
+              }
+            }
+          ]
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D006333",
+              "term": "Heart Failure"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D006331",
+              "term": "Heart Diseases"
+            },
+            {
+              "id": "D002318",
+              "term": "Cardiovascular Diseases"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07224906",
+          "orgStudyIdInfo": {
+            "id": "PRT-020"
+          },
+          "organization": {
+            "fullName": "HemoCept Inc.",
+            "class": "INDUSTRY"
+          },
+          "briefTitle": "Observational Study of Patients Undergoing Diagnostic Right Heart Catheterization",
+          "officialTitle": "Observational Study of the HemoCept Device During Right Heart Catheterization at Boulder Heart"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2026-04",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2025-12-01",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2027-01",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2027-01",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2025-10-31",
+          "studyFirstSubmitQcDate": "2025-11-03",
+          "studyFirstPostDateStruct": {
+            "date": "2025-11-05",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2026-04-09",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-04-13",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "HemoCept Inc.",
+            "class": "INDUSTRY"
+          }
+        },
+        "oversightModule": {
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "The objective of this observational pilot study is to collect HemoCept device data from subjects undergoing diagnostic right heart catheterization (RHC) procedures."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Pulmonary Hypertension",
+            "Congestive Heart Failure(CHF)",
+            "Valve Disease, Heart"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "patientRegistry": false,
+          "designInfo": {
+            "observationalModel": "COHORT",
+            "timePerspective": "PROSPECTIVE"
+          },
+          "enrollmentInfo": {
+            "count": 50,
+            "type": "ESTIMATED"
+          }
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Association between device measurements and Pulmonary Capillary Wedge Pressure",
+              "description": "The correlation of HemoCept device measurements to Pulmonary Capillary Wedge Pressure (PCWP) measured during right heart catheterization.",
+              "timeFrame": "Day 1"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Subjects or representatives must have voluntarily signed the informed consent form before any study related procedures.\n* Subjects can be any gender but must be age 18 or older.\n* Subject is able and willing to provide informed consent and HIPAA authorization.\n* Subject is able and willing to meet all study requirements.\n* Scheduled for a diagnostic right heart catheterization (RHC-only or combined RHC+LHC; left-heart-only procedures are not eligible)\n\nExclusion Criteria:\n\n* Subject is pregnant, breastfeeding, or intends to become pregnant during this study.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ],
+          "studyPopulation": "Subjects above the age of 18 who meet all inclusion/exclusion criteria.",
+          "samplingMethod": "PROBABILITY_SAMPLE"
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Katharine Adkins",
+              "role": "CONTACT",
+              "phone": "303-442-2395",
+              "email": "kathari.adkins@bch.org"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "Boulder Heart",
+              "status": "RECRUITING",
+              "city": "Boulder",
+              "state": "Colorado",
+              "zip": "80303",
+              "country": "United States",
+              "contacts": [
+                {
+                  "name": "Katharine Adkins",
+                  "role": "CONTACT",
+                  "phone": "303-442-2395",
+                  "email": "kathari.adkins@bch.org"
+                },
+                {
+                  "name": "Scott Blois, MD",
+                  "role": "PRINCIPAL_INVESTIGATOR"
+                }
+              ],
+              "geoPoint": {
+                "lat": 40.01499,
+                "lon": -105.27055
+              }
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "UNDECIDED"
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D006976",
+              "term": "Hypertension, Pulmonary"
+            },
+            {
+              "id": "D006333",
+              "term": "Heart Failure"
+            },
+            {
+              "id": "D006349",
+              "term": "Heart Valve Diseases"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D008171",
+              "term": "Lung Diseases"
+            },
+            {
+              "id": "D012140",
+              "term": "Respiratory Tract Diseases"
+            },
+            {
+              "id": "D006973",
+              "term": "Hypertension"
+            },
+            {
+              "id": "D014652",
+              "term": "Vascular Diseases"
+            },
+            {
+              "id": "D002318",
+              "term": "Cardiovascular Diseases"
+            },
+            {
+              "id": "D006331",
+              "term": "Heart Diseases"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06557798",
+          "orgStudyIdInfo": {
+            "id": "CD23/157535"
+          },
+          "organization": {
+            "fullName": "The Leeds Teaching Hospitals NHS Trust",
+            "class": "OTHER"
+          },
+          "briefTitle": "REdo Transcatheter Aortic VALVE Implantation for the Management of Transcatheter Aortic Valve Failure",
+          "officialTitle": "Prospective, Multi-centre Clinical Investigation Evaluating the Outcomes of Patients Treated by Redo Transcatheter Aortic Valve Implantation for Bioprosthetic Valve Failure of a Transcatheter Aortic Valve",
+          "acronym": "REVALVE"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2026-01",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2024-12-12",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2027-06",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2033-03",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2024-08-09",
+          "studyFirstSubmitQcDate": "2024-08-13",
+          "studyFirstPostDateStruct": {
+            "date": "2024-08-16",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2026-03-31",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-04-06",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "The Leeds Teaching Hospitals NHS Trust",
+            "class": "OTHER"
+          },
+          "collaborators": [
+            {
+              "name": "Medtronic",
+              "class": "INDUSTRY"
+            },
+            {
+              "name": "NAMSA",
+              "class": "OTHER"
+            }
+          ]
+        },
+        "oversightModule": {
+          "oversightHasDmc": true,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "Transcatheter aortic valve implantation (TAVI) is a key-hole technique to replace an aortic heart valve that is narrowed and/or leaking. Although TAVI is a safe and effective treatment for a faulty aortic heart valve, the new TAVI valve will not last forever. Because it is a 'tissue' valve (made from the lining of a cow or pig heart), the valve will fail after a period of time as the tissue degenerates.\n\nWhen the TAVI valve fails, a viable treatment option is to perform a 'Redo TAVI' procedure, implanting a second TAVI valve inside the first failing valve.\n\nThe main purpose of this study is to carefully evaluate patients being treated by Redo TAVI in order to document the short-term and long-term outcomes of the procedure. The study will also obtain information about which factors predict those outcomes.\n\nThe study will also assess outcomes in patients who present with TAVI valve failure but are not suitable for Redo TAVI, and instead are treated either by open-heart surgery and surgical aortic valve replacement, or by medical therapy (medication).\n\nThe study will provide doctors the information they need to understand the best way to treat patients who present with TAVI valve failure, and in particular how to perform Redo TAVI procedures with the best possible outcomes for patients.",
+          "detailedDescription": "To determine the acute and long-term outcomes of Redo Transcatheter Aortic Valve Implantation (TAVI) for the treatment of Bioprosthetic Valve Failure (BVF) affecting Transcatheter Aortic Heart Valves (THVs)\n\nTo determine the factors which predict the acute and long-term outcomes of Redo TAVI\n\nTo determine the proportion of patients presenting with BVF affecting THVs who are deemed unsuitable for Redo TAVI by the Heart Team\n\nTo determine the acute and long-term outcomes of surgical explantation and aortic valve replacement (AVR) for the treatment of BVF affecting THVs\n\nTo determine the survival of patients presenting with BVF affecting THVs who are managed conservatively - including optimal medical therapy (OMT) +/- balloon aortic valvuloplasty (BAV)"
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Aortic Valve Stenosis"
+          ],
+          "keywords": [
+            "Bioprosthetic Valve Failure"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "patientRegistry": false,
+          "designInfo": {
+            "observationalModel": "COHORT",
+            "timePerspective": "PROSPECTIVE"
+          },
+          "enrollmentInfo": {
+            "count": 550,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Redo TAVI",
+              "description": "Redo Trans-catheter Aortic Valve Implantation for Bioprosthetic Valve Failure of a Trans-catheter Aortic Valve",
+              "interventionNames": [
+                "Device: Any commercially available Edwards or Medtronic transcatheter aortic valve with the TAV-in-TAV (Redo TAVI) indication"
+              ]
+            },
+            {
+              "label": "Explant",
+              "description": "Surgical explantation with aortic valve replacement",
+              "interventionNames": [
+                "Procedure: Surgical explantation and aortic valve replacement"
+              ]
+            },
+            {
+              "label": "Optimal Medical Therapy",
+              "description": "Conservative treatment, including optimal medical therapy +/- balloon aortic valvuloplasty",
+              "interventionNames": [
+                "Other: Conservative management"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "DEVICE",
+              "name": "Any commercially available Edwards or Medtronic transcatheter aortic valve with the TAV-in-TAV (Redo TAVI) indication",
+              "description": "Redo TAVI will be performed using any commercially available Edwards or Medtronic transcatheter aortic valve platforms that have the TAV-in-TAV (Redo TAVI) indication according to the preferences of the local team in keeping with standard clinical care.",
+              "armGroupLabels": [
+                "Redo TAVI"
+              ]
+            },
+            {
+              "type": "PROCEDURE",
+              "name": "Surgical explantation and aortic valve replacement",
+              "description": "Surgical explantation of all or part of the index transcatheter aortic valve, with open implantation of a new surgical or transcatheter aortic valve replacement will be performed according to the preferences of the local team in keeping with standard clinical care. Any commercially available approved surgical or transcatheter aortic valve may be used. Additional surgery, such as aortic root replacement, root enlargement, CABG, mitral valve repair/replacement, etc. will be performed at the discretion of the local team.",
+              "armGroupLabels": [
+                "Explant"
+              ]
+            },
+            {
+              "type": "OTHER",
+              "name": "Conservative management",
+              "description": "Conservative treatment, including optimal medical therapy +/- balloon aortic valvuloplasty",
+              "armGroupLabels": [
+                "Optimal Medical Therapy"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "REVALVE success (Redo TAVI)",
+              "description": "Correct positioning of a single prosthetic heart valve into the proper anatomic location, intended performance of the valve (mean gradient \\<20mmHg, peak velocity \\<3 m/s, Doppler velocity index ≥0.25. aortic regurgitation \\< moderate), Freedom from mortality, coronary obstruction, unplanned coronary revascularisation, surgery or intervention related to the device",
+              "timeFrame": "30 days"
+            },
+            {
+              "measure": "Freedom from death/stroke/re-hospitalisation for valve or procedure-related causes (Redo TAVI)",
+              "description": "Composite outcome of freedom from death/stroke/re-hospitalisation for valve or procedure-related causes",
+              "timeFrame": "12 months"
+            },
+            {
+              "measure": "Valve Academic Research Consortium 3 (VARC3) Early Safety (EXPLANT)",
+              "description": "Composite outcome of freedom from: death/stroke/VARC 3-4 bleeding/major vascular, access-related, or cardiac structural complication/AKI 3 or 4/moderate or severe AR/new permanent pacemaker/device-related surgery or intervention",
+              "timeFrame": "30 days"
+            },
+            {
+              "measure": "Freedom from death/stroke/re-hospitalisation for valve or procedure-related causes (EXPLANT)",
+              "description": "Composite outcome of freedom from death/stroke/re-hospitalisation for valve or procedure-related causes",
+              "timeFrame": "12 months"
+            },
+            {
+              "measure": "Freedom from death/stroke/re-hospitalisation for valve or procedure-related causes (OMT)",
+              "description": "Composite outcome of freedom from death/stroke/re-hospitalisation for valve or procedure-related causes",
+              "timeFrame": "12 months"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "Valve Academic Research Consortium 3 (VARC3) Technical Success (Redo TAVI and EXPLANT)",
+              "description": "Freedom from mortality, successful access, delivery of the device, and retrieval of the delivery system, correct positioning of a single prosthetic heart valve into the proper anatomical location, freedom from surgery or intervention related to the device or to a major vascular or access-related, or cardiac structural complication",
+              "timeFrame": "End of procedure"
+            },
+            {
+              "measure": "Valve Academic Research Consortium 3 (VARC3) Device Success (Redo TAVI and EXPLANT)",
+              "description": "Technical success, Freedom from mortality, Freedom from surgery or intervention related to the device, or to a major vascular or access-related or cardiac structural complication, Intended performance of the valve (mean gradient \\<20 mmHg, peak velocity \\<3 m/s, Doppler velocity index ≥0.25, aortic regurgitation \\< moderate)",
+              "timeFrame": "30 days"
+            },
+            {
+              "measure": "Valve Academic Research Consortium 3 (VARC3) Early Safety (Redo TAVI)",
+              "description": "Freedom from: death/stroke/VARC 2-4 bleeding (only VARC 3-4 for EXPLANT) /major vascular, access-related, or cardiac structural complication/Acute kidney injury (AKI) 3 or 4/moderate or severe Aortic Regurgitation/new permanent pacemaker/device-related surgery or intervention",
+              "timeFrame": "30 days"
+            },
+            {
+              "measure": "Peak and mean invasive gradient post-procedure (Redo TAVI)",
+              "description": "Invasive pressure measurements",
+              "timeFrame": "End of procedure"
+            },
+            {
+              "measure": "In-hospital Clinical Outcomes",
+              "description": "All-cause mortality; All stroke; Myocardial infarction; Coronary artery obstruction; Unplanned coronary revascularisation (PCI or CABG); Bleeding (VARC 1-4); Major or minor Vascular and access-related complications; Cardiac structural complications; Permanent pacemaker implantation; Acute kidney injury (AKI) stage 1-4; Endocarditis; Clinically significant valve thrombosis",
+              "timeFrame": "Immediately after the procedure/surgery"
+            },
+            {
+              "measure": "Echocardiographic Assessment: Peak velocity",
+              "description": "Peak velocity",
+              "timeFrame": "Pre-discharge or at 30 days, 1, 3, 5 years"
+            },
+            {
+              "measure": "Echocardiographic Assessment: Mean gradient",
+              "description": "Mean gradient",
+              "timeFrame": "Pre-discharge or at 30 days, 1, 3, 5 years"
+            },
+            {
+              "measure": "Echocardiographic Assessment: Aortic valve area",
+              "description": "Aortic valve area",
+              "timeFrame": "Pre-discharge or at 30 days, 1, 3, 5 years"
+            },
+            {
+              "measure": "Echocardiographic Assessment: Patient-prosthesis mismatch",
+              "description": "Patient-prosthesis mismatch",
+              "timeFrame": "Pre-discharge or at 30 days"
+            },
+            {
+              "measure": "Echocardiographic Assessment: Aortic Regurgitation - paravalvular, transvalvular or total",
+              "description": "Aortic Regurgitation - paravalvular, transvalvular or total",
+              "timeFrame": "Pre-discharge or at 30 days, 1, 3, 5 years"
+            },
+            {
+              "measure": "Echocardiographic Assessment: Left ventricular systolic function",
+              "description": "Left ventricular systolic function",
+              "timeFrame": "Pre-discharge or at 30 days, 1, 3, 5 years"
+            },
+            {
+              "measure": "Clinical Outcomes",
+              "description": "All-cause mortality; Cardiovascular mortality; Valve-related mortality; Hospitalisation; Cardiovascular hospitalisation; Hospitalisation for valve or procedure-related causes; All stroke; Myocardial infarction; Coronary angiography; Coronary revascularization; Bioprosthetic valve dysfunction: i. Structural valve deterioration; ii. Non-structural valve deterioration (Prosthesis-patient mismatch, Paravalvular aortic regurgitation, Other) iii. Thrombosis iv. Endocarditis; Bioprosthetic valve failure; Aortic valve re-intervention",
+              "timeFrame": "1, 3 and 5 years"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n1\\. Bio-prosthetic Valve Failure (BVF) of a Transcatheter Aortic Valve requiring possible reintervention\n\nExclusion Criteria:\n\n1. Bio-prosthetic Valve Failure due solely to paravalvular aortic regurgitation\n2. Active endocarditis\n3. Untreated acute valve thrombosis\n4. Life-expectancy less than 1 year\n5. Subject is less than legal age of consent, legally incompetent, or otherwise vulnerable\n6. Pregnant or nursing",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ],
+          "studyPopulation": "All patients presenting to the Heart Team with bio-prosthetic valve failure affecting a transcatheter aortic valve",
+          "samplingMethod": "NON_PROBABILITY_SAMPLE"
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Dave Pickles",
+              "role": "CONTACT",
+              "phone": "+441132433144",
+              "email": "dave.pickles@nhs.net"
+            },
+            {
+              "name": "Benaka Karanth",
+              "role": "CONTACT",
+              "phone": "+44 1757 270044",
+              "email": "bkaranth@namsa.com"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Daniel Blackman, MD",
+              "affiliation": "Leeds Teaching Hospitals NHS Trust",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "Aalborg Universitethospital",
+              "status": "RECRUITING",
+              "city": "Aalborg",
+              "country": "Denmark",
+              "geoPoint": {
+                "lat": 57.048,
+                "lon": 9.9187
+              }
+            },
+            {
+              "facility": "Århus Universitetshospital",
+              "status": "RECRUITING",
+              "city": "Aarhus",
+              "country": "Denmark",
+              "geoPoint": {
+                "lat": 56.15674,
+                "lon": 10.21076
+              }
+            },
+            {
+              "facility": "Rigshospitalet",
+              "status": "RECRUITING",
+              "city": "Copenhagen",
+              "country": "Denmark",
+              "geoPoint": {
+                "lat": 55.67594,
+                "lon": 12.56553
+              }
+            },
+            {
+              "facility": "HUS Helsinki University Hospital",
+              "status": "RECRUITING",
+              "city": "Helsinki",
+              "country": "Finland",
+              "geoPoint": {
+                "lat": 60.16952,
+                "lon": 24.93545
+              }
+            },
+            {
+              "facility": "Turku University Hospital",
+              "status": "RECRUITING",
+              "city": "Turku",
+              "country": "Finland",
+              "geoPoint": {
+                "lat": 60.45148,
+                "lon": 22.26869
+              }
+            },
+            {
+              "facility": "Clinical Saint Augustin - Elsan",
+              "status": "RECRUITING",
+              "city": "Bordeaux",
+              "country": "France",
+              "geoPoint": {
+                "lat": 44.84124,
+                "lon": -0.58046
+              }
+            },
+            {
+              "facility": "Brest University Hospital Centre",
+              "status": "RECRUITING",
+              "city": "Brest",
+              "country": "France",
+              "geoPoint": {
+                "lat": 48.39029,
+                "lon": -4.48628
+              }
+            },
+            {
+              "facility": "Henri Mondor University Hospital",
+              "status": "RECRUITING",
+              "city": "Créteil",
+              "country": "France",
+              "geoPoint": {
+                "lat": 48.79266,
+                "lon": 2.46569
+              }
+            },
+            {
+              "facility": "ICPS Hôpital privé Jacques-Cartier",
+              "status": "RECRUITING",
+              "city": "Massy",
+              "country": "France",
+              "geoPoint": {
+                "lat": 48.72692,
+                "lon": 2.28301
+              }
+            },
+            {
+              "facility": "Centre Hospitalier Universitaire de Montpellier",
+              "status": "RECRUITING",
+              "city": "Montpellier",
+              "country": "France",
+              "geoPoint": {
+                "lat": 43.61093,
+                "lon": 3.87635
+              }
+            },
+            {
+              "facility": "University Hospital of Nimes",
+              "status": "RECRUITING",
+              "city": "Nîmes",
+              "country": "France",
+              "geoPoint": {
+                "lat": 43.83665,
+                "lon": 4.35788
+              }
+            },
+            {
+              "facility": "Hospital Marie Lannelongue",
+              "status": "RECRUITING",
+              "city": "Paris",
+              "country": "France",
+              "geoPoint": {
+                "lat": 48.85341,
+                "lon": 2.3488
+              }
+            },
+            {
+              "facility": "Institute Mutualiste Montsouris",
+              "status": "RECRUITING",
+              "city": "Paris",
+              "country": "France",
+              "geoPoint": {
+                "lat": 48.85341,
+                "lon": 2.3488
+              }
+            },
+            {
+              "facility": "Les Hospital Universitaires de Strasbourg",
+              "status": "RECRUITING",
+              "city": "Strasbourg",
+              "country": "France",
+              "geoPoint": {
+                "lat": 48.58392,
+                "lon": 7.74553
+              }
+            },
+            {
+              "facility": "Clinique Pasteur Toulouse",
+              "status": "RECRUITING",
+              "city": "Toulouse",
+              "country": "France",
+              "geoPoint": {
+                "lat": 43.60426,
+                "lon": 1.44367
+              }
+            },
+            {
+              "facility": "CHRU Hospitals of Tours",
+              "status": "RECRUITING",
+              "city": "Tours",
+              "country": "France",
+              "geoPoint": {
+                "lat": 47.39484,
+                "lon": 0.70398
+              }
+            },
+            {
+              "facility": "Medipole Lyon-Villeurbanne",
+              "status": "RECRUITING",
+              "city": "Villeurbanne",
+              "country": "France",
+              "geoPoint": {
+                "lat": 45.76601,
+                "lon": 4.8795
+              }
+            },
+            {
+              "facility": "Kerckhoff Klinik",
+              "status": "RECRUITING",
+              "city": "Bad Nauheim",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 50.36463,
+                "lon": 8.73859
+              }
+            },
+            {
+              "facility": "Herz- und Diabeteszentrum NRW",
+              "status": "RECRUITING",
+              "city": "Bad Oeynhausen",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 52.20699,
+                "lon": 8.80365
+              }
+            },
+            {
+              "facility": "Klinikum Dortmund GmbH - St. Johannes Hospital",
+              "status": "RECRUITING",
+              "city": "Dortmund",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 51.51494,
+                "lon": 7.466
+              }
+            },
+            {
+              "facility": "Herzzentrum Dresden Universitätsklinik",
+              "status": "RECRUITING",
+              "city": "Dresden",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 51.05089,
+                "lon": 13.73832
+              }
+            },
+            {
+              "facility": "Universitatsklinikum Dusseldorf (University Hospital Dusseldorf)",
+              "status": "RECRUITING",
+              "city": "Düsseldorf",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 51.22319,
+                "lon": 6.77927
+              }
+            },
+            {
+              "facility": "Universitatsklinikum Frankfurt",
+              "status": "RECRUITING",
+              "city": "Frankfurt",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 49.68333,
+                "lon": 10.53333
+              }
+            },
+            {
+              "facility": "Asklepios Klinik St. Georg",
+              "status": "RECRUITING",
+              "city": "Hamburg",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 53.55073,
+                "lon": 9.99302
+              }
+            },
+            {
+              "facility": "Universitätsklinikum Schleswig-Holstein (UKSH)",
+              "status": "RECRUITING",
+              "city": "Kiel",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 54.32133,
+                "lon": 10.13489
+              }
+            },
+            {
+              "facility": "HELIOS Herzzentrum Leipzig GmbH",
+              "status": "RECRUITING",
+              "city": "Leipzig",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 51.33962,
+                "lon": 12.37129
+              }
+            },
+            {
+              "facility": "Universitätsklinikum Schleswig-Holstein (UKSH)",
+              "status": "RECRUITING",
+              "city": "Lübeck",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 53.86893,
+                "lon": 10.68729
+              }
+            },
+            {
+              "facility": "LMU Klinikum",
+              "status": "RECRUITING",
+              "city": "München",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 51.60698,
+                "lon": 13.31243
+              }
+            },
+            {
+              "facility": "Universitatsklinikum Ulm (University Hospital Ulm)",
+              "status": "RECRUITING",
+              "city": "Ulm",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 48.39841,
+                "lon": 9.99155
+              }
+            },
+            {
+              "facility": "Shaare Zedek Medical Center",
+              "status": "RECRUITING",
+              "city": "Jerusalem",
+              "country": "Israel",
+              "geoPoint": {
+                "lat": 31.76904,
+                "lon": 35.21633
+              }
+            },
+            {
+              "facility": "Rabin Medical Center - Belinson Campus",
+              "status": "RECRUITING",
+              "city": "Petah Tikva",
+              "country": "Israel",
+              "geoPoint": {
+                "lat": 32.08707,
+                "lon": 34.88747
+              }
+            },
+            {
+              "facility": "Azienda Ospedaliero Universitaria Policlinico Vittorio Emanuele",
+              "status": "RECRUITING",
+              "city": "Catania",
+              "country": "Italy",
+              "geoPoint": {
+                "lat": 37.49223,
+                "lon": 15.07041
+              }
+            },
+            {
+              "facility": "Ospedale San Martino - IRCCS Ospedale Policlinico",
+              "status": "RECRUITING",
+              "city": "Genova",
+              "country": "Italy",
+              "geoPoint": {
+                "lat": 45.21604,
+                "lon": 11.87211
+              }
+            },
+            {
+              "facility": "Centro Cardiologico Monzino",
+              "status": "RECRUITING",
+              "city": "Milan",
+              "country": "Italy",
+              "geoPoint": {
+                "lat": 42.78235,
+                "lon": 12.59836
+              }
+            },
+            {
+              "facility": "IRCCS Ospedale San Raffaele",
+              "status": "RECRUITING",
+              "city": "Milan",
+              "country": "Italy",
+              "geoPoint": {
+                "lat": 42.78235,
+                "lon": 12.59836
+              }
+            },
+            {
+              "facility": "IRCSS Policlinico San Donato",
+              "status": "RECRUITING",
+              "city": "San Donato Milanese",
+              "country": "Italy",
+              "geoPoint": {
+                "lat": 45.41047,
+                "lon": 9.26838
+              }
+            },
+            {
+              "facility": "Ospedale Borgo Trento - Azienda Ospedaliera Universitaria Integrata Verona",
+              "status": "RECRUITING",
+              "city": "Verona",
+              "country": "Italy",
+              "geoPoint": {
+                "lat": 45.43854,
+                "lon": 10.9938
+              }
+            },
+            {
+              "facility": "Amphia Hospital",
+              "status": "RECRUITING",
+              "city": "Breda",
+              "country": "Netherlands",
+              "geoPoint": {
+                "lat": 51.58656,
+                "lon": 4.77596
+              }
+            },
+            {
+              "facility": "Maastricht University Medical Center (MUMC)",
+              "status": "RECRUITING",
+              "city": "Maastricht",
+              "country": "Netherlands",
+              "geoPoint": {
+                "lat": 50.84833,
+                "lon": 5.68889
+              }
+            },
+            {
+              "facility": "Erasmus University Medical Center",
+              "status": "RECRUITING",
+              "city": "Rotterdam",
+              "country": "Netherlands",
+              "geoPoint": {
+                "lat": 51.9225,
+                "lon": 4.47917
+              }
+            },
+            {
+              "facility": "Haukeland Sykehus",
+              "status": "RECRUITING",
+              "city": "Bergen",
+              "country": "Norway",
+              "geoPoint": {
+                "lat": 60.39299,
+                "lon": 5.32415
+              }
+            },
+            {
+              "facility": "Oslo University Hospital",
+              "status": "RECRUITING",
+              "city": "Oslo",
+              "country": "Norway",
+              "geoPoint": {
+                "lat": 59.91273,
+                "lon": 10.74609
+              }
+            },
+            {
+              "facility": "Sahlgrenska University Hospital",
+              "status": "RECRUITING",
+              "city": "Gothenburg",
+              "country": "Sweden",
+              "geoPoint": {
+                "lat": 57.70716,
+                "lon": 11.96679
+              }
+            },
+            {
+              "facility": "Skånes Universitetssjukhus Lund",
+              "status": "RECRUITING",
+              "city": "Lund",
+              "country": "Sweden",
+              "geoPoint": {
+                "lat": 55.70584,
+                "lon": 13.19321
+              }
+            },
+            {
+              "facility": "Nya Karolinska Sjukhuset Solna",
+              "status": "RECRUITING",
+              "city": "Solna",
+              "country": "Sweden",
+              "geoPoint": {
+                "lat": 59.36004,
+                "lon": 18.00086
+              }
+            },
+            {
+              "facility": "Inselspital - Universitätsspital Bern",
+              "status": "RECRUITING",
+              "city": "Bern",
+              "country": "Switzerland",
+              "geoPoint": {
+                "lat": 46.94809,
+                "lon": 7.44744
+              }
+            },
+            {
+              "facility": "Luzerner Kantonsspital",
+              "status": "RECRUITING",
+              "city": "Lucerne",
+              "country": "Switzerland",
+              "geoPoint": {
+                "lat": 47.05048,
+                "lon": 8.30635
+              }
+            },
+            {
+              "facility": "Queen Elizabeth Hospital",
+              "status": "RECRUITING",
+              "city": "Birmingham",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 52.48142,
+                "lon": -1.89983
+              }
+            },
+            {
+              "facility": "Royal Sussex County Hospital",
+              "status": "RECRUITING",
+              "city": "Brighton",
+              "zip": "BN2 1ES",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 50.82838,
+                "lon": -0.13947
+              }
+            },
+            {
+              "facility": "Bristol Royal Infirmary",
+              "status": "RECRUITING",
+              "city": "Bristol",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 51.45523,
+                "lon": -2.59665
+              }
+            },
+            {
+              "facility": "University Hospital of Wales",
+              "status": "RECRUITING",
+              "city": "Cardiff",
+              "zip": "CF14 4XW",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 51.48,
+                "lon": -3.18
+              }
+            },
+            {
+              "facility": "Golden Jubilee National Hospital",
+              "status": "RECRUITING",
+              "city": "Glasgow",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 55.86515,
+                "lon": -4.25763
+              }
+            },
+            {
+              "facility": "Leeds Teaching Hospitals NHS Trust",
+              "status": "RECRUITING",
+              "city": "Leeds",
+              "zip": "LS1 3EX",
+              "country": "United Kingdom",
+              "contacts": [
+                {
+                  "name": "REVALVE Study Manager",
+                  "role": "CONTACT",
+                  "phone": "441132432799",
+                  "email": "revalve@nhs.net"
+                }
+              ],
+              "geoPoint": {
+                "lat": 53.79648,
+                "lon": -1.54785
+              }
+            },
+            {
+              "facility": "Glenfield Hospital",
+              "status": "RECRUITING",
+              "city": "Leicester",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 52.6386,
+                "lon": -1.13169
+              }
+            },
+            {
+              "facility": "Guys and St Thomas' NHS Foundation Trust",
+              "status": "RECRUITING",
+              "city": "London",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 51.50853,
+                "lon": -0.12574
+              }
+            },
+            {
+              "facility": "St. George's Hospital",
+              "status": "RECRUITING",
+              "city": "London",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 51.50853,
+                "lon": -0.12574
+              }
+            },
+            {
+              "facility": "Manchester Royal Infirmary",
+              "status": "RECRUITING",
+              "city": "Manchester",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 53.48095,
+                "lon": -2.23743
+              }
+            },
+            {
+              "facility": "Freeman Hospital",
+              "status": "RECRUITING",
+              "city": "Newcastle upon Tyne",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 54.97328,
+                "lon": -1.61396
+              }
+            },
+            {
+              "facility": "Oxford University Hospitals NHS Foundation Trust",
+              "status": "RECRUITING",
+              "city": "Oxford",
+              "zip": "OX3 9DU",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 51.75222,
+                "lon": -1.25596
+              }
+            },
+            {
+              "facility": "University Hospital Southampton NHS Foundation Trust",
+              "status": "RECRUITING",
+              "city": "Southampton",
+              "zip": "SO16 6YD",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 50.90395,
+                "lon": -1.40428
+              }
+            },
+            {
+              "facility": "New Cross Hospital",
+              "status": "RECRUITING",
+              "city": "Wolverhampton",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 52.58547,
+                "lon": -2.12296
+              }
+            }
+          ]
+        },
+        "referencesModule": {
+          "references": [
+            {
+              "pmid": "30883053",
+              "type": "BACKGROUND",
+              "citation": "Popma JJ, Deeb GM, Yakubov SJ, Mumtaz M, Gada H, O'Hair D, Bajwa T, Heiser JC, Merhi W, Kleiman NS, Askew J, Sorajja P, Rovin J, Chetcuti SJ, Adams DH, Teirstein PS, Zorn GL 3rd, Forrest JK, Tchetche D, Resar J, Walton A, Piazza N, Ramlawi B, Robinson N, Petrossian G, Gleason TG, Oh JK, Boulware MJ, Qiao H, Mugglin AS, Reardon MJ; Evolut Low Risk Trial Investigators. Transcatheter Aortic-Valve Replacement with a Self-Expanding Valve in Low-Risk Patients. N Engl J Med. 2019 May 2;380(18):1706-1715. doi: 10.1056/NEJMoa1816885. Epub 2019 Mar 16."
+            },
+            {
+              "pmid": "30883058",
+              "type": "BACKGROUND",
+              "citation": "Mack MJ, Leon MB, Thourani VH, Makkar R, Kodali SK, Russo M, Kapadia SR, Malaisrie SC, Cohen DJ, Pibarot P, Leipsic J, Hahn RT, Blanke P, Williams MR, McCabe JM, Brown DL, Babaliaros V, Goldman S, Szeto WY, Genereux P, Pershad A, Pocock SJ, Alu MC, Webb JG, Smith CR; PARTNER 3 Investigators. Transcatheter Aortic-Valve Replacement with a Balloon-Expandable Valve in Low-Risk Patients. N Engl J Med. 2019 May 2;380(18):1695-1705. doi: 10.1056/NEJMoa1814052. Epub 2019 Mar 16."
+            },
+            {
+              "pmid": "34453165",
+              "type": "BACKGROUND",
+              "citation": "Vahanian A, Beyersdorf F, Praz F, Milojevic M, Baldus S, Bauersachs J, Capodanno D, Conradi L, De Bonis M, De Paulis R, Delgado V, Freemantle N, Gilard M, Haugaa KH, Jeppsson A, Juni P, Pierard L, Prendergast BD, Sadaba JR, Tribouilloy C, Wojakowski W; ESC/EACTS Scientific Document Group. 2021 ESC/EACTS Guidelines for the management of valvular heart disease. Eur Heart J. 2022 Feb 12;43(7):561-632. doi: 10.1093/eurheartj/ehab395. No abstract available."
+            },
+            {
+              "pmid": "33332149",
+              "type": "BACKGROUND",
+              "citation": "Otto CM, Nishimura RA, Bonow RO, Carabello BA, Erwin JP 3rd, Gentile F, Jneid H, Krieger EV, Mack M, McLeod C, O'Gara PT, Rigolin VH, Sundt TM 3rd, Thompson A, Toly C. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease: Executive Summary: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2021 Feb 2;143(5):e35-e71. doi: 10.1161/CIR.0000000000000932. Epub 2020 Dec 17."
+            },
+            {
+              "pmid": "33284653",
+              "type": "BACKGROUND",
+              "citation": "Fukuhara S, Brescia AA, Deeb GM. Surgical Explantation of Transcatheter Aortic Bioprostheses: An Analysis From the Society of Thoracic Surgeons Database. Circulation. 2020 Dec 8;142(23):2285-2287. doi: 10.1161/CIRCULATIONAHA.120.050499. Epub 2020 Dec 7. No abstract available."
+            },
+            {
+              "pmid": "34556271",
+              "type": "BACKGROUND",
+              "citation": "Bapat VN, Zaid S, Fukuhara S, Saha S, Vitanova K, Kiefer P, Squiers JJ, Voisine P, Pirelli L, von Ballmoos MW, Chu MWA, Rodes-Cabau J, DiMaio JM, Borger MA, Lange R, Hagl C, Denti P, Modine T, Kaneko T, Tang GHL; EXPLANT-TAVR Investigators. Surgical Explantation After TAVR Failure: Mid-Term Outcomes From the EXPLANT-TAVR International Registry. JACC Cardiovasc Interv. 2021 Sep 27;14(18):1978-1991. doi: 10.1016/j.jcin.2021.07.015."
+            },
+            {
+              "pmid": "30025572",
+              "type": "BACKGROUND",
+              "citation": "Tuzcu EM, Kapadia SR, Vemulapalli S, Carroll JD, Holmes DR Jr, Mack MJ, Thourani VH, Grover FL, Brennan JM, Suri RM, Dai D, Svensson LG. Transcatheter Aortic Valve Replacement of Failed Surgically Implanted Bioprostheses: The STS/ACC Registry. J Am Coll Cardiol. 2018 Jul 24;72(4):370-382. doi: 10.1016/j.jacc.2018.04.074."
+            },
+            {
+              "pmid": "34092097",
+              "type": "BACKGROUND",
+              "citation": "Testa L, Agnifili M, Van Mieghem NM, Tchetche D, Asgar AW, De Backer O, Latib A, Reimers B, Stefanini G, Trani C, Colombo A, Giannini F, Bartorelli A, Wojakowski W, Dabrowski M, Jagielak D, Banning AP, Kharbanda R, Moreno R, Schofer J, van Royen N, Pinto D, Serra A, Segev A, Giordano A, Brambilla N, Popolo Rubbio A, Casenghi M, Oreglia J, De Marco F, Tanja R, McCabe JM, Abizaid A, Voskuil M, Teles R, Biondi Zoccai G, Bianchi G, Sondergaard L, Bedogni F. Transcatheter Aortic Valve Replacement for Degenerated Transcatheter Aortic Valves: The TRANSIT International Project. Circ Cardiovasc Interv. 2021 Jun;14(6):e010440. doi: 10.1161/CIRCINTERVENTIONS.120.010440. Epub 2021 Jun 7."
+            },
+            {
+              "pmid": "33413929",
+              "type": "BACKGROUND",
+              "citation": "Landes U, Sathananthan J, Witberg G, De Backer O, Sondergaard L, Abdel-Wahab M, Holzhey D, Kim WK, Hamm C, Buzzatti N, Montorfano M, Ludwig S, Conradi L, Seiffert M, Guerrero M, El Sabbagh A, Rodes-Cabau J, Guimaraes L, Codner P, Okuno T, Pilgrim T, Fiorina C, Colombo A, Mangieri A, Eltchaninoff H, Nombela-Franco L, Van Wiechen MPH, Van Mieghem NM, Tchetche D, Schoels WH, Kullmer M, Tamburino C, Sinning JM, Al-Kassou B, Perlman GY, Danenberg H, Ielasi A, Fraccaro C, Tarantini G, De Marco F, Redwood SR, Lisko JC, Babaliaros VC, Laine M, Nerla R, Castriota F, Finkelstein A, Loewenstein I, Eitan A, Jaffe R, Ruile P, Neumann FJ, Piazza N, Alosaimi H, Sievert H, Sievert K, Russo M, Andreas M, Bunc M, Latib A, Godfrey R, Hildick-Smith D, Chuang MA, Blanke P, Leipsic J, Wood DA, Nazif TM, Kodali S, Barbanti M, Kornowski R, Leon MB, Webb JG. Transcatheter Replacement of Transcatheter Versus Surgically Implanted Aortic Valve Bioprostheses. J Am Coll Cardiol. 2021 Jan 5;77(1):1-14. doi: 10.1016/j.jacc.2020.10.053."
+            },
+            {
+              "pmid": "33272031",
+              "type": "BACKGROUND",
+              "citation": "Forrestal BJ, Case BC, Yerasi C, Shea C, Torguson R, Zhang C, Ben-Dor I, Deksissa T, Ali S, Satler LF, Shults C, Weissman G, Wang JC, Khan JM, Waksman R, Rogers T. Risk of Coronary Obstruction and Feasibility of Coronary Access After Repeat Transcatheter Aortic Valve Replacement With the Self-Expanding Evolut Valve: A Computed Tomography Simulation Study. Circ Cardiovasc Interv. 2020 Dec;13(12):e009496. doi: 10.1161/CIRCINTERVENTIONS.120.009496. Epub 2020 Dec 4."
+            },
+            {
+              "pmid": "33213747",
+              "type": "BACKGROUND",
+              "citation": "Ochiai T, Oakley L, Sekhon N, Komatsu I, Flint N, Kaewkes D, Yoon SH, Raschpichler M, Patel V, Tiwana R, Enta Y, Mahani S, Kim Y, Stegic J, Chakravarty T, Nakamura M, Cheng W, Makkar R. Risk of Coronary Obstruction Due to Sinus Sequestration in Redo Transcatheter Aortic Valve Replacement. JACC Cardiovasc Interv. 2020 Nov 23;13(22):2617-2627. doi: 10.1016/j.jcin.2020.09.022."
+            },
+            {
+              "pmid": "35926921",
+              "type": "BACKGROUND",
+              "citation": "Landes U, Richter I, Danenberg H, Kornowski R, Sathananthan J, De Backer O, Sondergaard L, Abdel-Wahab M, Yoon SH, Makkar RR, Thiele H, Kim WK, Hamm C, Buzzatti N, Montorfano M, Ludwig S, Schofer N, Voigtlaender L, Guerrero M, El Sabbagh A, Rodes-Cabau J, Mesnier J, Okuno T, Pilgrim T, Fiorina C, Colombo A, Mangieri A, Eltchaninoff H, Nombela-Franco L, Van Wiechen MPH, Van Mieghem NM, Tchetche D, Schoels WH, Kullmer M, Barbanti M, Tamburino C, Sinning JM, Al-Kassou B, Perlman GY, Ielasi A, Fraccaro C, Tarantini G, De Marco F, Witberg G, Redwood SR, Lisko JC, Babaliaros VC, Laine M, Nerla R, Finkelstein A, Eitan A, Jaffe R, Ruile P, Neumann FJ, Piazza N, Sievert H, Sievert K, Russo M, Andreas M, Bunc M, Latib A, Bruoha S, Godfrey R, Hildick-Smith D, Barbash I, Segev A, Maurovich-Horvat P, Szilveszter B, Spargias K, Aravadinos D, Nazif TM, Leon MB, Webb JG. Outcomes of Redo Transcatheter Aortic Valve Replacement According to the Initial and Subsequent Valve Type. JACC Cardiovasc Interv. 2022 Aug 8;15(15):1543-1554. doi: 10.1016/j.jcin.2022.05.016. Epub 2022 Jul 13."
+            },
+            {
+              "pmid": "33213826",
+              "type": "BACKGROUND",
+              "citation": "Carroll JD, Mack MJ, Vemulapalli S, Herrmann HC, Gleason TG, Hanzel G, Deeb GM, Thourani VH, Cohen DJ, Desai N, Kirtane AJ, Fitzgerald S, Michaels J, Krohn C, Masoudi FA, Brindis RG, Bavaria JE. STS-ACC TVT Registry of Transcatheter Aortic Valve Replacement. Ann Thorac Surg. 2021 Feb;111(2):701-722. doi: 10.1016/j.athoracsur.2020.09.002. Epub 2020 Nov 16."
+            },
+            {
+              "pmid": "40393632",
+              "type": "DERIVED",
+              "citation": "Blackman DJ, Aktaa S, Pickles D, Abdel-Wahab M, De Backer O, Van Mieghem NM, Treede H, Landes U, Bapat V, Hildick-Smith D, Barbanti M. REdo transcatheter aortic VALVE implantation for the management of transcatheter aortic valve failure: Design and rationale of the REVALVE study. Int J Cardiol. 2025 Sep 15;435:133400. doi: 10.1016/j.ijcard.2025.133400. Epub 2025 May 18."
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "NO"
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D001024",
+              "term": "Aortic Valve Stenosis"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D000082862",
+              "term": "Aortic Valve Disease"
+            },
+            {
+              "id": "D006349",
+              "term": "Heart Valve Diseases"
+            },
+            {
+              "id": "D006331",
+              "term": "Heart Diseases"
+            },
+            {
+              "id": "D002318",
+              "term": "Cardiovascular Diseases"
+            },
+            {
+              "id": "D014694",
+              "term": "Ventricular Outflow Obstruction"
+            }
+          ]
+        },
+        "interventionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D000072700",
+              "term": "Conservative Treatment"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D013812",
+              "term": "Therapeutics"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06785506",
+          "orgStudyIdInfo": {
+            "id": "MEC-2022-0408"
+          },
+          "organization": {
+            "fullName": "Erasmus Medical Center",
+            "class": "OTHER"
+          },
+          "briefTitle": "Multiple-biomarker Approach for Individualized Treatment of Heart Failure with Preserved Ejection Fraction",
+          "officialTitle": "A Dynamic, Multiple-biomarker Approach Aiming for Individualized Treatment of Heart Failure with Preserved Ejection Fraction (ADAPT-HFpEF)",
+          "acronym": "ADAPT-HFpEF"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2025-01",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2022-11-25",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2026-09-01",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2026-09-01",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2024-07-15",
+          "studyFirstSubmitQcDate": "2025-01-20",
+          "studyFirstPostDateStruct": {
+            "date": "2025-01-21",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2025-01-20",
+          "lastUpdatePostDateStruct": {
+            "date": "2025-01-21",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "PRINCIPAL_INVESTIGATOR",
+            "investigatorFullName": "Isabella Kardys",
+            "investigatorTitle": "Prof. dr., MD PhD",
+            "investigatorAffiliation": "Erasmus Medical Center"
+          },
+          "leadSponsor": {
+            "name": "Erasmus Medical Center",
+            "class": "OTHER"
+          },
+          "collaborators": [
+            {
+              "name": "Ikazia Hospital, Rotterdam",
+              "class": "OTHER"
+            },
+            {
+              "name": "Franciscus Gasthuis & Vlietland (Hospital)",
+              "class": "OTHER"
+            },
+            {
+              "name": "OLVG",
+              "class": "NETWORK"
+            },
+            {
+              "name": "Universitair Ziekenhuis Brussel",
+              "class": "OTHER"
+            },
+            {
+              "name": "Noordwest Ziekenhuisgroep",
+              "class": "OTHER"
+            }
+          ]
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false,
+          "isUsExport": false
+        },
+        "descriptionModule": {
+          "briefSummary": "The primary objective is to investigate the association between temporal evolutions of blood biomarkers and clinical adverse events, in order to produce a dynamic, individual, and accurate prediction model for patients with HFpEF.\n\nMoreover several secondary objectives will be investigated.",
+          "detailedDescription": "This is a prospective, observational multi-center cohort study which will be conducted at the cardiology departments of the Erasmus Medical Centre (EMC) as well as five other hospitals. A total of 200 HFpEF patients will be included in the study via the outpatient clinics. The follow-up period will constitute a minimum of 2 years and a maximum of 3.5 years. Clinical data will be collected at baseline and blood samples will be collected at baseline and subsequently every 6 months."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Heart Failure with Preserved Ejection Fraction",
+            "Heart Failure, Diastolic",
+            "Chronic Heart Failure"
+          ],
+          "keywords": [
+            "HFpEF",
+            "Heart failure",
+            "preserved ejection fraction",
+            "biomarkers"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "patientRegistry": false,
+          "designInfo": {
+            "observationalModel": "COHORT",
+            "timePerspective": "PROSPECTIVE"
+          },
+          "bioSpec": {
+            "retention": "SAMPLES_WITH_DNA",
+            "description": "Blood (EDTA plasma, citrate plasma, serum) and urine samples are taken at the day of inclusion and at follow-up visits, which will be performed every 6 months, until the end of the scheduled follow-up, or until the patient dies. The maximum total number of samples per patient is 8 (in patients with 3.5 year follow-up)."
+          },
+          "enrollmentInfo": {
+            "count": 200,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Heart failure patients visiting the outpatient clinic",
+              "description": "Heart failure patients visiting the outpatient clinic"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "The primary endpoint is the number of participants with a combined endpoint of: urgent visit resulting in intravenous therapy for HF, hospital readmission for acute or worsened HF, and cardiovascular death.",
+              "description": "This is a composite endpoint; therefore, the first occurrence of any of the described components will result in the endpoint being met for an individual patient.",
+              "timeFrame": "Every 6 months, up to 3,5 years"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "Number of participants with urgent visit resulting in intravenous therapy for heart failure",
+              "timeFrame": "Every 6 months, up to 3,5 years"
+            },
+            {
+              "measure": "Number of patients with hospital readmission for acute or worsened HF",
+              "timeFrame": "Every 6 months, up to 3.5 years"
+            },
+            {
+              "measure": "Number of participants with cardiovascular death.",
+              "timeFrame": "Every 6 months, up to 3.5 years"
+            },
+            {
+              "measure": "Number of participants with the combined endpoint urgent visit resulting in intravenous therapy for HF, hospital readmission for acute or worsened HF, and all-cause death.",
+              "description": "This is a composite endpoint; therefore, the first occurrence of any of the described components will result in the endpoint being met for an individual patient.",
+              "timeFrame": "Every 6 months, up to 3,5 years"
+            },
+            {
+              "measure": "Number of partcipants with all-cause death",
+              "timeFrame": "Every 6 months, up to 3,5 years"
+            },
+            {
+              "measure": "Number of participants with the combined endpoint of myocardial infarction (fatal and non-fatal), stroke (fatal and non-fatal), percutaneous coronary intervention (PCI) and coronary artery bypass grafting (CABG)",
+              "description": "This is a composite endpoint; therefore, the first occurrence of any of the described components will result in the endpoint being met for an individual patient.",
+              "timeFrame": "Every 6 months, up to 3,5 years"
+            },
+            {
+              "measure": "Number of participants with cardiovascular disease (includes all of the above-mentioned components, except all-cause death)",
+              "description": "This is a composite endpoint; therefore, the first occurrence of any of the described components will result in the endpoint being met for an individual patient.",
+              "timeFrame": "Every 6 months, up to 3,5 years"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Age of 18 years or older\n* Capable of understanding and signing informed consent\n* A diagnosis of HFpEF according to the HFA-PEFF diagnostic algorithm of the ESC or/and a high (90%) probability of HFpEF according to the H2FPEF score, i.e. a score of 6 or higher.\n\nExclusion Criteria:\n\n* History of LVEF ≤40%\n* Scheduled for surgery or intervention for both coronary and non-coronary indication within 6 months of inclusion\n* Impaired renal function, defined as eGFR \\< 20 mL/min/1.73 m2 (CKD-EPI) or requiring dialysis at the time of screening\n* Acute or chronic liver disease, defined by serum levels of transaminases or alkaline phosphatase more than three times the upper limit of normal at screening\n* COPD Gold stage IV\n* Congenital heart disease\n* Pregnancy\n* Coexistent condition with life expectancy of \\<1 year\n* Unlikely to appear at all scheduled follow-up visits\n* Linguistic barrier",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "18 Years",
+          "stdAges": [
+            "ADULT",
+            "OLDER_ADULT"
+          ],
+          "studyPopulation": "Patients with a (suspected) diagnosis of HFpEF will be recruited through the Cardiology outpatient clinics of the Erasmus MC and five other hospitals.",
+          "samplingMethod": "NON_PROBABILITY_SAMPLE"
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Isabella Kardys, Prof.",
+              "role": "CONTACT",
+              "phone": "+31650032051",
+              "email": "i.kardys@erasmusmc.nl"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "Noordwest Ziekenhuisgroep",
+              "status": "RECRUITING",
+              "city": "Alkmaar",
+              "state": "North Holland",
+              "zip": "1815JD",
+              "country": "Netherlands",
+              "contacts": [
+                {
+                  "name": "Sanneke de Boer, Dr",
+                  "role": "CONTACT",
+                  "email": "spm.de.boer@nwz.nl"
+                },
+                {
+                  "name": "Mylene Loncq de Jong, MD",
+                  "role": "CONTACT",
+                  "email": "m.loncqdejong@nwz.nl"
+                }
+              ],
+              "geoPoint": {
+                "lat": 52.63167,
+                "lon": 4.74861
+              }
+            },
+            {
+              "facility": "Amsterdam UMC",
+              "status": "RECRUITING",
+              "city": "Amsterdam",
+              "state": "North Holland",
+              "zip": "1081HV",
+              "country": "Netherlands",
+              "contacts": [
+                {
+                  "name": "Louis L Handoko, Dr.",
+                  "role": "CONTACT",
+                  "email": "ml.handoko@amsterdamumc.nl"
+                },
+                {
+                  "name": "Mylene M Loncq de Jong, MD",
+                  "role": "CONTACT",
+                  "email": "m.loncqdejong@amsterdamumc.nl"
+                }
+              ],
+              "geoPoint": {
+                "lat": 52.37403,
+                "lon": 4.88969
+              }
+            },
+            {
+              "facility": "OLVG Ziekenhuis",
+              "status": "RECRUITING",
+              "city": "Amsterdam",
+              "state": "North Holland",
+              "zip": "1091AC",
+              "country": "Netherlands",
+              "contacts": [
+                {
+                  "name": "Loek L van Heerebeek, Dr.",
+                  "role": "CONTACT",
+                  "email": "l.vanheerebeek@olvg.nl"
+                },
+                {
+                  "name": "Mylene Loncq de Jong, MD",
+                  "role": "CONTACT"
+                }
+              ],
+              "geoPoint": {
+                "lat": 52.37403,
+                "lon": 4.88969
+              }
+            },
+            {
+              "facility": "Franciscus Gasthuis & Vlietland Ziekenhuis",
+              "status": "RECRUITING",
+              "city": "Rotterdam",
+              "state": "South Holland",
+              "zip": "3004BA",
+              "country": "Netherlands",
+              "contacts": [
+                {
+                  "name": "Bas van Dalen, Dr.",
+                  "role": "CONTACT",
+                  "email": "b.vandalen@franciscus.nl"
+                },
+                {
+                  "name": "Suzie Tiebout, BSc",
+                  "role": "CONTACT",
+                  "email": "s.tiebout@franciscus.nl"
+                }
+              ],
+              "geoPoint": {
+                "lat": 51.9225,
+                "lon": 4.47917
+              }
+            },
+            {
+              "facility": "Erasmus MC",
+              "status": "RECRUITING",
+              "city": "Rotterdam",
+              "state": "South Holland",
+              "zip": "3015GD",
+              "country": "Netherlands",
+              "contacts": [
+                {
+                  "name": "Isabella Kardys, Professor",
+                  "role": "CONTACT",
+                  "phone": "+31650032051",
+                  "email": "i.kardys@erasmusmc.nl"
+                },
+                {
+                  "name": "Jasper Brugts, Professor",
+                  "role": "CONTACT",
+                  "email": "j.brugts@erasmusmc.nl"
+                }
+              ],
+              "geoPoint": {
+                "lat": 51.9225,
+                "lon": 4.47917
+              }
+            },
+            {
+              "facility": "Ikazia Ziekenhuis",
+              "status": "RECRUITING",
+              "city": "Rotterdam",
+              "state": "South Holland",
+              "zip": "3083AN",
+              "country": "Netherlands",
+              "contacts": [
+                {
+                  "name": "Mireille Emans, Dr.",
+                  "role": "CONTACT",
+                  "email": "memans@cardiologieopzuid.nl"
+                },
+                {
+                  "name": "Jose De Mira, MD",
+                  "role": "CONTACT",
+                  "email": "j.m.de.mira@ikazia.nl"
+                }
+              ],
+              "geoPoint": {
+                "lat": 51.9225,
+                "lon": 4.47917
+              }
+            }
+          ]
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D054144",
+              "term": "Heart Failure, Diastolic"
+            },
+            {
+              "id": "D006333",
+              "term": "Heart Failure"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D006331",
+              "term": "Heart Diseases"
+            },
+            {
+              "id": "D002318",
+              "term": "Cardiovascular Diseases"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    }
+  ],
+  "nextPageToken": "ZVJj7o2Elu8o3lp1DMP64bbumpOQJJxsYvOj3vg"
+}

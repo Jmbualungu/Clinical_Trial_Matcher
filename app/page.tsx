@@ -45,8 +45,8 @@ export default function HomePage() {
       <section className="border-t border-gray-100 px-6 py-12">
         <div className="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
           <div>
-            <div className="text-2xl font-bold text-blue-600 mb-1">500,000+</div>
-            <div className="text-sm text-gray-500">clinical trials in our database</div>
+            <div className="text-2xl font-bold text-blue-600 mb-1">Recruiting trials</div>
+            <div className="text-sm text-gray-500">sourced from the ClinicalTrials.gov registry</div>
           </div>
           <div>
             <div className="text-2xl font-bold text-blue-600 mb-1">Plain language</div>
@@ -59,8 +59,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="border-t border-gray-100 px-6 py-4 text-center text-xs text-gray-400">
-        ClinicalMatchMate is for informational purposes only. Always consult a healthcare provider before enrolling in a clinical trial.
+      <footer className="border-t border-gray-100 px-6 py-6 space-y-3">
+        <nav className="flex flex-wrap justify-center gap-4 text-xs text-gray-500" aria-label="Footer">
+          <Link href="/privacy" className="hover:text-gray-900">Privacy</Link>
+          <Link href="/terms" className="hover:text-gray-900">Terms</Link>
+          <Link href="/disclaimer" className="hover:text-gray-900">Medical disclaimer</Link>
+        </nav>
+        <p className="text-center text-xs text-gray-400 leading-relaxed">
+          ClinicalMatchMate is for informational purposes only. Always consult a healthcare provider before enrolling in a clinical trial.
+        </p>
       </footer>
     </main>
   );

@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        env:
+          # Build doesn't need real keys; placeholders just have to be present.
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder
+          SUPABASE_SERVICE_ROLE_KEY: placeholder
+          ANTHROPIC_API_KEY: placeholder
+          NEXT_PUBLIC_APP_URL: https://placeholder.example.com
+        run: npm run build
+
+  eval-gates:
+    # Score the committed results.raw.json fixture against the launch gates
+    # so PRs that regress safety can't merge. The expensive `eval:run` step
+    # (live retrieval + Anthropic) runs separately via workflow_dispatch.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: hashFiles('evals/reports/results.raw.json') != ''
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - name: Score evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run eval:score
+      - name: Enforce safety launch gates
+        run: |
+          node -e "
+            const r = require('./evals/reports/report.json');
+            const fail = [];
+            if (r.launch_gates.critical_exclusion_safety === 'FAIL') fail.push('critical_exclusion_safety');
+            if (r.launch_gates.explanation_auto === 'FAIL') fail.push('explanation_auto');
+            if (fail.length) {
+              console.error('Safety gates failed:', fail.join(', '));
+              process.exit(1);
+            }
+            console.log('Safety gates PASS.');
+          "

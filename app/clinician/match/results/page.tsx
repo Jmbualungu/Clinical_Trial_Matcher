@@ -1,10 +1,16 @@
 "use client";
 
+// The results page hydrates state from sessionStorage on mount, which is a
+// browser-only side effect that legitimately requires setState inside useEffect.
+/* eslint-disable react-hooks/set-state-in-effect */
+
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { emitMatcherEvent } from "@/lib/embed/events";
 import type { TrialMatchResult } from "@/lib/schema/ctml";
 import type { RetrievalResult, RetrievalCandidate } from "@/lib/matching/retrieval";
 
@@ -52,6 +58,10 @@ export default function ClinicianResultsPage() {
       title: c.title, created_at: new Date().toISOString(),
     }));
     setResults(placeholders);
+    emitMatcherEvent("results_shown", {
+      mode: "clinician",
+      payload: { candidate_count: placeholders.length },
+    });
 
     setReasoning(true);
     fetch("/api/match/reason", {
@@ -76,10 +86,10 @@ export default function ClinicianResultsPage() {
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col">
       <nav className="border-b border-gray-100 bg-white px-6 py-4 flex items-center justify-between">
-        <a href="/" className="font-semibold text-gray-900">ClinicalMatchMate</a>
+        <Link href="/" className="font-semibold text-gray-900">ClinicalMatchMate</Link>
         <div className="flex items-center gap-3">
           <span className="text-xs font-medium text-blue-700 bg-blue-50 border border-blue-100 rounded px-2 py-1">Clinician Mode</span>
-          <a href="/clinician/match" className="text-sm text-blue-600 hover:underline">New search</a>
+          <Link href="/clinician/match" className="text-sm text-blue-600 hover:underline">New search</Link>
         </div>
       </nav>
 
@@ -89,7 +99,11 @@ export default function ClinicianResultsPage() {
             <h1 className="text-xl font-semibold text-gray-900">
               Results for: <span className="text-blue-600">{condition}</span>
             </h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <p
+              aria-live="polite"
+              aria-atomic="true"
+              className="text-sm text-gray-500 mt-1"
+            >
               {results.length} candidates
               {reasoning && " · running eligibility analysis…"}
               {reasoningDone && " · analysis complete"}
@@ -178,6 +192,13 @@ export default function ClinicianResultsPage() {
             </Card>
           ))}
         </div>
+
+        <p className="text-xs text-gray-500 leading-relaxed border-t border-gray-100 pt-4">
+          AI-assisted prescreening intended for review by the study team. Eligibility
+          assessments here are <strong>potentially relevant</strong> matches —
+          final eligibility is determined by the study team. Supports, does not replace,
+          professional judgment.
+        </p>
       </div>
     </main>
   );

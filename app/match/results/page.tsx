@@ -1,9 +1,15 @@
 "use client";
 
+// The results page hydrates state from sessionStorage on mount, which is a
+// browser-only side effect that legitimately requires setState inside useEffect.
+/* eslint-disable react-hooks/set-state-in-effect */
+
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MatchCard } from "@/components/results/MatchCard";
 import { trackEvent } from "@/lib/analytics";
+import { emitMatcherEvent } from "@/lib/embed/events";
 import type { TrialMatchResult } from "@/lib/schema/ctml";
 import type { RetrievalResult, RetrievalCandidate } from "@/lib/matching/retrieval";
 
@@ -50,6 +56,10 @@ export default function ResultsPage() {
       created_at: new Date().toISOString(),
     }));
     setResults(placeholders);
+    emitMatcherEvent("results_shown", {
+      mode: "patient",
+      payload: { candidate_count: placeholders.length },
+    });
 
     // Kick off Stage 2 reasoning in background
     setReasoning(true);
@@ -91,8 +101,8 @@ export default function ResultsPage() {
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col">
       <nav className="border-b border-gray-100 bg-white px-6 py-4 flex items-center justify-between">
-        <a href="/" className="font-semibold text-gray-900">ClinicalMatchMate</a>
-        <a href="/match" className="text-sm text-blue-600 hover:underline">New search</a>
+        <Link href="/" className="font-semibold text-gray-900">ClinicalMatchMate</Link>
+        <Link href="/match" className="text-sm text-blue-600 hover:underline">New search</Link>
       </nav>
 
       <div className="flex-1 max-w-2xl mx-auto w-full px-4 py-8 space-y-4">
@@ -100,7 +110,11 @@ export default function ResultsPage() {
           <h1 className="text-xl font-semibold text-gray-900">
             Trials for <span className="text-blue-600">{condition}</span>
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p
+            aria-live="polite"
+            aria-atomic="true"
+            className="text-sm text-gray-500 mt-1"
+          >
             {results.length} results
             {reasoning && " · evaluating eligibility…"}
             {reasoningDone && " · eligibility evaluated"}

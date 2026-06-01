@@ -1,0 +1,1733 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06089616",
+          "orgStudyIdInfo": {
+            "id": "CLIN-60120-453"
+          },
+          "organization": {
+            "fullName": "Ipsen",
+            "class": "INDUSTRY"
+          },
+          "briefTitle": "A Study to Document and to Further Describe Long-term Safety and Effectiveness of Palovarotene in Participants With Fibrodysplasia Ossificans Progressiva (FOP)",
+          "officialTitle": "An International Observational Registry Study to Further Describe Long-term Safety and Effectiveness of Palovarotene in Patients With Fibrodysplasia Ossificans Progressiva (FOP)",
+          "acronym": "FOPal"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2026-04",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2024-12-05",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2035-12-05",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2035-12-05",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2023-10-06",
+          "studyFirstSubmitQcDate": "2023-10-13",
+          "studyFirstPostDateStruct": {
+            "date": "2023-10-18",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2026-04-29",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-04-30",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "Ipsen",
+            "class": "INDUSTRY"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "The participants in this registry study will have fibrodysplasia ossificans progressiva (FOP).\n\nFOP is an ultra-rare, severely disabling disease characterized by new bone formation in areas of the body where bone is not normally present (heterotopic ossification (HO)).\n\nHO is often preceded by painful, recurrent episodes of soft tissue swelling (flare-ups).\n\nThis registry study will take place in countries where the treatment, known as palovarotene, has been approved for use. Participants will either be treated with palovarotene (i.e already be receiving palovarotene as prescribed by their treating physician according to locally approved product information) or untreated with palovarotene.\n\nThe main aim of this registry study will be to collect and assess real-world safety data on children and adult participants with FOP treated with palovarotene.\n\nThis registry study will also describe the effectiveness of palovarotene in exposed participants, including the effect on everyday activities and physical performance.\n\nIn addition, this registry study aims to descriptively compare key safety outcomes (i.e. flare-up episodes, growth outcomes, and bone fractures) between participants exposed and unexposed to palovarotene."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Fibrodysplasia Ossificans Progressiva"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "patientRegistry": false,
+          "designInfo": {
+            "observationalModel": "OTHER",
+            "timePerspective": "PROSPECTIVE"
+          },
+          "enrollmentInfo": {
+            "count": 100,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Exposed Cohort",
+              "description": "Participants treated with palovarotene (i.e already be receiving palovarotene as prescribed by their treating physician according to locally approved product information)"
+            },
+            {
+              "label": "Unexposed Cohort",
+              "description": "Participants untreated with palovarotene"
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Percentage of Participants With Treatment-emergent Adverse Events (TEAEs), whether or not they are considered as related to palovarotene",
+              "description": "Adverse events will be coded according to MedDRA and will be classified by Preferred Term (PT) and system organ class (SOC).",
+              "timeFrame": "From Baseline up to 30 days after the last palovarotene dose."
+            },
+            {
+              "measure": "Percentage of Participants With Serious and Non-serious treatment-related TEAEs",
+              "description": "Adverse events will be coded according to MedDRA and will be classified by PT and SOC.",
+              "timeFrame": "From Baseline up to 30 days after the last palovarotene dose."
+            },
+            {
+              "measure": "Percentage of Participants With all serious TEAEs, whether or not they are considered as related to the palovarotene",
+              "description": "Adverse events will be coded according to MedDRA and will be classified by PT and SOC.",
+              "timeFrame": "From Baseline up to 30 days after the last palovarotene dose."
+            },
+            {
+              "measure": "Percentage of Participants With nonserious TEAEs whether or not they are considered as related to the palovarotene.",
+              "description": "Adverse events will be coded according to MedDRA and will be classified by PT and SOC.",
+              "timeFrame": "From Baseline up to 30 days after the last palovarotene dose."
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "Change from Baseline in Cumulative Analogue Joint Involvement Scale (CAJIS) total score",
+              "description": "The CAJIS is an objective measure of joint movement completed by the Investigator to document total joint involvement. The CAJIS total score is calculated as the sum of the scores of all joints/regions and ranges from 0 (no involvement) to 30 (maximally involved).",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in use of assistive devices",
+              "description": "Assistive devices is a questionnaire to assess the assistive devices used by particpants and adaptations for their daily living.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in percent of worst score for Fibrodysplasia Ossificans Progressiva-Physical Function Questionnaire (FOP-PFQ) total score",
+              "description": "Fibrodysplasia Ossificans Progressiva-Physical Function Questionnaire (FOP-PFQ) consists of questions which are scored on a scale of 1 to 5, lower scores indicating that the participant has more difficulties.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in observed and percent predicted Forced Vital Capacity (FVC)",
+              "description": "The lung function parameters of observed FVC (liters) and percent predicted FVC are obtained by spirometry.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in observed and percent predicted Forced Expiratory Volume in one second (FEV1)",
+              "description": "The lung function parameters of observed FEV1 (liters) and percent predicted FEV1 are obtained by spirometry.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in absolute and percent predicted FEV1/FVC ratio",
+              "description": "The lung function parameters of the absolute and percent predicted FEV1/FVC ratio are obtained by spirometry.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in observed and percent predicted Diffusion Capacity of the Lung for Carbon Monoxide (DLCO)",
+              "description": "The lung function parameters of observed (traditional unit of mL/min/mmHg or SI unit of mmol/min/kPa) and percent predicted DLCO is obtained by the DLCO test.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in Patient Reported Outcomes Measurement Information System (PROMIS) physical and mental function (mean global physical and mental health score converted into T-scores) for participants ≥15 years old",
+              "description": "PROMIS Global Health Scale for the adult version, the global physical health and global mental health scores will be calculated as follows:\n\n* Global physical health scores will be calculated as the sum of scores from Questions 3, 6, 7 and 8 and will range from 4 (worse health) to 20 (better health);\n* Global mental health scores will be calculated as the sum of scores from Questions 2, 4, 5 and 10 and will range from 4 (worse health) to 20 (better health).",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in PROMIS overall quality of life (QoL) (mean total score converted into T-scores) for participants <15 years old",
+              "description": "PROMIS Global Health Scale for the paediatric version, the total score will be calculated as the sum of scores from the first 7 questions and will range from 7 (worse health) to 35 (better health).\n\nIf more than 3 questions contributing to the total score are missing, the total score will not be calculated. It will be considered as missing.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in annualized number of Investigator-reported flare-ups by body location and overall",
+              "description": "The annualized number of flare-ups will be derived from the number of flare-ups the participant experienced since last visit.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Number of flare-up outcomes",
+              "description": "Number of flare-up outcomes as measured by new bone growth, restricted movement at each visit will be reported.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Flare-up Duration",
+              "description": "Flare-up duration will be assessed by body location and overall, at each visit.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Number of flare-ups",
+              "timeFrame": "From 12 months before inclusion Baseline up to eleven years."
+            },
+            {
+              "measure": "Movement mobility change",
+              "description": "Assessed by key body location: better movement/the same movement/slightly worse movement/moderately worse movement/severely worse movement)",
+              "timeFrame": "From Baseline and annually up to eleven years."
+            },
+            {
+              "measure": "Number of locations impacted per participant",
+              "timeFrame": "From Baseline and annually up to eleven years."
+            },
+            {
+              "measure": "Evolution of impacted location (how many times a location is impacted) per location",
+              "timeFrame": "From Baseline and annually up to eleven years."
+            },
+            {
+              "measure": "Movement mobility outcomes: Percentage of participants with new bone growth overall and by flare-up status",
+              "description": "The number of extra bone growths, location of the extra bone growth, whether it was preceded by injury, illness, vaccination and/or other events, whether it was preceded by pain, soft tissue swelling, decreased range of motion, stiffness, redness, or warmth, extra bone growth start and stop date and whether it is ongoing, will be collected.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Percentage of participants with any fractures overall",
+              "description": "Assessed by radiological imaging and clinical examination.",
+              "timeFrame": "From baseline up to 30 days after the last palovarotene dose."
+            },
+            {
+              "measure": "Change from Baseline in annualized number of fractures by body location and overall",
+              "description": "Assessed by radiological imaging and clinical examination.",
+              "timeFrame": "From baseline up to 30 days after the last palovarotene dose."
+            },
+            {
+              "measure": "Incidence of pregnancy",
+              "description": "A pregnant participant with FOP exposed to palovarotene will be followed throughout the pregnancy and the health status of the baby will be verified",
+              "timeFrame": "From Baseline and every month up to 30 days after the last palovarotene dose."
+            },
+            {
+              "measure": "Description of pregnancy characteristics and outcomes",
+              "description": "A pregnant participant with FOP exposed to palovarotene will be followed throughout the pregnancy.",
+              "timeFrame": "From the signing of the ICF and the participant will be followed throughout the pregnancy (From Baseline and every month up to 30 days after the last palovarotene dose) and the health status of the baby will be verified up until one year of age."
+            },
+            {
+              "measure": "Description of pregnancy related Adverse Events (AEs)",
+              "description": "A pregnant participant with FOP exposed to palovarotene will be followed throughout the pregnancy.",
+              "timeFrame": "From the signing of the ICF and the participant will be followed throughout the pregnancy (From Baseline and every month up to 30 days after the last palovarotene dose) and the health status of the baby will be verified up until one year of age."
+            },
+            {
+              "measure": "Description of birth and developmental outcomes through the first year after birth",
+              "description": "A pregnant participant with FOP exposed to palovarotene will be followed throughout the pregnancy.",
+              "timeFrame": "From the signing of the ICF and the participant will be followed throughout the pregnancy (From Baseline and every month up to 30 days after the last palovarotene dose) and the health status of the baby will be verified up until one year of age."
+            },
+            {
+              "measure": "Description of birth and developmental outcomes through the first year after birth",
+              "description": "Linear height and knee height velocity will be derived for growing children with FOP exposed and unexposed to palovarotene until skeletal maturity or final adult height is reached.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Change from Baseline in height z-score",
+              "description": "Linear height z-score will be derived for growing children with FOP exposed and unexposed to palovarotene until skeletal maturity or final adult height is reached.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Mean difference between chronological age and bone age",
+              "description": "Bone age (assessment as per the SmPC/PI) and chronological age will be collected for growing children with FOP exposed and unexposed to palovarotene until skeletal maturity or final adult height is reached.",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Frequency of premature physeal closure (PPC) overall",
+              "description": "Epiphyseal status (\"open\" or \"closed\") (assessment as per the SmPC/PI) will be collected for growing children with FOP exposed and unexposed to palovarotene until skeletal maturity or final adult height is reached.",
+              "timeFrame": "From baseline up to 30 days after the last palovarotene dose"
+            },
+            {
+              "measure": "Mean dose/year of palovarotene for participants with FOP exposed and unexposed to palovarotene for chronic treatment",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            },
+            {
+              "measure": "Mean dose/cycle of palovarotene for participants with FOP exposed and unexposed to palovarotene for flare-up treatment",
+              "timeFrame": "From Baseline and every six months up to eleven years."
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria :\n\n* Adult or child with FOP who have been prescribed palovarotene (prior to and independently of the decision to enroll the patient in this registry study and as per local label) by their treating physician according to the locally approved product information;\n* Signed informed consent as per local regulations must be obtained and maintained. Consent/assent from the participant should be obtained as appropriate before any registry study data collection are conducted. If applicable, parents or legally authorized representatives must give signed informed consent.\n\nExclusion Criteria :\n\n* Currently participating in a palovarotene clinical trial;\n* Currently participating in any interventional clinical trial for FOP;\n* Have any contraindication to palovarotene as per the locally approved label (except for pregnant women who have previously received and discontinued palovarotene at any time during the pregnancy and who will be included for safety follow-up).",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "8 Years",
+          "stdAges": [
+            "CHILD",
+            "ADULT",
+            "OLDER_ADULT"
+          ],
+          "studyPopulation": "Adults and children with FOP who have been prescribed palovarotene, as per local label, by their treating physician for which informed consent has been obtained and maintained. Participants cannot be included if they are currently participating in a palovarotene clinical trial or an interventional clinical trial for FOP or if they have any contraindication for palovarotene (except for pregnant women who have previously received and discontinued palovarotene at any time during the pregnancy and who will be included for safety follow-up).",
+          "samplingMethod": "NON_PROBABILITY_SAMPLE"
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Ipsen Clinical Study Enquiries",
+              "role": "CONTACT",
+              "phone": "see email",
+              "email": "clinical.trials@ipsen.com"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Ipsen Medical, Director",
+              "affiliation": "Ipsen",
+              "role": "STUDY_DIRECTOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "The Regents of the University of California",
+              "status": "RECRUITING",
+              "city": "San Francisco",
+              "state": "California",
+              "zip": "94103",
+              "country": "United States",
+              "geoPoint": {
+                "lat": 37.77493,
+                "lon": -122.41942
+              }
+            },
+            {
+              "facility": "The Trustees of the University of Pennsylvania, Office of Clinical Research-Legal Services, Perelman School of Medicine",
+              "status": "ACTIVE_NOT_RECRUITING",
+              "city": "Philadelphia",
+              "state": "Pennsylvania",
+              "zip": "19104",
+              "country": "United States",
+              "geoPoint": {
+                "lat": 39.95238,
+                "lon": -75.16362
+              }
+            },
+            {
+              "facility": "Edmonton Clinic Health Academy (ECHA)- University of Alberta",
+              "status": "RECRUITING",
+              "city": "Edmonton",
+              "country": "Canada",
+              "geoPoint": {
+                "lat": 53.55014,
+                "lon": -113.46871
+              }
+            },
+            {
+              "facility": "Bone Research and Education Centre",
+              "status": "ACTIVE_NOT_RECRUITING",
+              "city": "Oakville",
+              "country": "Canada",
+              "geoPoint": {
+                "lat": 43.45011,
+                "lon": -79.68292
+              }
+            },
+            {
+              "facility": "University Health Network (UHN) - Toronto General",
+              "status": "RECRUITING",
+              "city": "Toronto",
+              "country": "Canada",
+              "geoPoint": {
+                "lat": 43.70643,
+                "lon": -79.39864
+              }
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "YES",
+          "description": "Qualified researchers may request access to patient level data and related study documents including the clinical study report, study protocol with any amendments, annotated case report form, statistical analysis plan, and dataset specifications.\n\nPatient level data will be anonymized and study documents will be redacted to protect the privacy of study participants.",
+          "timeFrame": "Where applicable, data from eligible studies are available 6 months after the studied medicine and indication have been approved in the US and/or EU.",
+          "accessCriteria": "Further details on Ipsen's sharing criteria and process for sharing are available here (https://www.ipsen.com/science/clinical-trials/clinical-data-transparency/).",
+          "url": "https://www.ipsen.com/science/clinical-trials/clinical-data-transparency/"
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D009221",
+              "term": "Myositis Ossificans"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D009220",
+              "term": "Myositis"
+            },
+            {
+              "id": "D009135",
+              "term": "Muscular Diseases"
+            },
+            {
+              "id": "D009140",
+              "term": "Musculoskeletal Diseases"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05090891",
+          "orgStudyIdInfo": {
+            "id": "INCB 00928-201"
+          },
+          "secondaryIdInfos": [
+            {
+              "id": "2023-504129-38-00",
+              "type": "REGISTRY",
+              "domain": "EU CT Number"
+            },
+            {
+              "id": "2021-002286-17",
+              "type": "EUDRACT_NUMBER"
+            }
+          ],
+          "organization": {
+            "fullName": "Incyte Corporation",
+            "class": "INDUSTRY"
+          },
+          "briefTitle": "To Assess the Efficacy, Safety, and Tolerability of INCB000928 in Participants With Fibrodysplasia Ossificans Progressiva",
+          "officialTitle": "A Phase 2, Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Efficacy, Safety, and Tolerability of INCB000928 in Participants With Fibrodysplasia Ossificans Progressiva",
+          "acronym": "Progress"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2025-12",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2022-05-05",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2027-07-30",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2033-01-20",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2021-10-08",
+          "studyFirstSubmitQcDate": "2021-10-14",
+          "studyFirstPostDateStruct": {
+            "date": "2021-10-25",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2025-12-04",
+          "lastUpdatePostDateStruct": {
+            "date": "2025-12-05",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "Incyte Corporation",
+            "class": "INDUSTRY"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": true,
+          "isFdaRegulatedDrug": true,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "This Phase 2, Randomized, Double-Blind, Placebo-Controlled Study is intended to evaluate the Efficacy, Safety, and Tolerability and PK of INCB000928 administered to participants with a clinical diagnosis of fibrodysplasia ossificans progressiva (FOP)."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Fibrodysplasia Ossificans Progressiva (FOP)"
+          ],
+          "keywords": [
+            "fibrodysplasia ossificans progressiva (FOP)",
+            "heterotopic ossification"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ],
+          "designInfo": {
+            "allocation": "RANDOMIZED",
+            "interventionModel": "PARALLEL",
+            "primaryPurpose": "TREATMENT",
+            "maskingInfo": {
+              "masking": "DOUBLE",
+              "whoMasked": [
+                "PARTICIPANT",
+                "INVESTIGATOR"
+              ]
+            }
+          },
+          "enrollmentInfo": {
+            "count": 98,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Cohort 1",
+              "type": "EXPERIMENTAL",
+              "description": "Participants (≥ 12 years of age) will receive INCB000928 or placebo as defined in the protocol for 24 weeks (double-blind period). Participants who complete the double-blind period will continue into open-label extension period for an additional 292 weeks.",
+              "interventionNames": [
+                "Drug: INCB000928",
+                "Drug: Placebo"
+              ]
+            },
+            {
+              "label": "Cohort 2",
+              "type": "EXPERIMENTAL",
+              "description": "Participants (6 to \\< 12 years of age) will receive INCB000928 or placebo as defined in the protocol for 24 weeks (double-blind period). Participants who complete the double-blind period will continue into open-label extension period for an additional 292 weeks.",
+              "interventionNames": [
+                "Drug: INCB000928",
+                "Drug: Placebo"
+              ]
+            },
+            {
+              "label": "Cohort 3",
+              "type": "EXPERIMENTAL",
+              "description": "Participants (2 to \\< 6 years of age) will receive INCB000928 or placebo as defined in the protocol for 24 weeks (double-blind period). Participants who complete the double-blind period will continue into open-label extension period for an additional 292 weeks.",
+              "interventionNames": [
+                "Drug: INCB000928",
+                "Drug: Placebo"
+              ]
+            }
+          ],
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "INCB000928",
+              "description": "INCBG000928 will be administered QD orally.",
+              "armGroupLabels": [
+                "Cohort 1",
+                "Cohort 2",
+                "Cohort 3"
+              ],
+              "otherNames": [
+                "zilurgisertib"
+              ]
+            },
+            {
+              "type": "DRUG",
+              "name": "Placebo",
+              "description": "Placebo will be administered QD orally.",
+              "armGroupLabels": [
+                "Cohort 1",
+                "Cohort 2",
+                "Cohort 3"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Double Blind Period: Occurrence of new heterotopic ossification (HO) lesions from baseline",
+              "description": "HO will be assessed by low dose whole-body computed tomography (WBCT) (excluding the head) compared to baseline during the double-blind period.",
+              "timeFrame": "Week 24"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "Double Blind Period: Number of new HO lesions from baseline",
+              "description": "HO will be assessed by low dose whole-body computed tomography (WBCT) (excluding the head) compared to baseline during the double-blind period.",
+              "timeFrame": "Week 24"
+            },
+            {
+              "measure": "Double Blind Period: Total volume of new HO lesions from baseline",
+              "description": "HO will be assessed by low dose whole-body computed tomography (WBCT) (excluding the head) compared to baseline during the double-blind period.",
+              "timeFrame": "Week 24"
+            },
+            {
+              "measure": "Double Blind Period: Change in the total volume of all HO lesions from baseline",
+              "description": "HO will be assessed by low dose whole-body computed tomography (WBCT) (excluding the head) compared to baseline during the double-blind period.",
+              "timeFrame": "Week 24"
+            },
+            {
+              "measure": "Double Blind Period: Number of new flares from baseline",
+              "description": "Based on Fibrodysplasia Ossificans Progressiva - Patient RepOrted syMPtoms Tool (FOP-PROMPT).",
+              "timeFrame": "Week 24"
+            },
+            {
+              "measure": "Number of Participants with Treatment Emergent Adverse Events (TEAE)",
+              "description": "Defined as any adverse event either reported for the first time or worsening of a pre-existing event after first dose of study drug.",
+              "timeFrame": "Up to 316 weeks"
+            },
+            {
+              "measure": "Open-Label Extension: Occurrence of new HO lesions from Week 24",
+              "description": "HO will be assessed by low dose whole-body computed tomography (WBCT) (excluding the head) from Week 24 to Week 48 compared to baseline to Week 24 in participants randomized to placebo during the DB period.",
+              "timeFrame": "Week 48"
+            },
+            {
+              "measure": "Open-Label Extension: Number of new HO lesions from Week 24",
+              "description": "HO will be assessed by low dose whole-body computed tomography (WBCT) (excluding the head) from Week 24 to Week 48 compared to baseline to Week 24 in participants randomized to placebo during the DB period.",
+              "timeFrame": "Week 48"
+            },
+            {
+              "measure": "Open-Label Extension: Total volume of new HO lesions from Week 24",
+              "description": "HO will be assessed by low dose whole-body computed tomography (WBCT) (excluding the head) from Week 24 to Week 48 compared to baseline to Week 24 in participants randomized to placebo during the DB period.",
+              "timeFrame": "Week 48"
+            },
+            {
+              "measure": "Open-Label Extension: Change in the total volume of all HO lesions from Week 24",
+              "description": "HO will be assessed by low dose whole-body computed tomography (WBCT) (excluding the head) from Week 24 to Week 48 compared to baseline to Week 24 in participants randomized to placebo during the DB period.",
+              "timeFrame": "Week 48"
+            },
+            {
+              "measure": "Open-Label Extension: Number of new flares from Week 24",
+              "description": "Based on Fibrodysplasia Ossificans Progressiva - Patient RepOrted syMPtoms Tool (FOP-PROMPT) from Week 24 to Week 48 compared to baseline to Week 24 in participants randomized to placebo during the DB period.",
+              "timeFrame": "Week 48"
+            },
+            {
+              "measure": "Pharmacokinetics Parameter: Cmax of INCB000928",
+              "description": "Maximum observed concentration.",
+              "timeFrame": "Baseline, Weeks 12, 24, 48 and 76"
+            },
+            {
+              "measure": "Pharmacokinetics Parameter: Tmax of INCB000928",
+              "description": "Time to maximum concentration.",
+              "timeFrame": "Baseline, Weeks 12, 24, 48 and 76"
+            },
+            {
+              "measure": "Pharmacokinetics Parameter: Cmin of INCB000928",
+              "description": "Minimum observed concentration.",
+              "timeFrame": "Baseline, Weeks 12, 24, 48 and 76"
+            },
+            {
+              "measure": "Pharmacokinetics Parameter: AUCt of INCB000928",
+              "description": "Area under the plasma concentration-time curve from time 0 to the last quantifiable measurable plasma concentration",
+              "timeFrame": "Baseline, Weeks 12, 24, 48 and 76"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Female and male participants:\n\n  * Cohort 1: ≥ 12 years of age.\n  * Cohort 2: 6 to \\< 12 years of age.\n  * Cohort 3: 2 to \\< 6 years of age (after eDMC review of interim data from Cohort 2).\n* Clinical diagnosis of FOP.\n* Willingness to avoid pregnancy or fathering children based on the criteria below.\n* Willing and able to undergo low-dose WBCT (excluding the head) imaging without requiring intubation.\n* Further inclusion criteria apply.\n\nExclusion Criteria:\n\n* Pregnant or breast-feeding.\n* CAJIS score ≥ 24.\n* FOP disease severity that in the investigator's opinion precludes participation.\n* Any clinically significant medical condition other than FOP that would, in the investigator's judgment, interfere with full participation in the study, pose a significant risk to the participant, or interfere with interpretation of study data.\n* Chronic or current active infectious disease requiring systemic antibiotic, antifungal, or antiviral treatment.\n* HIV, HBV, or HCV infection. Note:\n* Further exclusion criteria apply.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "2 Years",
+          "maximumAge": "99 Years",
+          "stdAges": [
+            "CHILD",
+            "ADULT",
+            "OLDER_ADULT"
+          ]
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Incyte Corporation Call Center (US)",
+              "role": "CONTACT",
+              "phone": "1.855.463.3463",
+              "email": "medinfo@incyte.com"
+            },
+            {
+              "name": "Incyte Corporation Call Center (ex-US)",
+              "role": "CONTACT",
+              "phone": "+800 00027423",
+              "email": "eumedinfo@incyte.com"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Amanda McBride, MD",
+              "affiliation": "Incyte Corporation",
+              "role": "STUDY_DIRECTOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "University of California San Francisco Medical Center",
+              "status": "WITHDRAWN",
+              "city": "San Francisco",
+              "state": "California",
+              "zip": "94143",
+              "country": "United States",
+              "geoPoint": {
+                "lat": 37.77493,
+                "lon": -122.41942
+              }
+            },
+            {
+              "facility": "Mayo Clinic Rochester",
+              "status": "RECRUITING",
+              "city": "Rochester",
+              "state": "Minnesota",
+              "zip": "55905",
+              "country": "United States",
+              "geoPoint": {
+                "lat": 44.02163,
+                "lon": -92.4699
+              }
+            },
+            {
+              "facility": "Children'S Hospital of Philadelphia",
+              "status": "RECRUITING",
+              "city": "Philadelphia",
+              "state": "Pennsylvania",
+              "zip": "19104",
+              "country": "United States",
+              "geoPoint": {
+                "lat": 39.95238,
+                "lon": -75.16362
+              }
+            },
+            {
+              "facility": "Penn Medicine - Perelman Center For Advanced Medicine",
+              "status": "ACTIVE_NOT_RECRUITING",
+              "city": "Philadelphia",
+              "state": "Pennsylvania",
+              "zip": "19104",
+              "country": "United States",
+              "geoPoint": {
+                "lat": 39.95238,
+                "lon": -75.16362
+              }
+            },
+            {
+              "facility": "Hospital Italiano de Buenos Aires",
+              "status": "NOT_YET_RECRUITING",
+              "city": "Ciudad Autonoma Buenos Aires",
+              "zip": "C1199ABB",
+              "country": "Argentina"
+            },
+            {
+              "facility": "Royal North Shore Hospital",
+              "status": "COMPLETED",
+              "city": "St Leonards",
+              "state": "New South Wales",
+              "zip": "02065",
+              "country": "Australia",
+              "geoPoint": {
+                "lat": -33.82344,
+                "lon": 151.19836
+              }
+            },
+            {
+              "facility": "Murdoch Children'S Research Institute",
+              "status": "RECRUITING",
+              "city": "Parkville",
+              "state": "Victoria",
+              "zip": "03052",
+              "country": "Australia",
+              "geoPoint": {
+                "lat": -37.78333,
+                "lon": 144.95
+              }
+            },
+            {
+              "facility": "Albert Einstein Israelite Hospital",
+              "status": "RECRUITING",
+              "city": "São Paulo",
+              "zip": "05652-900",
+              "country": "Brazil",
+              "geoPoint": {
+                "lat": -23.5475,
+                "lon": -46.63611
+              }
+            },
+            {
+              "facility": "University Health Network Toronto General Hospital",
+              "status": "ACTIVE_NOT_RECRUITING",
+              "city": "Toronto",
+              "state": "Ontario",
+              "zip": "M5G 2C4",
+              "country": "Canada",
+              "geoPoint": {
+                "lat": 43.70643,
+                "lon": -79.39864
+              }
+            },
+            {
+              "facility": "Centro de Estudios Reumatologicos",
+              "status": "RECRUITING",
+              "city": "Santiago",
+              "zip": "7501126",
+              "country": "Chile",
+              "geoPoint": {
+                "lat": -33.45694,
+                "lon": -70.64827
+              }
+            },
+            {
+              "facility": "Beijing Childrens Hospital Capital Medical University",
+              "status": "RECRUITING",
+              "city": "Beijing",
+              "zip": "100045",
+              "country": "China",
+              "geoPoint": {
+                "lat": 39.9075,
+                "lon": 116.39723
+              }
+            },
+            {
+              "facility": "Tongji Hospital of Tongji University",
+              "status": "RECRUITING",
+              "city": "Shanghai",
+              "zip": "200065",
+              "country": "China",
+              "geoPoint": {
+                "lat": 31.22222,
+                "lon": 121.45806
+              }
+            },
+            {
+              "facility": "Shanghai Childrens Medical Center",
+              "status": "RECRUITING",
+              "city": "Shanghai",
+              "zip": "200127",
+              "country": "China",
+              "geoPoint": {
+                "lat": 31.22222,
+                "lon": 121.45806
+              }
+            },
+            {
+              "facility": "Childrens Hospital of Fudan University",
+              "status": "RECRUITING",
+              "city": "Shanghai",
+              "zip": "201102",
+              "country": "China",
+              "geoPoint": {
+                "lat": 31.22222,
+                "lon": 121.45806
+              }
+            },
+            {
+              "facility": "Ap-Hp Hopital Lariboisiere",
+              "status": "RECRUITING",
+              "city": "Paris",
+              "zip": "75010",
+              "country": "France",
+              "geoPoint": {
+                "lat": 48.85341,
+                "lon": 2.3488
+              }
+            },
+            {
+              "facility": "Hopital Necker-Enfants Malades",
+              "status": "RECRUITING",
+              "city": "Paris",
+              "zip": "75015",
+              "country": "France",
+              "geoPoint": {
+                "lat": 48.85341,
+                "lon": 2.3488
+              }
+            },
+            {
+              "facility": "Uniklinik Koln",
+              "status": "RECRUITING",
+              "city": "Cologne",
+              "zip": "50931",
+              "country": "Germany",
+              "geoPoint": {
+                "lat": 50.93333,
+                "lon": 6.95
+              }
+            },
+            {
+              "facility": "Ospedale Pediatrico G. Gaslini",
+              "status": "WITHDRAWN",
+              "city": "Genova",
+              "zip": "16147",
+              "country": "Italy",
+              "geoPoint": {
+                "lat": 45.21604,
+                "lon": 11.87211
+              }
+            },
+            {
+              "facility": "Policlinico Universitario Agostino Gemelli Universita Cattolica Del Sacro Cuore",
+              "status": "RECRUITING",
+              "city": "Rome",
+              "zip": "00168",
+              "country": "Italy",
+              "geoPoint": {
+                "lat": 41.89193,
+                "lon": 12.51133
+              }
+            },
+            {
+              "facility": "Instituto Nacional de Rehabilitacion Luis Guillermo Ibarra",
+              "status": "RECRUITING",
+              "city": "Tlalpan",
+              "zip": "14389",
+              "country": "Mexico",
+              "geoPoint": {
+                "lat": 19.29513,
+                "lon": -99.16206
+              }
+            },
+            {
+              "facility": "Amsterdam Umc - Vu Medisch Centrum (Vumc)",
+              "status": "RECRUITING",
+              "city": "Amsterdam",
+              "zip": "1081 HV",
+              "country": "Netherlands",
+              "geoPoint": {
+                "lat": 52.37403,
+                "lon": 4.88969
+              }
+            },
+            {
+              "facility": "Starship Childrens Hospital",
+              "status": "RECRUITING",
+              "city": "Auckland",
+              "zip": "01023",
+              "country": "New Zealand",
+              "geoPoint": {
+                "lat": -36.84853,
+                "lon": 174.76349
+              }
+            },
+            {
+              "facility": "Groote Schuur Hospital Radiation Oncology",
+              "status": "RECRUITING",
+              "city": "Cape Town",
+              "zip": "07925",
+              "country": "South Africa",
+              "geoPoint": {
+                "lat": -33.92584,
+                "lon": 18.42322
+              }
+            },
+            {
+              "facility": "Seoul National University Hospital",
+              "status": "ACTIVE_NOT_RECRUITING",
+              "city": "Seoul",
+              "zip": "03080",
+              "country": "South Korea",
+              "geoPoint": {
+                "lat": 37.566,
+                "lon": 126.9784
+              }
+            },
+            {
+              "facility": "Hospital Universitario Ramon Y Cajal",
+              "status": "RECRUITING",
+              "city": "Madrid",
+              "zip": "28034",
+              "country": "Spain",
+              "geoPoint": {
+                "lat": 40.4165,
+                "lon": -3.70256
+              }
+            },
+            {
+              "facility": "Royal Manchester Childrens Hospital - Department of Paediatric Endocrinology",
+              "status": "WITHDRAWN",
+              "city": "Manchester",
+              "zip": "M13 9PL",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 53.48095,
+                "lon": -2.23743
+              }
+            },
+            {
+              "facility": "Royal National Orthopaedic Hospital",
+              "status": "RECRUITING",
+              "city": "Stanmore",
+              "zip": "HA7 4LP",
+              "country": "United Kingdom",
+              "geoPoint": {
+                "lat": 51.61667,
+                "lon": -0.31667
+              }
+            }
+          ]
+        },
+        "referencesModule": {
+          "references": [
+            {
+              "pmid": "41360500",
+              "type": "DERIVED",
+              "citation": "Yang YO, Fang Y, Wang P, Liu X, Getsy J, Rockich K. Effects of Renal and Hepatic Impairment on the Pharmacokinetics of Zilurgisertib. Br J Clin Pharmacol. 2025 Dec 8. doi: 10.1002/bcp.70372. Online ahead of print."
+            }
+          ],
+          "seeAlsoLinks": [
+            {
+              "label": "To Assess the Efficacy, Safety, and Tolerability of INCB000928 in Participants With Fibrodysplasia Ossificans Progressiva (Progress)",
+              "url": "https://www.incyteclinicaltrials.com/study/?id=INCB%2000928-201&SearchTerm=INCB%2000928-201&Latitude=&Longitude=&LocationName=&conditions=&Status=&phases=&AgeRanges=&gender=&StudyTypes=&AttachmentTypes=&MileRadius=100&PageIndex=0&PageSize=10&SortField=&SortOrder=&hasResults="
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "YES",
+          "description": "Incyte shares data with qualified external researchers after a research proposal is submitted. These requests are reviewed and approved by a review panel on the basis of scientific merit. All data provided is anonymized to respect the privacy of patients who have participated in the trial in line with applicable laws and regulations.",
+          "infoTypes": [
+            "STUDY_PROTOCOL",
+            "SAP"
+          ],
+          "timeFrame": "Data will be shared after the primary publication or 2 years after the study has ended for market authorized products and indications.",
+          "accessCriteria": "Data from eligible studies will be shared with qualified researchers according to the criteria and process described in the Data Sharing section of the www.incyteclinicaltrials.com website. For approved requests, the researchers will be granted access to anonymized data under the terms of a data sharing agreement.",
+          "url": "https://www.incyte.com/our-company/compliance-and-transparency"
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11",
+          "removedCountries": [
+            "Portugal",
+            "Russia",
+            "Turkey (Türkiye)"
+          ]
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D009221",
+              "term": "Myositis Ossificans"
+            },
+            {
+              "id": "D009999",
+              "term": "Ossification, Heterotopic"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D009220",
+              "term": "Myositis"
+            },
+            {
+              "id": "D009135",
+              "term": "Muscular Diseases"
+            },
+            {
+              "id": "D009140",
+              "term": "Musculoskeletal Diseases"
+            },
+            {
+              "id": "D010335",
+              "term": "Pathologic Processes"
+            },
+            {
+              "id": "D013568",
+              "term": "Pathological Conditions, Signs and Symptoms"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT02745158",
+          "orgStudyIdInfo": {
+            "id": "IFOPA-REG-001"
+          },
+          "organization": {
+            "fullName": "The International FOP Association",
+            "class": "OTHER"
+          },
+          "briefTitle": "The Fibrodysplasia Ossificans Progressiva (FOP) Registry",
+          "officialTitle": "FOP Registry: A Global Registry for the Fibrodysplasia Ossificans Progressiva Community"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2026-04",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2015-07",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2035-07-31",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2040-12-31",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2016-03-06",
+          "studyFirstSubmitQcDate": "2016-04-15",
+          "studyFirstPostDateStruct": {
+            "date": "2016-04-20",
+            "type": "ESTIMATED"
+          },
+          "lastUpdateSubmitDate": "2026-04-02",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-04-08",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "The International FOP Association",
+            "class": "OTHER"
+          }
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false
+        },
+        "descriptionModule": {
+          "briefSummary": "The Fibrodysplasia Ossificans Progressiva (FOP) Registry is a global, non-interventional, voluntary database that captures demographic and disease data directly from FOP patients and their caregivers via a secure, web-based patient portal. A physician portal (in development) will allow physicians to enter clinical data about their patients. The objectives are to organize the international FOP community for participation in clinical trials; to enable FOP patients worldwide to report data in a shared forum; to improve the collective understanding of FOP natural history; and to advance the understanding of FOP treatment outcomes.",
+          "detailedDescription": "The FOP Registry is a global, non-interventional, voluntary database that captures demographic and disease data directly from FOP patients and their caregivers via a secure, web-based patient portal. No experimental intervention is involved. The objectives are to organize the international FOP community for participation in clinical trials; to enable FOP patients worldwide to report data in a shared forum; to improve the collective understanding of FOP natural history; and to advance the understanding of FOP treatment outcomes.\n\nThe Registry collects data through two sources. First, the Patient Portal (launched in July 2015) allows FOP patients and caregivers to enter information about their experiences living with FOP. Second, the Physician Portal (in development) will allow physicians to enter clinical data about patients under their care. The Registry will be capable of including data on specific marketed therapies under the direction and control of a sponsoring pharmaceutical company. Key identifiers will link the physician-reported data with the Patient Portal data.\n\nParticipants must have a confirmed diagnosis of FOP and the participant (or a parent or legal guardian) must be willing and able to provide written informed consent. There are no exclusion criteria. Data collected in the Patient Portal include: patient demographics and diagnosis pathway; medical and dental care; clinical research participation and biospecimen donation; heterotopic ossification (bone growth and episodic flare-ups); other signs and symptoms by body system; patient-reported outcomes (physical functioning, pain, fatigue, and general health); and assistive devices, aids, attendants, and adaptations. Because the Registry is designed to accommodate participants along a broad spectrum of FOP disease severity, most of the data fields are optional, allowing participants a high degree of flexibility in how much information they contribute, which also minimizes participant burden.\n\nAfter completing the informed consent, participants enter their baseline (historical) data. Participants will be encouraged to update their information at least twice per year. Participants may withdraw their consent at any time without prejudice or providing an explanation. The Registry has no pre-specified end date and will continue for as long as it is sustainable and useful to the FOP community."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Fibrodysplasia Ossificans Progressiva (FOP)"
+          ],
+          "keywords": [
+            "Fibrodysplasia ossificans progressiva",
+            "FOP",
+            "International FOP Association",
+            "Patient Advocacy Group",
+            "Patient Registry",
+            "Natural History",
+            "Patient-Reported Outcomes",
+            "Observational Database",
+            "Bone Morphogenetic Protein",
+            "BMP",
+            "Bone Growth",
+            "Joint",
+            "Mobility",
+            "Flare-Up",
+            "Heterotopic Ossification",
+            "Ectopic Bone",
+            "Osteochondroma",
+            "Hallux Valgus",
+            "ALK2",
+            "ACVR1",
+            "Activin A",
+            "IFOPA",
+            "Activin A Receptor Type I",
+            "Activin Receptor-like Kinase-2"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "patientRegistry": true,
+          "targetDuration": "20 Years",
+          "designInfo": {
+            "observationalModel": "OTHER",
+            "timePerspective": "PROSPECTIVE"
+          },
+          "enrollmentInfo": {
+            "count": 800,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "FOP Patients",
+              "description": "None. IFOPA-REG-001 is a FOP patient observational registry study."
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Patient Reported Changes in New Bone Growth Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report changes in new bone growth among 27 joints and body locations.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Episodic Flare-Ups Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report changes in episodic flare-ups among 27 joints and body locations.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Mobility Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report changes in mobility among 27 joints and body locations.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "Patient Reported Changes in Health Resource Utilization Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The number of visits to a Physician and a Dentist, as well as the number of hospitalizations and reasons for the hospitalizations, are used to assess health resource utilization.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Signs Related to the Ear Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report new or continuing health issues related to the ears.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Signs Related to the Skin Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report new or continuing health issues related to the skin.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Signs Related to the Central Nervous System Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report new or continuing health issues related to the central nervous system.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Signs Related to the Pulmonary System Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report new or continuing health issues related to the pulmonary system.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Signs Related to the Gastrointestinal System Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report new or continuing health issues related to the gastrointestinal system.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Signs Related to the Cardiovascular System Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report new or continuing health issues related to the cardiovascular system.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Signs Related to the Renal System Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report new or continuing health issues related to the renal system.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Signs Related to the Endocrine System Using a Patient-Directed Survey Developed by the IFOPA",
+              "description": "The patient is able to report new or continuing health issues related to the endocrine system.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            }
+          ],
+          "otherOutcomes": [
+            {
+              "measure": "Patient Reported Changes in Activities of Daily Living Using the FOP-Physical Functioning Questionnaire (PFQ)",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in Overall Health Using the PROMIS Global Health Scale",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            },
+            {
+              "measure": "Patient Reported Changes in the Need for Assistive Devices, Aids, Attendants, and Adaptations Using a Survey Developed by the IFOPA",
+              "description": "The patient is able to respond Yes or No to questions related to his/her need for Assistive Devices, Aids, Attendants, and Adaptations as a result of his/her FOP disease.",
+              "timeFrame": "Baseline, then every six months for up to 10 years"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Participants must have a confirmed diagnosis of FOP.\n* Participants (or a parent or legal guardian) must be willing and able to provide written informed consent.\n\nExclusion Criteria:\n\n* There are no exclusion criteria.",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "stdAges": [
+            "CHILD",
+            "ADULT",
+            "OLDER_ADULT"
+          ],
+          "studyPopulation": "Individuals with Fibrodysplasia Ossificans Progressive (FOP) from the international FOP community will be invited to join the Registry.",
+          "samplingMethod": "PROBABILITY_SAMPLE"
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Mark S Hamilton, PhD",
+              "role": "CONTACT",
+              "phone": "1-203-605-2122",
+              "email": "mark.hamilton@ifopa.org"
+            },
+            {
+              "name": "Sammi Kile, MS",
+              "role": "CONTACT",
+              "phone": "1-720-341-6999",
+              "email": "registry@ifopa.org"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Mark Hamilton, PhD",
+              "affiliation": "International Fibrodysplasia Ossificans Progressiva Association",
+              "role": "STUDY_DIRECTOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "The International Fibrodysplasia Ossificans Progressiva Association (IFOPA)",
+              "status": "RECRUITING",
+              "city": "North Kansas City",
+              "state": "Missouri",
+              "zip": "064116",
+              "country": "United States",
+              "contacts": [
+                {
+                  "name": "Mark S Hamilton, PhD",
+                  "role": "CONTACT",
+                  "phone": "1-203-605=2122",
+                  "email": "mark.hamilton@ifopa.org"
+                },
+                {
+                  "name": "Sammi Kile, MS",
+                  "role": "CONTACT",
+                  "phone": "1-720-341-6999",
+                  "email": "registry@ifopa.org"
+                }
+              ],
+              "geoPoint": {
+                "lat": 39.13,
+                "lon": -94.56218
+              }
+            }
+          ]
+        },
+        "referencesModule": {
+          "references": [
+            {
+              "pmid": "36526263",
+              "type": "DERIVED",
+              "citation": "Pignolo RJ, Kimel M, Whalen J, Kawata AK, Artyomenko A, Kaplan FS. The Fibrodysplasia Ossificans Progressiva Physical Function Questionnaire (FOP-PFQ): A patient-reported, disease-specific measure. Bone. 2023 Mar;168:116642. doi: 10.1016/j.bone.2022.116642. Epub 2022 Dec 13."
+            }
+          ],
+          "seeAlsoLinks": [
+            {
+              "label": "Click here for more information about this study: The FOP Connection Registry",
+              "url": "http://www.fopconnection.org"
+            },
+            {
+              "label": "The International FOP Association is a 501(c)(3) non-profit organization supporting medical research, education and communication for those afflicted by the rare genetic condition Fibrodysplasia Ossificans Progressiva (FOP).",
+              "url": "http://www.ifopa.org"
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "YES",
+          "description": "Formal data sharing agreements are planned between the International FOP Association and biopharmaceutical companies doing research in Fibrodysplasia Ossificans Progressiva (FOP). Publications are also planned with biopharmaceutical companies and physician researchers."
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D009221",
+              "term": "Myositis Ossificans"
+            },
+            {
+              "id": "D009999",
+              "term": "Ossification, Heterotopic"
+            },
+            {
+              "id": "D015831",
+              "term": "Osteochondroma"
+            },
+            {
+              "id": "D006215",
+              "term": "Hallux Valgus"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D009220",
+              "term": "Myositis"
+            },
+            {
+              "id": "D009135",
+              "term": "Muscular Diseases"
+            },
+            {
+              "id": "D009140",
+              "term": "Musculoskeletal Diseases"
+            },
+            {
+              "id": "D010335",
+              "term": "Pathologic Processes"
+            },
+            {
+              "id": "D013568",
+              "term": "Pathological Conditions, Signs and Symptoms"
+            },
+            {
+              "id": "D018213",
+              "term": "Neoplasms, Bone Tissue"
+            },
+            {
+              "id": "D009372",
+              "term": "Neoplasms, Connective Tissue"
+            },
+            {
+              "id": "D018204",
+              "term": "Neoplasms, Connective and Soft Tissue"
+            },
+            {
+              "id": "D009370",
+              "term": "Neoplasms by Histologic Type"
+            },
+            {
+              "id": "D009369",
+              "term": "Neoplasms"
+            },
+            {
+              "id": "D010009",
+              "term": "Osteochondrodysplasias"
+            },
+            {
+              "id": "D001848",
+              "term": "Bone Diseases, Developmental"
+            },
+            {
+              "id": "D001847",
+              "term": "Bone Diseases"
+            },
+            {
+              "id": "D005530",
+              "term": "Foot Deformities"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06724562",
+          "orgStudyIdInfo": {
+            "id": "23-40055"
+          },
+          "secondaryIdInfos": [
+            {
+              "id": "R01AR083628",
+              "type": "NIH",
+              "link": "https://reporter.nih.gov/quickSearch/R01AR083628"
+            }
+          ],
+          "organization": {
+            "fullName": "University of California, San Francisco",
+            "class": "OTHER"
+          },
+          "briefTitle": "IL1 Inhibition in FOP",
+          "officialTitle": "An Observational Study of IL1 Inhibition for Blocking ACVR1-Induced Flare Activity and Heterotopic Ossification in Fibrodysplasia Ossificans Progressiva (FOP)"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2026-02",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2025-04-01",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2027-03",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2027-03",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2024-11-27",
+          "studyFirstSubmitQcDate": "2024-12-04",
+          "studyFirstPostDateStruct": {
+            "date": "2024-12-09",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2026-02-27",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-03-03",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "University of California, San Francisco",
+            "class": "OTHER"
+          },
+          "collaborators": [
+            {
+              "name": "National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIAMS)",
+              "class": "NIH"
+            }
+          ]
+        },
+        "oversightModule": {
+          "oversightHasDmc": false,
+          "isFdaRegulatedDrug": false,
+          "isFdaRegulatedDevice": false,
+          "isUsExport": true
+        },
+        "descriptionModule": {
+          "briefSummary": "This is an observational pre-post study to observe if the off label use of anti-IL1 therapies, such as anakinra or canakinumab, can block ACVR1-induced flare activity and heterotopic ossification in FOP. It will also generate key tools and preliminary data that are needed to design a future Phase II study.\n\nThis study specifically focuses on patients with severe FOP who are being considered by their medical team for rescue therapy with anti-IL1 therapy. Preliminary data suggests patients experience significant decreases in flare frequency when taking anti-IL1 therapy, but other measures of efficacy remain unassessed, such as changes in heterotopic ossification formation, changes in pain medication use, and changes in functionality.",
+          "detailedDescription": "The investigators will perform an observational study on patients with FOP who have decided, along with their primary medical team, to start anti-IL1 therapy with either anakinra or canakinumab due to intractable or unusually severe FOP disease progression. The investigators will study 11 subjects aged 6-30 years old, with a self-reported flare frequency of at least 4 flares/year \\[2 times above the average reported FOP population flare frequency of 2 flares/year\\] or with an intractable flare that has lasted greater than 1 month. Subjects will begin an observational period during the medication prescription and insurance approval process and will then be followed for up to 1 year after treatment has been initiated by the medical management team. Low-dose whole-body CT (WBCT) imaging, bloodwork, patient-reported outcomes, pain, and flare activity will be assessed during this study. In addition, patients who are currently on anti-IL1 therapy, or are unable to attain anti-IL1 therapy, will be enrolled in a separate observation-only arm to collect historical data related to their experiences on therapy."
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Fibrodysplasia Ossificans Progressiva (FOP)"
+          ],
+          "keywords": [
+            "heterotopic ossification",
+            "canakinumab",
+            "anakinra",
+            "FOP"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "patientRegistry": false,
+          "designInfo": {
+            "observationalModel": "COHORT",
+            "timePerspective": "PROSPECTIVE"
+          },
+          "bioSpec": {
+            "retention": "SAMPLES_WITH_DNA",
+            "description": "Blood samples for DNA, cell isolation, biochemistry, and cytokine analyses."
+          },
+          "enrollmentInfo": {
+            "count": 11,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "armGroups": [
+            {
+              "label": "Anti-IL1 Observational Arm",
+              "description": "FOP patients that are beginning treatment with Anti-IL1 Therapy",
+              "interventionNames": [
+                "Other: Anti-IL1 Therapy"
+              ]
+            },
+            {
+              "label": "Optional Non-Treatment Observational Arm",
+              "description": "FOP patients unable to obtain Anti-IL1 therapy"
+            },
+            {
+              "label": "\"On Treatment\" Observational Arm",
+              "description": "FOP patients that are already using Anti-IL1 therapy"
+            }
+          ],
+          "interventions": [
+            {
+              "type": "OTHER",
+              "name": "Anti-IL1 Therapy",
+              "description": "Anti-IL1 is a rescue therapy for FOP patients that is hypothesized to reduce flare activity and subsequent ossification in these patients",
+              "armGroupLabels": [
+                "Anti-IL1 Observational Arm"
+              ],
+              "otherNames": [
+                "Canakinumab",
+                "Anakinra"
+              ]
+            }
+          ]
+        },
+        "outcomesModule": {
+          "primaryOutcomes": [
+            {
+              "measure": "Number of flares that a patient experiences.",
+              "description": "Surveys will be used to track the number of clinical flares that a patient experiences before and during treatment with anti-IL1 therapy.",
+              "timeFrame": "1 year"
+            }
+          ],
+          "secondaryOutcomes": [
+            {
+              "measure": "Change in new heterotopic ossification bone formation over time",
+              "description": "Low dose whole body CT (WBCT) without the head, will be used to create detailed images of the skeletal system. The images will be used to measure new HO bone formation from baseline.",
+              "timeFrame": "1 year"
+            },
+            {
+              "measure": "Changes in blood inflammatory cytokine levels with anti-IL1 therapy",
+              "description": "Blood samples will be taken to measure changes in the inflammatory cytokines present in the blood over time, and if this changes with anti-IL1 treatment.",
+              "timeFrame": "1 year"
+            },
+            {
+              "measure": "Change in patient mobility",
+              "description": "The Cumulative Analog Joint Involvement Scale (CAJIS) will be used to assess 15 major joints for their mobility. This will be compared from baseline vs. 1 year of anti-IL1 treatment.",
+              "timeFrame": "1 year"
+            },
+            {
+              "measure": "Number of participants with treatment emergent adverse events (TEAEs)",
+              "description": "The number of participants with adverse events (ie adverse events not at baseline) will be collected during the treatment period.",
+              "timeFrame": "1 year"
+            }
+          ]
+        },
+        "eligibilityModule": {
+          "eligibilityCriteria": "Inclusion Criteria:\n\n* Patients with a clinical presentation consistent with FOP and a genetic diagnosis of classical FOP (ACVR1R206H variant) (2), male or female aged 6-30 years old.\n* Patients with unusually severe FOP disease activity. This will be determined by FOP flare frequency of \\>4 flares per year, which is 2 times higher than the reported average in prior FOP studies ; or by a persistent flare that has failed to resolve after 1 month of standard-of-care therapy.\n* Patients whose primary medical team has decided that rescue therapy with an anti-IL1 medication should be initiated. Once the primary medical team has decided that anti-IL1 therapy should be pursued, the subject will be told about this clinical-observational study and enrolled in the pre-treatment phase while access to the anti-IL1 therapy is being obtained by the clinical management team.\n* Ability to participate in all assessments, including blood draws, radiology assessments, and travel. Age 6 is chosen as the lower limit to avoid the need for anesthesia for whole body CT in younger subjects.\n* No history of unexplained infections, known autoimmune disease, or contraindication to anti-IL1 therapy.\n* Written informed consent (and assent when applicable) obtained from subject or subject's legal representative and ability for subject to comply with the requirements of the study.\n\nExclusion Criteria:\n\n* Pregnant, breastfeeding, or unwilling to practice birth control during participation in the study.\n* Presence of a condition or abnormality that in the opinion of the Investigator would compromise the safety of the patient or the quality of the data.\n* Inability to travel to site for assessments\n* Pre-existing autoimmune or autoinflammatory disease (aside from FOP)\n* Inability to tolerate assessments (such as phlebotomy)\n* Unexplained infections\n* Current participation in an interventional trial, or study of a potentially disease modifying medication\n* Inability to take medications as prescribed by managing physician",
+          "healthyVolunteers": false,
+          "sex": "ALL",
+          "minimumAge": "6 Years",
+          "maximumAge": "30 Years",
+          "stdAges": [
+            "CHILD",
+            "ADULT"
+          ],
+          "studyPopulation": "Subjects with a diagnosis of FOP who meet the inclusion and exclusion criteria will be eligible for participation in this study.",
+          "samplingMethod": "NON_PROBABILITY_SAMPLE"
+        },
+        "contactsLocationsModule": {
+          "centralContacts": [
+            {
+              "name": "Samantha Klein",
+              "role": "CONTACT",
+              "phone": "415-254-5748",
+              "email": "Samantha.klein@ucsf.edu"
+            },
+            {
+              "name": "Judy Gonzalez-Vargas",
+              "role": "CONTACT",
+              "phone": "415-254-5048",
+              "email": "Judy.Gonzalez-Vargas@ucsf.edu"
+            }
+          ],
+          "overallOfficials": [
+            {
+              "name": "Edward Hsiao, MD, PhD",
+              "affiliation": "University of California, San Francisco",
+              "role": "PRINCIPAL_INVESTIGATOR"
+            }
+          ],
+          "locations": [
+            {
+              "facility": "UCSF",
+              "status": "RECRUITING",
+              "city": "San Francisco",
+              "state": "California",
+              "zip": "94143",
+              "country": "United States",
+              "contacts": [
+                {
+                  "name": "Edward Hsiao, MD, PhD",
+                  "role": "CONTACT",
+                  "phone": "415-476-9732",
+                  "email": "edward.hsiao@ucsf.edu"
+                }
+              ],
+              "geoPoint": {
+                "lat": 37.77493,
+                "lon": -122.41942
+              }
+            }
+          ]
+        },
+        "referencesModule": {
+          "references": [
+            {
+              "pmid": "38733591",
+              "type": "BACKGROUND",
+              "citation": "Haviv R, Zeitlin L, Moshe V, Ziv A, Rabinowicz N, De Benedetti F, Prencipe G, Matteo V, De Cunto CL, Hsiao EC, Uziel Y. Long-term use of interleukin-1 inhibitors reduce flare activity in patients with fibrodysplasia ossificans progressiva. Rheumatology (Oxford). 2024 Sep 1;63(9):2597-2604. doi: 10.1093/rheumatology/keae255."
+            },
+            {
+              "pmid": "31864380",
+              "type": "BACKGROUND",
+              "citation": "Haviv R, Moshe V, De Benedetti F, Prencipe G, Rabinowicz N, Uziel Y. Is fibrodysplasia ossificans progressiva an interleukin-1 driven auto-inflammatory syndrome? Pediatr Rheumatol Online J. 2019 Dec 21;17(1):84. doi: 10.1186/s12969-019-0386-6."
+            }
+          ]
+        },
+        "ipdSharingStatementModule": {
+          "ipdSharing": "YES",
+          "description": "Patient data will be deidentified and shared following NIH policies for aggregate and individual level data.",
+          "infoTypes": [
+            "STUDY_PROTOCOL",
+            "SAP",
+            "ICF",
+            "CSR",
+            "ANALYTIC_CODE"
+          ],
+          "timeFrame": "Within 2 years of the end of the study."
+        }
+      },
+      "derivedSection": {
+        "miscInfoModule": {
+          "versionHolder": "2026-05-11"
+        },
+        "conditionBrowseModule": {
+          "meshes": [
+            {
+              "id": "D009221",
+              "term": "Myositis Ossificans"
+            },
+            {
+              "id": "D009999",
+              "term": "Ossification, Heterotopic"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D009220",
+              "term": "Myositis"
+            },
+            {
+              "id": "D009135",
+              "term": "Muscular Diseases"
+            },
+            {
+              "id": "D009140",
+              "term": "Musculoskeletal Diseases"
+            },
+            {
+              "id": "D010335",
+              "term": "Pathologic Processes"
+            },
+            {
+              "id": "D013568",
+              "term": "Pathological Conditions, Signs and Symptoms"
+            }
+          ]
+        },
+        "interventionBrowseModule": {
+          "meshes": [
+            {
+              "id": "C541220",
+              "term": "canakinumab"
+            },
+            {
+              "id": "D053590",
+              "term": "Interleukin 1 Receptor Antagonist Protein"
+            }
+          ],
+          "ancestors": [
+            {
+              "id": "D016207",
+              "term": "Cytokines"
+            },
+            {
+              "id": "D036341",
+              "term": "Intercellular Signaling Peptides and Proteins"
+            },
+            {
+              "id": "D010455",
+              "term": "Peptides"
+            },
+            {
+              "id": "D000602",
+              "term": "Amino Acids, Peptides, and Proteins"
+            },
+            {
+              "id": "D011506",
+              "term": "Proteins"
+            },
+            {
+              "id": "D001685",
+              "term": "Biological Factors"
+            }
+          ]
+        }
+      },
+      "hasResults": false
+    }
+  ]
+}

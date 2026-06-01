@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "import:aact": "tsx scripts/import/load-aact.ts",
+    "seed:demo": "tsx scripts/import/seed-demo.ts",
     "refresh:freshness": "tsx scripts/refresh/check-freshness.ts",
     "eval:retrieval": "tsx scripts/eval/test-retrieval.ts",
     "parse:eligibility": "tsx scripts/import/parse-eligibility-batch.ts",
@@ -18,6 +19,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.82.0",
     "@base-ui/react": "^1.3.0",
+    "@sentry/nextjs": "^10.52.0",
     "@supabase/ssr": "^0.10.0",
     "@supabase/supabase-js": "^2.101.1",
     "class-variance-authority": "^0.7.1",
