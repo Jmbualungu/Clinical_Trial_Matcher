@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
@@ -52,7 +53,7 @@ export default async function LoginPage({
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col">
       <nav className="border-b border-gray-100 bg-white px-6 py-4">
-        <Link href="/" className="font-semibold text-gray-900">ClinicalMatchMate</Link>
+        <Link href="/" aria-label="Home" className="inline-flex items-center"><Logo variant="primary" className="h-7 w-auto" /></Link>
       </nav>
 
       <div className="flex-1 flex items-start justify-center px-4 py-12">

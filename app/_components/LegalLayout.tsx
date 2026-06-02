@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
 
 export function LegalLayout({
   title,
@@ -13,8 +14,8 @@ export function LegalLayout({
   return (
     <main className="min-h-screen bg-white flex flex-col">
       <nav className="border-b border-gray-100 px-6 py-4">
-        <Link href="/" className="font-semibold text-gray-900">
-          ClinicalMatchMate
+        <Link href="/" aria-label="Home" className="inline-flex items-center">
+          <Logo variant="primary" className="h-7 w-auto" />
         </Link>
       </nav>
 

@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
 import { useRouter } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -86,7 +87,7 @@ export default function ClinicianResultsPage() {
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col">
       <nav className="border-b border-gray-100 bg-white px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="font-semibold text-gray-900">ClinicalMatchMate</Link>
+        <Link href="/" aria-label="Home" className="inline-flex items-center"><Logo variant="primary" className="h-7 w-auto" /></Link>
         <div className="flex items-center gap-3">
           <span className="text-xs font-medium text-blue-700 bg-blue-50 border border-blue-100 rounded px-2 py-1">Clinician Mode</span>
           <Link href="/clinician/match" className="text-sm text-blue-600 hover:underline">New search</Link>

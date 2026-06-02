@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/brand/Logo";
 
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-white flex flex-col">
       {/* Nav */}
       <nav className="border-b border-gray-100 px-6 py-4 flex items-center justify-between">
-        <span className="font-semibold text-gray-900 text-lg">ClinicalMatchMate</span>
+        <Link href="/" aria-label="Home" className="inline-flex items-center">
+          {/* Square mark on narrow screens; full lockup from sm up */}
+          <Logo variant="mark" className="h-8 w-8 sm:hidden" />
+          <Logo variant="primary" className="hidden h-7 w-auto sm:block" />
+        </Link>
         <div className="flex gap-3">
           <Link href="/match">
             <Button variant="ghost" size="sm">Find Trials</Button>
