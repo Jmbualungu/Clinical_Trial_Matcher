@@ -18,7 +18,12 @@ import { normalizeAppTrial, type AppTrialRow } from "./normalize";
 import { extractBinaryCriteria } from "./extractors";
 import { evaluateDeterministicCriteria } from "./deterministic";
 import { buildCanonicalSet, projectPatientFacts, patientFactsHash } from "./dedup";
-import { persistCanonicalBatch, lookupCachedVerdicts, cacheVerdicts } from "./persistence";
+import {
+  persistCanonicalBatch,
+  lookupCachedVerdicts,
+  cacheVerdicts,
+  resolveCanonicalIdsByHash,
+} from "./persistence";
 import {
   batchCanonicals,
   prepareLlmBatchReviewInput,
@@ -26,13 +31,20 @@ import {
   runBatchesParallel,
 } from "./llm-batch";
 import { assembleMatchResult, rankSurvivors, type FannedVerdict } from "./rank";
+import { conditionRelevance } from "./condition-synonyms";
 
 export interface LiveMatchOptions {
   llm?: boolean;
   model?: string; // e.g. "claude-haiku-4-5"
   concurrency?: number;
   candidateLimit?: number;
+  /** Cap the number of survivors whose unresolved criteria are sent to the LLM
+   *  (ranked by condition relevance, then pre-LLM score). Bounds cost/latency;
+   *  trials beyond the cap still appear with deterministic-only verdicts. */
+  llmTopK?: number;
 }
+
+const DEFAULT_LLM_TOP_K = 25;
 
 export interface LiveMatchStats {
   candidates: number;
@@ -65,8 +77,27 @@ export async function runLiveMatch(
   const removedDet = det.filter((d) => d.hard_exclusions.length > 0);
   const trialByNct = new Map(trials.map((t) => [t.nct_id, t]));
 
-  // 3. Dedup unresolved criteria → canonical set.
-  const items = survivors.flatMap((d) => d.llm_required_criteria.map((c) => ({ nct_id: d.nct_id, criterion: c })));
+  // 3. Pick which survivors get LLM review. Deterministic-only runs (no `llm`)
+  //    do zero canonical DB I/O. With `llm`, focus spend on the top-K survivors
+  //    we'd actually surface (condition relevance, then pre-LLM score) — the
+  //    rest still appear in results with deterministic-only verdicts. This caps
+  //    a cold-cache match from fanning every survivor's criteria through the LLM.
+  const topK = opts.llmTopK ?? DEFAULT_LLM_TOP_K;
+  let llmSurvivors: typeof survivors = [];
+  if (opts.llm) {
+    llmSurvivors =
+      topK < survivors.length
+        ? [...survivors]
+            .map((d) => ({ d, rel: conditionRelevance(facts.conditions, trialByNct.get(d.nct_id)?.conditions ?? []) }))
+            .sort((a, b) => b.rel - a.rel || b.d.pre_llm_score - a.d.pre_llm_score)
+            .slice(0, topK)
+            .map((x) => x.d)
+        : survivors;
+  }
+
+  // Dedup the unresolved criteria of the LLM cohort → canonical set (empty when
+  // deterministic-only, which short-circuits all canonical persistence below).
+  const items = llmSurvivors.flatMap((d) => d.llm_required_criteria.map((c) => ({ nct_id: d.nct_id, criterion: c })));
   const set = buildCanonicalSet(items);
   const projectedAll = projectPatientFacts(set.canonicals, facts);
   const factsHash = patientFactsHash(projectedAll);
@@ -80,11 +111,7 @@ export async function runLiveMatch(
   if (set.canonicals.length > 0) {
     await persistCanonicalBatch(supabase, items);
     const hashes = set.canonicals.map((c) => c.canonical_hash);
-    const { data: idRows } = await supabase
-      .from("canonical_criteria")
-      .select("id, canonical_hash")
-      .in("canonical_hash", hashes);
-    const dbIdByHash = new Map<string, string>((idRows ?? []).map((r) => [r.canonical_hash as string, r.id as string]));
+    const dbIdByHash = await resolveCanonicalIdsByHash(supabase, hashes);
     const hashByDbId = new Map<string, string>([...dbIdByHash].map(([h, id]) => [id, h]));
 
     // 5. Lookup cached verdicts; only batch the misses.

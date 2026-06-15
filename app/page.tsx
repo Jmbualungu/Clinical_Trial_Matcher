@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
   return (
@@ -23,6 +24,11 @@ export default function HomePage() {
           actively recruiting trials and explains — in plain language — which ones
           you may qualify for and why.
         </p>
+        <Link href="/match">
+          <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
+            Find trials for me
+          </Button>
+        </Link>
       </section>
 
       {/* Trust signals */}

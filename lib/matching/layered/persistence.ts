@@ -21,6 +21,19 @@ import {
 } from "./types";
 import { buildCanonicalSet } from "./dedup";
 
+// PostgREST encodes `.in(col, values)` as a GET query string, so a large value
+// list overruns the proxy URI limit (Cloudflare → 414). Chunk every `.in()`
+// lookup. Upserts travel in the POST body (no URI limit) but are chunked too so
+// a single request stays well under body/statement limits on large candidate sets.
+const IN_CHUNK = 100;
+const UPSERT_CHUNK = 500;
+
+function chunk<T>(arr: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}
+
 // ── Pure mappers (unit-testable, no I/O) ──────────────────────────────
 
 /** A criterion requires LLM review iff it is the deterministic residue. */
@@ -80,6 +93,30 @@ export interface CanonicalPersistStats {
 }
 
 /**
+ * Resolve DB canonical UUIDs by canonical_hash, chunking the `.in()` lookup so a
+ * large hash list never overruns the proxy URI limit. Shared by the persistence
+ * batch and the live matcher.
+ */
+export async function resolveCanonicalIdsByHash(
+  supabase: SupabaseClient,
+  hashes: string[]
+): Promise<Map<string, string>> {
+  const dbIdByHash = new Map<string, string>();
+  for (const part of chunk(hashes, IN_CHUNK)) {
+    const { data, error } = await supabase
+      .from("canonical_criteria")
+      .select("id, canonical_hash")
+      .in("canonical_hash", part)
+      .eq("criteria_version", CRITERIA_VERSION);
+    if (error) throw new Error(`canonical_criteria select: ${error.message}`);
+    for (const r of data ?? []) {
+      dbIdByHash.set(r.canonical_hash as string, r.id as string);
+    }
+  }
+  return dbIdByHash;
+}
+
+/**
  * Collapse a batch of (nct_id, criterion) pairs to the canonical set IN MEMORY,
  * then write distinct canonicals (idempotent) + the N:M map. Returns the DB
  * canonical UUIDs keyed by canonical_hash for downstream verdict work.
@@ -102,22 +139,16 @@ export async function persistCanonicalBatch(
     criterion_type: c.criterion_type,
     referenced_fact_fields: c.referenced_fact_fields,
   }));
-  const { error: upErr } = await supabase
-    .from("canonical_criteria")
-    .upsert(canonicalRows, { onConflict: "canonical_hash,criteria_version", ignoreDuplicates: true });
-  if (upErr) throw new Error(`canonical_criteria upsert: ${upErr.message}`);
+  for (const part of chunk(canonicalRows, UPSERT_CHUNK)) {
+    const { error: upErr } = await supabase
+      .from("canonical_criteria")
+      .upsert(part, { onConflict: "canonical_hash,criteria_version", ignoreDuplicates: true });
+    if (upErr) throw new Error(`canonical_criteria upsert: ${upErr.message}`);
+  }
 
-  // 2. Resolve DB UUIDs for every hash in this batch.
+  // 2. Resolve DB UUIDs for every hash in this batch (chunked `.in()`).
   const hashes = set.canonicals.map((c) => c.canonical_hash);
-  const { data: idRows, error: selErr } = await supabase
-    .from("canonical_criteria")
-    .select("id, canonical_hash")
-    .in("canonical_hash", hashes)
-    .eq("criteria_version", CRITERIA_VERSION);
-  if (selErr) throw new Error(`canonical_criteria select: ${selErr.message}`);
-  const dbIdByHash = new Map<string, string>(
-    (idRows ?? []).map((r) => [r.canonical_hash as string, r.id as string])
-  );
+  const dbIdByHash = await resolveCanonicalIdsByHash(supabase, hashes);
 
   // 3. Map my synthetic canonical_id → canonical_hash → DB UUID, then write edges.
   const hashByMyId = new Map(set.canonicals.map((c) => [c.canonical_id, c.canonical_hash]));
@@ -132,10 +163,10 @@ export async function persistCanonicalBatch(
       trial_criterion_id: edge.trial_criterion_id,
     });
   }
-  if (mapRows.length > 0) {
+  for (const part of chunk(mapRows, UPSERT_CHUNK)) {
     const { error: mapErr } = await supabase
       .from("canonical_criteria_map")
-      .upsert(mapRows, { onConflict: "canonical_id,nct_id,trial_criterion_id", ignoreDuplicates: true });
+      .upsert(part, { onConflict: "canonical_id,nct_id,trial_criterion_id", ignoreDuplicates: true });
     if (mapErr) throw new Error(`canonical_criteria_map upsert: ${mapErr.message}`);
   }
 
@@ -157,23 +188,25 @@ export async function lookupCachedVerdicts(
   const cached = new Map<string, CanonicalVerdict>();
   if (canonicalIds.length === 0) return { cached, missing: [] };
 
-  const { data, error } = await supabase
-    .from("canonical_criteria_verdict")
-    .select("canonical_id, status, explanation, missing_information, confidence, needs_review")
-    .in("canonical_id", canonicalIds)
-    .eq("patient_facts_hash", patientFactsHash);
-  if (error) throw new Error(`verdict lookup: ${error.message}`);
+  for (const part of chunk(canonicalIds, IN_CHUNK)) {
+    const { data, error } = await supabase
+      .from("canonical_criteria_verdict")
+      .select("canonical_id, status, explanation, missing_information, confidence, needs_review")
+      .in("canonical_id", part)
+      .eq("patient_facts_hash", patientFactsHash);
+    if (error) throw new Error(`verdict lookup: ${error.message}`);
 
-  for (const row of data ?? []) {
-    cached.set(row.canonical_id as string, {
-      canonical_id: row.canonical_id as string,
-      patient_facts_hash: patientFactsHash,
-      status: row.status as CanonicalVerdict["status"],
-      explanation: (row.explanation as string) ?? "",
-      missing_information: (row.missing_information as string[]) ?? [],
-      confidence: (row.confidence as number) ?? 0,
-      needs_review: Boolean(row.needs_review),
-    });
+    for (const row of data ?? []) {
+      cached.set(row.canonical_id as string, {
+        canonical_id: row.canonical_id as string,
+        patient_facts_hash: patientFactsHash,
+        status: row.status as CanonicalVerdict["status"],
+        explanation: (row.explanation as string) ?? "",
+        missing_information: (row.missing_information as string[]) ?? [],
+        confidence: (row.confidence as number) ?? 0,
+        needs_review: Boolean(row.needs_review),
+      });
+    }
   }
   const missing = canonicalIds.filter((id) => !cached.has(id));
   return { cached, missing };
@@ -194,9 +227,11 @@ export async function cacheVerdicts(
     confidence: v.confidence,
     needs_review: v.needs_review ?? false,
   }));
-  const { error } = await supabase
-    .from("canonical_criteria_verdict")
-    .upsert(rows, { onConflict: "canonical_id,patient_facts_hash" });
-  if (error) throw new Error(`verdict cache upsert: ${error.message}`);
+  for (const part of chunk(rows, UPSERT_CHUNK)) {
+    const { error } = await supabase
+      .from("canonical_criteria_verdict")
+      .upsert(part, { onConflict: "canonical_id,patient_facts_hash" });
+    if (error) throw new Error(`verdict cache upsert: ${error.message}`);
+  }
   return rows.length;
 }
