@@ -1,0 +1,173 @@
+/**
+ * Layered matcher — live, DB-backed matching with the persistent verdict cache
+ * (spec §4 "cost-effective version"). This is the production path:
+ *
+ *   candidates → normalize → extract → deterministic filter → dedup →
+ *   LOOKUP canonical_criteria_verdict → batch ONLY cache-misses → CACHE results →
+ *   fan verdicts → rank.
+ *
+ * Verdicts are keyed `(canonical_id, patient_facts_hash)`, so a repeat patient
+ * profile is nearly free and a new patient only pays for cache-miss canonicals.
+ * Reuses the same pure logic as the pilot — only the verdict source/sink differs.
+ */
+
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { CanonicalVerdict, LayeredMatchResult, PatientFacts } from "./types";
+import { candidateQuery } from "./candidates";
+import { normalizeAppTrial, type AppTrialRow } from "./normalize";
+import { extractBinaryCriteria } from "./extractors";
+import { evaluateDeterministicCriteria } from "./deterministic";
+import { buildCanonicalSet, projectPatientFacts, patientFactsHash } from "./dedup";
+import { persistCanonicalBatch, lookupCachedVerdicts, cacheVerdicts } from "./persistence";
+import {
+  batchCanonicals,
+  prepareLlmBatchReviewInput,
+  runBatchReview,
+  runBatchesParallel,
+} from "./llm-batch";
+import { assembleMatchResult, rankSurvivors, type FannedVerdict } from "./rank";
+
+export interface LiveMatchOptions {
+  llm?: boolean;
+  model?: string; // e.g. "claude-haiku-4-5"
+  concurrency?: number;
+  candidateLimit?: number;
+}
+
+export interface LiveMatchStats {
+  candidates: number;
+  survivors: number;
+  excluded: number;
+  canonical_criteria: number;
+  cache_hits: number;
+  cache_misses: number;
+  llm_batches: number;
+}
+
+export interface LiveMatchResult {
+  results: LayeredMatchResult[];
+  removed: { nct_id: string; reasons: string[] }[];
+  stats: LiveMatchStats;
+}
+
+export async function runLiveMatch(
+  supabase: SupabaseClient,
+  facts: PatientFacts,
+  opts: LiveMatchOptions = {}
+): Promise<LiveMatchResult> {
+  // 1. Candidate retrieval (recall-first SQL narrowing).
+  const rows = await candidateQuery(supabase, facts, opts.candidateLimit ?? 500);
+  const trials = rows.map((r) => normalizeAppTrial(r as unknown as AppTrialRow));
+
+  // 2. Extract + deterministic eval → survivors.
+  const det = trials.map((t) => evaluateDeterministicCriteria(t.nct_id, extractBinaryCriteria(t, null), facts));
+  const survivors = det.filter((d) => d.hard_exclusions.length === 0);
+  const removedDet = det.filter((d) => d.hard_exclusions.length > 0);
+  const trialByNct = new Map(trials.map((t) => [t.nct_id, t]));
+
+  // 3. Dedup unresolved criteria → canonical set.
+  const items = survivors.flatMap((d) => d.llm_required_criteria.map((c) => ({ nct_id: d.nct_id, criterion: c })));
+  const set = buildCanonicalSet(items);
+  const projectedAll = projectPatientFacts(set.canonicals, facts);
+  const factsHash = patientFactsHash(projectedAll);
+
+  // 4. Persist canonicals (idempotent) + resolve DB UUIDs by hash.
+  const verdictsByHash = new Map<string, CanonicalVerdict>();
+  let cacheHits = 0;
+  let cacheMisses = 0;
+  let llmBatches = 0;
+
+  if (set.canonicals.length > 0) {
+    await persistCanonicalBatch(supabase, items);
+    const hashes = set.canonicals.map((c) => c.canonical_hash);
+    const { data: idRows } = await supabase
+      .from("canonical_criteria")
+      .select("id, canonical_hash")
+      .in("canonical_hash", hashes);
+    const dbIdByHash = new Map<string, string>((idRows ?? []).map((r) => [r.canonical_hash as string, r.id as string]));
+    const hashByDbId = new Map<string, string>([...dbIdByHash].map(([h, id]) => [id, h]));
+
+    // 5. Lookup cached verdicts; only batch the misses.
+    const dbIds = [...dbIdByHash.values()];
+    const { cached, missing } = await lookupCachedVerdicts(supabase, dbIds, factsHash);
+    cacheHits = cached.size;
+    cacheMisses = missing.length;
+    for (const [dbId, v] of cached) {
+      const h = hashByDbId.get(dbId);
+      if (h) verdictsByHash.set(h, v);
+    }
+
+    if (opts.llm && missing.length > 0) {
+      const missingHashes = new Set(missing.map((id) => hashByDbId.get(id)).filter(Boolean) as string[]);
+      const missCanon = set.canonicals.filter((c) => missingHashes.has(c.canonical_hash));
+      const batches = batchCanonicals(projectedAll, missCanon);
+      llmBatches = batches.length;
+      const outs = await runBatchesParallel(
+        batches,
+        (b) => runBatchReview(prepareLlmBatchReviewInput(projectedAll, b), opts.model),
+        opts.concurrency ?? 5
+      );
+      // Map synthetic canonical_id → hash for fan + cache.
+      const hashBySyntheticId = new Map(set.canonicals.map((c) => [c.canonical_id, c.canonical_hash]));
+      const toCache: CanonicalVerdict[] = [];
+      for (const { output, reviewIds } of outs) {
+        const reviewSet = new Set(reviewIds);
+        for (const v of output.verdicts) {
+          const h = hashBySyntheticId.get(v.canonical_id);
+          const dbId = h ? dbIdByHash.get(h) : undefined;
+          if (!h || !dbId) continue;
+          const verdict: CanonicalVerdict = {
+            canonical_id: dbId,
+            patient_facts_hash: factsHash,
+            status: v.status,
+            explanation: v.explanation,
+            missing_information: v.missing_information ?? [],
+            confidence: v.confidence ?? 0,
+            needs_review: reviewSet.has(v.canonical_id),
+          };
+          verdictsByHash.set(h, verdict);
+          toCache.push(verdict);
+        }
+      }
+      if (toCache.length > 0) await cacheVerdicts(supabase, toCache);
+    }
+  }
+
+  // 6. Fan verdicts (cached + new) back to trials by hash.
+  const hashBySyntheticId = new Map(set.canonicals.map((c) => [c.canonical_id, c.canonical_hash]));
+  const fanned = new Map<string, Map<string, FannedVerdict>>();
+  for (const e of set.edges) {
+    const h = hashBySyntheticId.get(e.canonical_id);
+    const v = h ? verdictsByHash.get(h) : undefined;
+    if (!v) continue;
+    if (!fanned.has(e.nct_id)) fanned.set(e.nct_id, new Map());
+    fanned.get(e.nct_id)!.set(e.trial_criterion_id, {
+      status: v.status,
+      explanation: v.explanation,
+      missing_information: v.missing_information,
+      confidence: v.confidence,
+      needs_review: v.needs_review ?? false,
+    });
+  }
+
+  // 7. Assemble + rank.
+  const results = rankSurvivors(
+    survivors.map((d) =>
+      assembleMatchResult(trialByNct.get(d.nct_id)!, d, fanned.get(d.nct_id) ?? new Map<string, FannedVerdict>(), facts)
+    )
+  );
+
+  return {
+    results,
+    removed: removedDet.map((d) => ({ nct_id: d.nct_id, reasons: d.hard_exclusions.map((h) => `${h.criterion_id}: ${h.reason ?? ""}`) })),
+    stats: {
+      candidates: trials.length,
+      survivors: survivors.length,
+      excluded: removedDet.length,
+      canonical_criteria: set.canonicals.length,
+      cache_hits: cacheHits,
+      cache_misses: cacheMisses,
+      llm_batches: llmBatches,
+    },
+  };
+}

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/brand/Logo";
 
 export default function HomePage() {
@@ -12,14 +11,6 @@ export default function HomePage() {
           <Logo variant="mark" className="h-8 w-8 sm:hidden" />
           <Logo variant="primary" className="hidden h-7 w-auto sm:block" />
         </Link>
-        <div className="flex gap-3">
-          <Link href="/match">
-            <Button variant="ghost" size="sm">Find Trials</Button>
-          </Link>
-          <Link href="/clinician/match">
-            <Button variant="outline" size="sm">Clinician Mode</Button>
-          </Link>
-        </div>
       </nav>
 
       {/* Hero */}
@@ -32,18 +23,6 @@ export default function HomePage() {
           actively recruiting trials and explains — in plain language — which ones
           you may qualify for and why.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          <Link href="/match" className="w-full sm:w-auto">
-            <Button size="lg" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-              Find trials for me
-            </Button>
-          </Link>
-          <Link href="/clinician/match" className="w-full sm:w-auto">
-            <Button size="lg" variant="outline" className="w-full">
-              I&apos;m a clinician
-            </Button>
-          </Link>
-        </div>
       </section>
 
       {/* Trust signals */}

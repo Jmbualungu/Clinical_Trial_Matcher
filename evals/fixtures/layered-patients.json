@@ -1,0 +1,133 @@
+{
+  "_comment": "Three mock patients across disease archetypes (common / cancer / rare) for the matcher demo. Shape = PatientFormInput. Enriched with comorbidities, current medications, and vitals/ECOG/labs so the LLM can resolve criteria the trials actually gate on.",
+  "profiles": [
+    {
+      "profile_id": "p_htn",
+      "label": "Common \u2014 Hypertension, 62F",
+      "age": 62,
+      "sex": "female",
+      "pregnant": false,
+      "conditions": [
+        "hypertension"
+      ],
+      "condition_stage": "resistant",
+      "comorbidities": [
+        "hyperlipidemia",
+        "obstructive sleep apnea"
+      ],
+      "biomarkers": {},
+      "prior_treatments": [],
+      "medications": [
+        "lisinopril",
+        "amlodipine",
+        "hydrochlorothiazide"
+      ],
+      "labs": {
+        "systolic_bp": 152,
+        "diastolic_bp": 94,
+        "creatinine_clearance": 72,
+        "eGFR": 68,
+        "platelets": 240000,
+        "potassium": 4.3,
+        "HbA1c": 5.6,
+        "hemoglobin": 13.1,
+        "ECOG": 0
+      },
+      "location": {
+        "city": "Atlanta",
+        "state": "GA",
+        "zip": "30303",
+        "lat": 33.749,
+        "lng": -84.388
+      },
+      "travel_radius_miles": 50,
+      "preferences": {
+        "remote_visits_ok": true
+      }
+    },
+    {
+      "profile_id": "p_breast",
+      "label": "Cancer \u2014 Breast cancer, 48F, HER2-negative",
+      "age": 48,
+      "sex": "female",
+      "pregnant": false,
+      "conditions": [
+        "breast cancer"
+      ],
+      "condition_stage": "II",
+      "comorbidities": [
+        "hypothyroidism"
+      ],
+      "biomarkers": {
+        "HER2": "negative",
+        "ER": "positive",
+        "PR": "positive"
+      },
+      "prior_treatments": [
+        "doxorubicin",
+        "cyclophosphamide"
+      ],
+      "medications": [
+        "levothyroxine"
+      ],
+      "labs": {
+        "ANC": 2100,
+        "platelets": 230000,
+        "AST": 24,
+        "ALT": 27,
+        "creatinine_clearance": 88,
+        "LVEF": 62,
+        "ECOG": 0,
+        "hemoglobin": 12.4
+      },
+      "location": {
+        "city": "Chicago",
+        "state": "IL",
+        "zip": "60611",
+        "lat": 41.878,
+        "lng": -87.629
+      },
+      "travel_radius_miles": 100,
+      "preferences": {}
+    },
+    {
+      "profile_id": "p_vhl",
+      "label": "Rare \u2014 Von Hippel-Lindau, 35M",
+      "age": 35,
+      "sex": "male",
+      "pregnant": false,
+      "conditions": [
+        "von hippel-lindau disease"
+      ],
+      "condition_stage": null,
+      "comorbidities": [
+        "renal cell carcinoma",
+        "pheochromocytoma",
+        "CNS hemangioblastoma"
+      ],
+      "biomarkers": {
+        "VHL": "germline mutation"
+      },
+      "prior_treatments": [
+        "partial nephrectomy"
+      ],
+      "medications": [],
+      "labs": {
+        "creatinine_clearance": 80,
+        "hemoglobin": 14.2,
+        "ECOG": 1
+      },
+      "location": {
+        "city": "Boston",
+        "state": "MA",
+        "zip": "02114",
+        "lat": 42.36,
+        "lng": -71.058
+      },
+      "travel_radius_miles": 250,
+      "preferences": {
+        "remote_visits_ok": false
+      }
+    }
+  ]
+}

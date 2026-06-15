@@ -18,9 +18,6 @@ export default function NotFound() {
               Go home
             </Button>
           </Link>
-          <Link href="/match">
-            <Button variant="outline">Find trials</Button>
-          </Link>
         </div>
       </div>
     </main>

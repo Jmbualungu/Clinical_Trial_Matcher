@@ -1,0 +1,4 @@
+{
+  "_instructions": "Hand-labeled validation set (spec §Phase 5). Each entry links a patient profile_id (from layered-patients.json) to a trial nct_id with a human label. `gold_match: true` marks a trial that SHOULD appear as a match for that patient (used for recall@K / precision@10); `should_keep` (label != non_match) means the trial must NOT be hard-excluded (used for the safety-critical false-exclusion rate). Aim for the §10.2 mix (~20 match / 20 non_match / 20 ambiguous / 10 random). Ships EMPTY — `npm run validate:matcher` reports 'N labeled' honestly and computes only over present rows.",
+  "entries": []
+}

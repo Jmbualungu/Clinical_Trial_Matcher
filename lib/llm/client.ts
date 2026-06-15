@@ -21,7 +21,29 @@ export interface LlmCompleteOptions {
   /** Request structured JSON output. Applied on the Ollama path via
    *  response_format; ignored on Anthropic (prompts already instruct JSON). */
   json?: boolean;
+  /** System blocks rendered before the messages. Blocks with `cache: true` get
+   *  an Anthropic `cache_control: ephemeral` marker — put the stable prefix
+   *  (fixed instruction + once-projected patient facts) here so repeated batches
+   *  read it from cache (~0.1× input cost). */
+  system?: { text: string; cache?: boolean }[];
+  /** Per-call model override (e.g. claude-haiku-4-5 for the cheap verdict pass). */
+  model?: string;
 }
+
+/** Token usage returned by the provider — drives real $ cost accounting. */
+export interface LlmUsage {
+  input_tokens: number;
+  output_tokens: number;
+  cache_read_input_tokens: number;
+  cache_creation_input_tokens: number;
+}
+
+export const ZERO_USAGE: LlmUsage = {
+  input_tokens: 0,
+  output_tokens: 0,
+  cache_read_input_tokens: 0,
+  cache_creation_input_tokens: 0,
+};
 
 let _anthropic: Anthropic | null = null;
 let _ollama: OpenAI | null = null;
@@ -43,24 +65,54 @@ function anthropicClient(): Anthropic {
   return _anthropic;
 }
 
-export async function llmComplete(opts: LlmCompleteOptions): Promise<string> {
+/**
+ * Like `llmComplete` but also returns provider token usage (input/output +
+ * prompt-cache read/write). Anthropic surfaces all four fields; the Ollama path
+ * has no cache accounting so it returns zeroed usage (the $ cost experiment is
+ * Anthropic-only — an Ollama run reports $0).
+ */
+export async function llmCompleteWithUsage(
+  opts: LlmCompleteOptions
+): Promise<{ text: string; usage: LlmUsage }> {
   const backend = process.env.LLM_BACKEND ?? "anthropic";
 
   if (backend === "ollama") {
+    const sys = opts.system?.length
+      ? [{ role: "system" as const, content: opts.system.map((s) => s.text).join("\n\n") }]
+      : [];
     const res = await ollamaClient().chat.completions.create({
-      model: process.env.OLLAMA_MODEL ?? "qwen2.5:14b",
+      model: opts.model ?? process.env.OLLAMA_MODEL ?? "qwen2.5:14b",
       max_tokens: opts.maxTokens,
-      messages: opts.messages,
+      messages: [...sys, ...opts.messages],
       ...(opts.json ? { response_format: { type: "json_object" } } : {}),
     });
-    return res.choices[0]?.message?.content ?? "";
+    return { text: res.choices[0]?.message?.content ?? "", usage: { ...ZERO_USAGE } };
   }
 
-  // Default: Anthropic. Kept byte-for-byte equivalent to the prior call sites.
+  // Default: Anthropic. System blocks support prompt caching via cache_control.
+  const system = opts.system?.map((s) => ({
+    type: "text" as const,
+    text: s.text,
+    ...(s.cache ? { cache_control: { type: "ephemeral" as const } } : {}),
+  }));
   const msg = await anthropicClient().messages.create({
-    model: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-6",
+    model: opts.model ?? process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-6",
     max_tokens: opts.maxTokens,
+    ...(system && system.length ? { system } : {}),
     messages: opts.messages,
   });
-  return msg.content[0]?.type === "text" ? msg.content[0].text : "";
+  const text = msg.content[0]?.type === "text" ? msg.content[0].text : "";
+  const u = msg.usage;
+  const usage: LlmUsage = {
+    input_tokens: u?.input_tokens ?? 0,
+    output_tokens: u?.output_tokens ?? 0,
+    cache_read_input_tokens: u?.cache_read_input_tokens ?? 0,
+    cache_creation_input_tokens: u?.cache_creation_input_tokens ?? 0,
+  };
+  return { text, usage };
+}
+
+export async function llmComplete(opts: LlmCompleteOptions): Promise<string> {
+  const { text } = await llmCompleteWithUsage(opts);
+  return text;
 }
