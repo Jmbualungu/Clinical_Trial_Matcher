@@ -37,6 +37,35 @@ const RE_BIOMARKER = /her2|egfr|\balk\b|pd-?l1|braf|kras|biomarker|mutation|ampl
 const RE_STAGE = /stage\s+(i{1,3}v?|[1-4])|metastatic|advanced|locally advanced|grade\s+\d|recurrent|resectable/i;
 const RE_ADMIN = /informed consent|written consent|sign(ed)? (a )?(written )?consent|able and willing|willing and able|willing to comply|able to comply|comply with (the|all|study)|life expectancy|able to swallow|able to understand|ability to understand|adequate (venous|intravenous) access|capable of understanding|provide written|willing to provide|undergo study procedures/i;
 
+// Documentary / site-confirmed boilerplate — the site verifies these at screening
+// and they are NOT resolvable from the patient profile we collect, so an LLM call
+// would only return "unknown". Routed to `administrative` (open "confirm with
+// study team" item) at zero LLM cost.
+const RE_SITE_CONFIRMED = /\bmeasurable disease\b|\brecist\b|target lesion|evaluable disease|histolog|cytolog|pathologically (confirmed|proven|documented)|archival (tissue|tumou?r)|tissue (sample|specimen|block)|adequate\s+[\w,\s/-]*\bfunction\b|hypersensitivity|allergic reaction|anaphylax|known allergy|intoleran(?:ce|t) to (?:the |study )|contracept|birth control|highly effective method|barrier method|willing(?:ness)? to use/i;
+
+// Excludable comorbidities/conditions named in a (usually exclusion) line. Matched
+// against patient.comorbidities; resolves to met/not_met/unknown with NO LLM.
+const COMORBIDITY_PATTERNS: [RegExp, string][] = [
+  [/\bhiv\b|human immunodeficiency/i, "hiv"],
+  [/hepatitis\s*b\b|\bhbv\b/i, "hepatitis b"],
+  [/hepatitis\s*c\b|\bhcv\b/i, "hepatitis c"],
+  [/\btuberculosis\b|\btb\b/i, "tuberculosis"],
+  [/autoimmune/i, "autoimmune"],
+  [/myocardial infarction|heart attack/i, "myocardial infarction"],
+  [/arrhythmia|atrial fibrillation|bradyarrhythmi/i, "arrhythmia"],
+  [/unstable angina/i, "unstable angina"],
+  [/\bstroke\b|cerebrovascular accident|\bcva\b/i, "stroke"],
+  [/(?:brain|cns|leptomeningeal)\s*(?:metasta|involvement|disease)/i, "brain metastasis"],
+  [/(?:other|second|secondary|additional|prior)\s+(?:primary\s+)?(?:malignan|cancer|carcinoma)|history of (?:another |a second )?(?:malignan|cancer)/i, "other malignancy"],
+];
+
+/** Canonical comorbidity token a line names, or null. Used both to TYPE a trial
+ *  criterion and to detect the same condition in a patient's comorbidity list. */
+export function comorbidityToken(text: string): string | null {
+  for (const [re, tok] of COMORBIDITY_PATTERNS) if (re.test(text)) return tok;
+  return null;
+}
+
 /** Parse an age statement → {operator, value} when the line is clearly about age. */
 function parseAgeCriterion(text: string): { operator: ">=" | "<="; value: number } | null {
   if (!/\bage\b|\byears?\b|\byrs?\b|\byo\b|older|younger/i.test(text)) return null;
@@ -113,13 +142,30 @@ function resolveFreeTextCriterion(
     return { ...base, type: "pregnancy", operator: "no_pregnancy", value: null, confidence: 0.8, parser: "regex", hard_filter_allowed: false };
   }
 
-  // 5. Administrative boilerplate — site-confirmed, NEVER sent to the LLM.
-  if (RE_ADMIN.test(text)) {
+  // 5. Patient-resolvable clinical residue (biomarker / prior-treatment / stage).
+  //    Typed here; the deterministic evaluator resolves them against patient facts
+  //    and only the genuinely-ambiguous ones fall through to the LLM.
+  const residueType = classifyResidue(text);
+  if (residueType !== "other") {
+    return { ...base, type: residueType, operator: "llm_review", value: null, confidence: 0.5, parser: "ctml", hard_filter_allowed: false };
+  }
+
+  // 6. Excludable comorbidity named on an exclusion line → resolve vs the patient's
+  //    disclosed comorbidities (no LLM). Inclusion mentions are the target disease.
+  if (side === "exclusion") {
+    const como = comorbidityToken(text);
+    if (como) {
+      return { ...base, type: "comorbidity", operator: "excludes_condition", value: como, confidence: 0.7, parser: "dictionary", hard_filter_allowed: false };
+    }
+  }
+
+  // 7. Administrative + documentary/site-confirmed boilerplate — NEVER sent to LLM.
+  if (RE_ADMIN.test(text) || RE_SITE_CONFIRMED.test(text)) {
     return { ...base, type: "administrative", operator: "site_confirmed", value: null, confidence: 0.7, parser: "regex", hard_filter_allowed: false };
   }
 
-  // 6. Genuine clinical residue → LLM.
-  return { ...base, type: classifyResidue(text), operator: "llm_review", value: null, confidence: 0.5, parser: "ctml", hard_filter_allowed: false };
+  // 8. Genuine "other" residue → LLM.
+  return { ...base, type: "other", operator: "llm_review", value: null, confidence: 0.5, parser: "ctml", hard_filter_allowed: false };
 }
 
 /** Split a raw text blob into criterion-like lines (fallback when no CTML). */

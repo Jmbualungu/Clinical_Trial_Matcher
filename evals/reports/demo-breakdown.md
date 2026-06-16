@@ -5,16 +5,16 @@ Corpus: **70** trials · Live LLM: **no**
 ## Common — Hypertension, 62F
 
 - Kept **32/32** (0 likely, 32 possible); **0** excluded
-- Speed: deterministic **22ms** · 35 batch(es)
-- Criteria: 30.6% resolved without LLM · 530 routed → 513 canonical
+- Speed: deterministic **17ms** · 32 batch(es)
+- Criteria: 36.4% resolved without LLM · 486 routed → 471 canonical
 
 | Rank | Score | Tier | Conf | Relev | Dist | NCT | Title |
 |---|---|---|---|---|---|---|---|
 | 1 | 51 | needs_info | 0.50 | 1.00 | — | NCT05963126 | Modified Urine Fetuin A as a Predictor of Deterioration of R |
-| 2 | 42 | needs_info | 0.57 | 1.00 | — | NCT07465549 | Efficacy and Safety of Cuffless Ambulatory Blood Pressure Mo |
-| 3 | 0 | unlikely | 0.42 | 1.00 | — | NCT06518915 | Baroloop MCT - A Multicenter Trial of Safety and Performance |
-| 4 | 0 | unlikely | 0.41 | 1.00 | — | NCT06475781 | A Multinational Phase 2, Randomized, Double-Blinded, Placebo |
-| 5 | 38 | unlikely | 0.41 | 0.90 | — | NCT06952348 | HYPERtension Reduction Through WALKing Stairs Versus Brisk W |
+| 2 | 45 | needs_info | 0.63 | 1.00 | — | NCT07465549 | Efficacy and Safety of Cuffless Ambulatory Blood Pressure Mo |
+| 3 | 0 | unlikely | 0.44 | 1.00 | — | NCT06518915 | Baroloop MCT - A Multicenter Trial of Safety and Performance |
+| 4 | 0 | unlikely | 0.43 | 1.00 | — | NCT06475781 | A Multinational Phase 2, Randomized, Double-Blinded, Placebo |
+| 5 | 40 | needs_info | 0.46 | 0.90 | — | NCT06952348 | HYPERtension Reduction Through WALKing Stairs Versus Brisk W |
 
 ### NCT05963126 — Modified Urine Fetuin A as a Predictor of Deterioration of Renal Function in Pat
 **Needs more information** (score 51) · _This trial may be a possible match, pending more information. Some details would need to be confirmed before eligibility can be assessed._
@@ -43,13 +43,14 @@ Corpus: **70** trials · Live LLM: **no**
 </details>
 
 ### NCT07465549 — Efficacy and Safety of Cuffless Ambulatory Blood Pressure Monitoring Device-Guid
-**Needs more information** (score 42) · _This trial may be a possible match, pending more information. Some details would need to be confirmed before eligibility can be assessed._
+**Needs more information** (score 45) · _This trial may be a possible match, pending more information. Some details would need to be confirmed before eligibility can be assessed._
 
 **Why it may fit:**
   - ✓ Minimum age 19 years
   - ✓ Pregnancy/lactation is an exclusion criterion
   - ✓ Trial conditions: Hypertension
   - ✓ Age ≥ 19 years
+  - ✓ Atrial fibrillation
 **What's missing:**
   - ? Ability and willingness to provide written informed consent and comply with stu…
 **What may exclude you:**
@@ -82,6 +83,7 @@ Corpus: **70** trials · Live LLM: **no**
   - ✓ Trial conditions: Hypertension, Resistant to Conventional Therapy
   - ✓ Aged 18 years or older.
   - ✓ Type 1 diabetes mellitus or poorly controlled type 2 diabetes mellitus (HbA1c \…
+  - ✓ Cardiac arrythmias (atrial fibrillation, atrial flutter, etc.) that require ant…
 **What's missing:**
   - ? Signed informed consent.
   - ? Morbid obesity, defined as Body Mass Index \>40 kg/m2 or arm circumference 46 c…
@@ -114,19 +116,19 @@ Corpus: **70** trials · Live LLM: **no**
 ## Cancer — Breast cancer, 48F, HER2-negative
 
 - Kept **35/35** (0 likely, 35 possible); **0** excluded
-- Speed: deterministic **14ms** · 40 batch(es)
-- Criteria: 29.5% resolved without LLM · 606 routed → 588 canonical
+- Speed: deterministic **11ms** · 36 batch(es)
+- Criteria: 36.6% resolved without LLM · 545 routed → 529 canonical
 
 | Rank | Score | Tier | Conf | Relev | Dist | NCT | Title |
 |---|---|---|---|---|---|---|---|
-| 1 | 48 | needs_info | 0.55 | 1.00 | — | NCT06993714 | A Prospective, Multicenter, Controlled Clinical Study of 3D- |
-| 2 | 46 | needs_info | 0.47 | 1.00 | — | NCT04362826 | A Randomized, Double-blind, Placebo Controlled, Parallel Stu |
-| 3 | 37 | unlikely | 0.54 | 1.00 | — | NCT07233499 | Evaluation of the Cardioprotective Effect of Nebivolol on Tr |
+| 1 | 50 | needs_info | 0.58 | 1.00 | — | NCT06993714 | A Prospective, Multicenter, Controlled Clinical Study of 3D- |
+| 2 | 44 | needs_info | 0.47 | 1.00 | — | NCT04362826 | A Randomized, Double-blind, Placebo Controlled, Parallel Stu |
+| 3 | 36 | unlikely | 0.54 | 1.00 | — | NCT07233499 | Evaluation of the Cardioprotective Effect of Nebivolol on Tr |
 | 4 | 36 | unlikely | 0.42 | 1.00 | — | NCT06693024 | A Cohort Study of Adjuvant Therapy With Naratinib in HER2 Po |
-| 5 | 24 | unlikely | 0.40 | 1.00 | — | NCT06643585 | SURVIVE HERoes - A Randomized Secondary Adjuvant Treatment I |
+| 5 | 19 | unlikely | 0.46 | 1.00 | — | NCT05900206 | A Randomized Trial of Trastuzumab Deruxtecan and Biology-Dri |
 
 ### NCT06993714 — A Prospective, Multicenter, Controlled Clinical Study of 3D-printed Biodegradabl
-**Needs more information** (score 48) · _This trial may be a possible match, pending more information. Some details would need to be confirmed before eligibility can be assessed._
+**Needs more information** (score 50) · _This trial may be a possible match, pending more information. Some details would need to be confirmed before eligibility can be assessed._
 
 **Why it may fit:**
   - ✓ Minimum age 18 years
@@ -158,7 +160,7 @@ Corpus: **70** trials · Live LLM: **no**
 </details>
 
 ### NCT04362826 — A Randomized, Double-blind, Placebo Controlled, Parallel Study to Investigate Ef
-**Needs more information** (score 46) · _This trial may be a possible match, pending more information. Some details would need to be confirmed before eligibility can be assessed._
+**Needs more information** (score 44) · _This trial may be a possible match, pending more information. Some details would need to be confirmed before eligibility can be assessed._
 
 **Why it may fit:**
   - ✓ Minimum age 18 years
@@ -169,9 +171,11 @@ Corpus: **70** trials · Live LLM: **no**
 **What's missing:**
   - ? BMI between 18.5 to 29.9 kg/m2
   - ? Participants must have the ability to understand and the willingness to sign a …
+  - ? Participants with a known allergy to the test material's active or inactive ing…
 **What to ask your care team:**
   - Ask your care team whether "BMI between 18.5 to 29.9 kg/m2" applies to you.
   - Ask your care team whether "Participants must have the ability to understand and the willingness to sign a …" applies to you.
+  - Ask your care team whether "Participants with a known allergy to the test material's active or inactive ing…" applies to you.
 
 <details><summary>criteria detail</summary>
 
@@ -189,7 +193,7 @@ Corpus: **70** trials · Live LLM: **no**
 </details>
 
 ### NCT07233499 — Evaluation of the Cardioprotective Effect of Nebivolol on Trastuzumab-Induced Ca
-**Unlikely match** (score 37) · _This trial may be a possible match, pending more information. Some details would need to be confirmed before eligibility can be assessed._
+**Unlikely match** (score 36) · _This trial may be a possible match, pending more information. Some details would need to be confirmed before eligibility can be assessed._
 
 **Why it may fit:**
   - ✓ Minimum age 18 years
@@ -198,10 +202,13 @@ Corpus: **70** trials · Live LLM: **no**
   - ✓ Pregnancy/lactation is an exclusion criterion
   - ✓ Trial conditions: HER2-positive Breast Cancer
   - ✓ Age ≥18 years old.
+**What's missing:**
+  - ? Patients with hypersensitivity to nebivolol.
 **What may exclude you:**
   - ✗ Newly diagnosed with early or locally advanced HER2 positive breast cancer.
 **What to ask your care team:**
   - Ask your care team whether "Newly diagnosed with early or locally advanced HER2 positive breast cancer." applies to you.
+  - Ask your care team whether "Patients with hypersensitivity to nebivolol." applies to you.
 
 <details><summary>criteria detail</summary>
 
@@ -221,8 +228,8 @@ Corpus: **70** trials · Live LLM: **no**
 ## Rare — Von Hippel-Lindau, 35M
 
 - Kept **36/36** (0 likely, 36 possible); **0** excluded
-- Speed: deterministic **10ms** · 35 batch(es)
-- Criteria: 30.0% resolved without LLM · 534 routed → 515 canonical
+- Speed: deterministic **9ms** · 32 batch(es)
+- Criteria: 36.6% resolved without LLM · 484 routed → 467 canonical
 
 | Rank | Score | Tier | Conf | Relev | Dist | NCT | Title |
 |---|---|---|---|---|---|---|---|

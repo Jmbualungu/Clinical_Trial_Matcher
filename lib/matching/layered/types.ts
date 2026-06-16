@@ -46,6 +46,7 @@ export type CriterionType =
   | "pregnancy"
   | "healthy_volunteer"
   | "condition"
+  | "comorbidity"
   | "stage"
   | "biomarker"
   | "prior_treatment"

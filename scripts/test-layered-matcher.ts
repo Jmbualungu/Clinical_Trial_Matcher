@@ -179,12 +179,17 @@ async function main() {
     check("lab criterion counted as met", det.met_criteria.some((m) => m.criterion_id === "inc_001"));
   }
 
-  // 8. Non-standard lab wording → routed to LLM
+  // 8. Numberless "adequate organ function" → site-confirmed administrative (no LLM)
   {
     const ctml = makeCtml("NCT_NSL", [inc("inc_001", "Adequate hepatic function per institutional standards")], []);
     const trial = makeTrial({ nct_id: "NCT_NSL" });
-    const { det } = detFor(trial, ctml, facts({ conditions: ["x"] }));
-    check("non-standard lab wording → routed to LLM", det.llm_required_criteria.some((c) => c.criterion_id === "inc_001"));
+    const { det, criteria } = detFor(trial, ctml, facts({ conditions: ["x"] }));
+    check("numberless 'adequate function' → administrative", criteria.some((c) => c.criterion_id === "inc_001" && c.type === "administrative"));
+    check("numberless 'adequate function' NOT routed to LLM", !det.llm_required_criteria.some((c) => c.criterion_id === "inc_001"));
+    // A genuinely unparseable line still routes to the LLM.
+    const ctml2 = makeCtml("NCT_NSL2", [inc("inc_x", "Concurrent use of a strong CYP3A4 inhibitor is not permitted")], []);
+    const { det: det2 } = detFor(makeTrial({ nct_id: "NCT_NSL2" }), ctml2, facts({ conditions: ["x"] }));
+    check("genuine 'other' residue still routed to LLM", det2.llm_required_criteria.some((c) => c.criterion_id === "inc_x"));
   }
 
   // 9. Prior-treatment criterion → now resolved deterministically (no LLM)
@@ -202,7 +207,7 @@ async function main() {
 
   // 10. Two trials, identical criterion text → ONE canonical, fanned to both
   {
-    const sharedText = "Measurable disease per RECIST 1.1 with at least one target lesion";
+    const sharedText = "Concurrent use of a strong CYP3A4 inhibitor is not permitted";
     const tA = makeTrial({ nct_id: "NCT_A" });
     const tB = makeTrial({ nct_id: "NCT_B" });
     const cA = makeCtml("NCT_A", [inc("inc_001", sharedText)], []);
@@ -384,7 +389,7 @@ async function main() {
       inc("inc_002", "ECOG performance status 0-1"),
       inc("inc_003", "LVEF ≥ 50%"),
       inc("inc_004", "Able to provide written informed consent"),
-      inc("inc_005", "Measurable disease per RECIST 1.1 with at least one target lesion"),
+      inc("inc_005", "Concurrent use of a strong CYP3A4 inhibitor is not permitted"),
     ], []);
     const criteria = extractBinaryCriteria(trial, ctml);
     const byId = new Map(criteria.map((c) => [c.criterion_id, c]));
@@ -634,6 +639,35 @@ async function main() {
       maxCanonicalsForCost(0.1, "claude-haiku-4-5") > maxCanonicalsForCost(0.1, "claude-sonnet-4-6"));
     check("budget: effective cap is the min of count and cost caps",
       effectiveCanonicalCap({ maxLlmCanonicals: 50, maxCostUsd: 1000 }, "claude-sonnet-4-6") === 50);
+
+    // Site-confirmed / documentary residue → administrative (no LLM).
+    const siteTrial = makeTrial({ nct_id: "NCT_SITE" });
+    const siteCtml = makeCtml("NCT_SITE", [
+      inc("inc_md", "Patients must have measurable disease per RECIST 1.1"),
+      inc("inc_bx", "Histologically confirmed diagnosis"),
+    ], [exc("exc_allergy", "Known hypersensitivity to the study drug")]);
+    const siteCrit = extractBinaryCriteria(siteTrial, siteCtml);
+    const siteById = new Map(siteCrit.map((c) => [c.criterion_id, c.type]));
+    check("site: measurable disease → administrative", siteById.get("inc_md") === "administrative");
+    check("site: histology confirmation → administrative", siteById.get("inc_bx") === "administrative");
+    check("site: study-drug allergy → administrative", siteById.get("exc_allergy") === "administrative");
+    const siteDet = evaluateDeterministicCriteria("NCT_SITE", siteCrit, facts({ conditions: ["x"] }));
+    check("site: none of the site-confirmed lines routed to LLM",
+      !["inc_md", "inc_bx", "exc_allergy"].some((id) => siteDet.llm_required_criteria.some((c) => c.criterion_id === id)));
+
+    // Comorbidity exclusions → resolved against disclosed comorbidities (no LLM).
+    const comoTrial = makeTrial({ nct_id: "NCT_COMO" });
+    const comoCtml = makeCtml("NCT_COMO", [], [exc("exc_hiv", "Patients with known HIV infection are excluded")]);
+    const comoCrit = extractBinaryCriteria(comoTrial, comoCtml);
+    check("comorbidity: HIV exclusion typed comorbidity", comoCrit.some((c) => c.criterion_id === "exc_hiv" && c.type === "comorbidity"));
+    const hivPos = evaluateDeterministicCriteria("NCT_COMO", comoCrit, facts({ conditions: ["x"], comorbidities: ["HIV"] }));
+    check("comorbidity: patient with HIV → soft not_met (not LLM)",
+      !hivPos.llm_required_criteria.some((c) => c.criterion_id === "exc_hiv") && hivPos.unknown_criteria.some((u) => u.criterion_id === "exc_hiv" && u.status === "not_met"));
+    const comoOther = evaluateDeterministicCriteria("NCT_COMO", comoCrit, facts({ conditions: ["x"], comorbidities: ["hypertension"] }));
+    check("comorbidity: patient discloses others but not HIV → met", comoOther.met_criteria.some((m) => m.criterion_id === "exc_hiv"));
+    const comoNone = evaluateDeterministicCriteria("NCT_COMO", comoCrit, facts({ conditions: ["x"] }));
+    check("comorbidity: no disclosed comorbidities → unknown (no LLM)",
+      !comoNone.llm_required_criteria.some((c) => c.criterion_id === "exc_hiv") && comoNone.unknown_criteria.some((u) => u.criterion_id === "exc_hiv"));
 
     // Pricing: monotonic + haiku < sonnet < opus for equal usage.
     const u = (input: number): LlmUsage => ({ input_tokens: input, output_tokens: 500, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 });

@@ -18,6 +18,7 @@ import type {
 import { extractLabThreshold, compareLab } from "./labs";
 import { matchCondition } from "./condition-synonyms";
 import { biomarkerHits, treatmentHits, mentionsStage, drugsMatchingClass } from "./adaptive";
+import { comorbidityToken } from "./extractors";
 
 // ── Deterministic resolution of clinical criteria the regex layer used to punt to
 // the LLM (biomarker / stage / prior treatment). All are hard_filter_allowed=false,
@@ -73,6 +74,23 @@ function evalStage(c: BinaryCriterion, p: PatientFacts): CriterionStatus {
   // Only the unambiguous extremes (early vs metastatic) become a soft miss; adjacent
   // bands stay unknown to avoid misreading stage RANGES like "III–IV".
   if (Math.abs(pat - req) >= 2) return c.inclusion_or_exclusion === "inclusion" ? "not_met" : "met";
+  return "unknown_patient_data";
+}
+
+function evalComorbidity(c: BinaryCriterion, p: PatientFacts): CriterionStatus {
+  const token = String(c.value ?? "").toLowerCase();
+  if (!token) return "requires_llm_review";
+  // Re-derive the comorbidity token from each patient-disclosed condition so
+  // free-text ("HIV+", "a-fib", "prior breast cancer") maps to the same token.
+  const disclosed = new Set(
+    [...p.comorbidities, ...p.conditions].map((s) => comorbidityToken(s)).filter((t): t is string => Boolean(t))
+  );
+  const has = disclosed.has(token);
+  // The criterion is an exclusion (typed only on exclusion lines): having the
+  // condition → not_met (excluded — soft). Absent is only trustworthy if the
+  // patient actually listed comorbidities; otherwise we don't know.
+  if (has) return "not_met";
+  if (p.comorbidities.length > 0) return "met";
   return "unknown_patient_data";
 }
 
@@ -173,6 +191,8 @@ export function evaluateCriterion(c: BinaryCriterion, p: PatientFacts): Criterio
       return evalStage(c, p);
     case "prior_treatment":
       return evalPriorTreatment(c, p);
+    case "comorbidity":
+      return evalComorbidity(c, p);
     default:
       // "other" residue → not deterministically resolvable; route to the LLM.
       return "requires_llm_review";

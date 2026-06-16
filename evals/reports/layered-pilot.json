@@ -5,27 +5,27 @@
     {
       "profile_id": "p_htn",
       "label": "Common — Hypertension, 62F",
-      "duration_ms": 22,
+      "duration_ms": 17,
       "stats": {
         "total_trials": 32,
         "trials_removed_by_hard_filters": 0,
         "pct_trials_removed": 0,
         "trials_retained": 32,
         "criteria_extracted_total": 764,
-        "criteria_classified_without_llm": 234,
-        "pct_criteria_without_llm": 0.306282722513089,
-        "criteria_routed_to_llm_before_dedup": 530,
-        "canonical_criteria_after_dedup": 513,
-        "dedup_compression_ratio": 0.0320754716981132,
-        "pct_criteria_to_llm_after_dedup": 0.6714659685863874,
-        "llm_batches": 35,
-        "est_layered_input_tokens_total": 36121,
+        "criteria_classified_without_llm": 278,
+        "pct_criteria_without_llm": 0.36387434554973824,
+        "criteria_routed_to_llm_before_dedup": 486,
+        "canonical_criteria_after_dedup": 471,
+        "dedup_compression_ratio": 0.030864197530864224,
+        "pct_criteria_to_llm_after_dedup": 0.6164921465968587,
+        "llm_batches": 32,
+        "est_layered_input_tokens_total": 32893,
         "est_full_context_tokens_total": 22286,
-        "est_layered_tokens_per_trial": 1129,
+        "est_layered_tokens_per_trial": 1028,
         "est_full_context_tokens_per_trial": 696,
-        "est_token_reduction_pct": -0.6207933231625236,
+        "est_token_reduction_pct": -0.4759490262945347,
         "verdict_cache_hits": 0,
-        "verdict_cache_misses": 513,
+        "verdict_cache_misses": 471,
         "llm_usage": {
           "input_tokens": 0,
           "output_tokens": 0,
@@ -47,25 +47,25 @@
           "nct_id": "NCT07465549",
           "title": "Efficacy and Safety of Cuffless Ambulatory Blood Pressure Monitoring Device-Guided Blood Pressure Management Compared With Usual Care in Korean Patients With Uncontrolled Hypertension: A Multicenter Prospective Randomized Controlled Trial",
           "status": "possible_match_missing_info",
-          "rank_score": 0.4
+          "rank_score": 0.5
         },
         {
           "nct_id": "NCT06518915",
           "title": "Baroloop MCT - A Multicenter Trial of Safety and Performance of Baroloop",
           "status": "possible_match_missing_info",
-          "rank_score": 0.122
+          "rank_score": 0.171
         },
         {
           "nct_id": "NCT06475781",
           "title": "A Multinational Phase 2, Randomized, Double-Blinded, Placebo-Controlled, Multiple-Dose Study to Evaluate the Safety and Efficacy of Mirivadelgat, an Aldehyde Dehydrogenase 2 Activator, in Patients With Pulmonary Hypertension Associated With Interstitial Lung Disease (PH-ILD)",
           "status": "possible_match_missing_info",
-          "rank_score": 0.105
+          "rank_score": 0.145
         },
         {
           "nct_id": "NCT06952348",
           "title": "HYPERtension Reduction Through WALKing Stairs Versus Brisk Walking in Individuals With Increased Cardiometabolic Risk - The HYPERWALK Randomized Controlled Trial",
           "status": "possible_match_missing_info",
-          "rank_score": 0.174
+          "rank_score": 0.261
         }
       ],
       "excluded_with_reasons": []
@@ -73,27 +73,27 @@
     {
       "profile_id": "p_breast",
       "label": "Cancer — Breast cancer, 48F, HER2-negative",
-      "duration_ms": 14,
+      "duration_ms": 11,
       "stats": {
         "total_trials": 35,
         "trials_removed_by_hard_filters": 0,
         "pct_trials_removed": 0,
         "trials_retained": 35,
         "criteria_extracted_total": 859,
-        "criteria_classified_without_llm": 253,
-        "pct_criteria_without_llm": 0.29452852153667053,
-        "criteria_routed_to_llm_before_dedup": 606,
-        "canonical_criteria_after_dedup": 588,
-        "dedup_compression_ratio": 0.02970297029702973,
-        "pct_criteria_to_llm_after_dedup": 0.6845168800931315,
-        "llm_batches": 40,
-        "est_layered_input_tokens_total": 41413,
+        "criteria_classified_without_llm": 314,
+        "pct_criteria_without_llm": 0.36554132712456344,
+        "criteria_routed_to_llm_before_dedup": 545,
+        "canonical_criteria_after_dedup": 529,
+        "dedup_compression_ratio": 0.029357798165137616,
+        "pct_criteria_to_llm_after_dedup": 0.6158323632130385,
+        "llm_batches": 36,
+        "est_layered_input_tokens_total": 36946,
         "est_full_context_tokens_total": 24998,
-        "est_layered_tokens_per_trial": 1183,
+        "est_layered_tokens_per_trial": 1056,
         "est_full_context_tokens_per_trial": 714,
-        "est_token_reduction_pct": -0.6566525322025762,
+        "est_token_reduction_pct": -0.4779582366589328,
         "verdict_cache_hits": 0,
-        "verdict_cache_misses": 588,
+        "verdict_cache_misses": 529,
         "llm_usage": {
           "input_tokens": 0,
           "output_tokens": 0,
@@ -109,7 +109,7 @@
           "nct_id": "NCT06993714",
           "title": "A Prospective, Multicenter, Controlled Clinical Study of 3D-printed Biodegradable Breast Implants for Breast Restoration",
           "status": "possible_match_missing_info",
-          "rank_score": 0.368
+          "rank_score": 0.421
         },
         {
           "nct_id": "NCT04362826",
@@ -130,10 +130,10 @@
           "rank_score": 0.125
         },
         {
-          "nct_id": "NCT06643585",
-          "title": "SURVIVE HERoes - A Randomized Secondary Adjuvant Treatment Intervention Study Comparing Trastuzumab-Deruxtecan to SOC Therapy in eBC Patients With Molecular Relapse",
+          "nct_id": "NCT05900206",
+          "title": "A Randomized Trial of Trastuzumab Deruxtecan and Biology-Driven Selection of Neoadjuvant Treatment for HER2-positive Breast Cancer: ARIADNE",
           "status": "possible_match_missing_info",
-          "rank_score": 0.084
+          "rank_score": 0.206
         }
       ],
       "excluded_with_reasons": []
@@ -141,27 +141,27 @@
     {
       "profile_id": "p_vhl",
       "label": "Rare — Von Hippel-Lindau, 35M",
-      "duration_ms": 10,
+      "duration_ms": 9,
       "stats": {
         "total_trials": 36,
         "trials_removed_by_hard_filters": 0,
         "pct_trials_removed": 0,
         "trials_retained": 36,
         "criteria_extracted_total": 763,
-        "criteria_classified_without_llm": 229,
-        "pct_criteria_without_llm": 0.30013106159895153,
-        "criteria_routed_to_llm_before_dedup": 534,
-        "canonical_criteria_after_dedup": 515,
-        "dedup_compression_ratio": 0.035580524344569264,
-        "pct_criteria_to_llm_after_dedup": 0.6749672346002621,
-        "llm_batches": 35,
-        "est_layered_input_tokens_total": 35334,
+        "criteria_classified_without_llm": 279,
+        "pct_criteria_without_llm": 0.3656618610747051,
+        "criteria_routed_to_llm_before_dedup": 484,
+        "canonical_criteria_after_dedup": 467,
+        "dedup_compression_ratio": 0.03512396694214881,
+        "pct_criteria_to_llm_after_dedup": 0.6120576671035387,
+        "llm_batches": 32,
+        "est_layered_input_tokens_total": 31793,
         "est_full_context_tokens_total": 21793,
-        "est_layered_tokens_per_trial": 982,
+        "est_layered_tokens_per_trial": 883,
         "est_full_context_tokens_per_trial": 605,
-        "est_token_reduction_pct": -0.6213463038590372,
+        "est_token_reduction_pct": -0.4588629376405269,
         "verdict_cache_hits": 0,
-        "verdict_cache_misses": 515,
+        "verdict_cache_misses": 467,
         "llm_usage": {
           "input_tokens": 0,
           "output_tokens": 0,
