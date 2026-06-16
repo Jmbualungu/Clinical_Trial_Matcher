@@ -19,7 +19,7 @@ import type {
   TrialNormalized,
 } from "./types";
 import { enforcePotentialMatchFraming } from "./safety-language";
-import { conditionRelevance } from "./condition-synonyms";
+import { retrievalRelevance } from "./condition-synonyms";
 import { nearestSiteMiles } from "./geo";
 
 export interface FannedVerdict {
@@ -186,7 +186,7 @@ export function assembleMatchResult(
     level === "excluded" ? 0 : (metCount + 0.5 * llmMetOrPossible) / denom;
   rank_score = Math.max(0, Math.min(1, rank_score - 0.1 * llmNotMet));
 
-  const condition_relevance = conditionRelevance(patientConditions, trial.conditions);
+  const condition_relevance = retrievalRelevance(patientConditions, trial.conditions, trial.title);
 
   // ---- Distance & location preference ----
   const distance_miles = nearestSiteMiles(facts, trial.locations);

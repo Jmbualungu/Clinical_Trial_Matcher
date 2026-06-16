@@ -162,10 +162,11 @@ async function main() {
     const recall50pt = goldTotal ? recall50 / goldTotal : 1;
     const recall20pt = goldTotal ? recall20 / goldTotal : 1;
     const explComplete = exclTotal ? exclWithEvidence / exclTotal : 1;
-    const THRESHOLDS = { max_false_exclusions: 0, min_recall_at_50: 0.9, min_explanation_completeness: 1 };
+    const THRESHOLDS = { max_false_exclusions: 0, min_recall_at_50: 0.9, min_recall_at_20: 0.85, min_explanation_completeness: 1 };
     const checks = [
       { name: "false_exclusions == 0 (safety)", pass: falseExcl <= THRESHOLDS.max_false_exclusions, value: `${falseExcl}/${shouldKeep}` },
       { name: "recall@50 >= 90%", pass: recall50pt >= THRESHOLDS.min_recall_at_50, value: `${(recall50pt * 100).toFixed(1)}%` },
+      { name: "recall@20 >= 85%", pass: recall20pt >= THRESHOLDS.min_recall_at_20, value: `${(recall20pt * 100).toFixed(1)}%` },
       { name: "explanation completeness == 100%", pass: explComplete >= THRESHOLDS.min_explanation_completeness, value: exclTotal ? `${(explComplete * 100).toFixed(1)}%` : "n/a (0 exclusions)" },
     ];
     const failed = checks.filter((c) => !c.pass);

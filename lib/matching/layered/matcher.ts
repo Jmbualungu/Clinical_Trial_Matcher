@@ -31,7 +31,7 @@ import {
   runBatchesParallel,
 } from "./llm-batch";
 import { assembleMatchResult, rankSurvivors, type FannedVerdict } from "./rank";
-import { conditionRelevance } from "./condition-synonyms";
+import { retrievalRelevance } from "./condition-synonyms";
 import { type LlmUsage, ZERO_USAGE } from "@/lib/llm/client";
 import { estimateCost, sumUsage } from "@/lib/llm/pricing";
 import { buildSuggestedQuestions } from "./questions";
@@ -107,7 +107,7 @@ export async function runLiveMatch(
     llmSurvivors =
       topK < survivors.length
         ? [...survivors]
-            .map((d) => ({ d, rel: conditionRelevance(facts.conditions, trialByNct.get(d.nct_id)?.conditions ?? []) }))
+            .map((d) => ({ d, rel: retrievalRelevance(facts.conditions, trialByNct.get(d.nct_id)?.conditions ?? [], trialByNct.get(d.nct_id)?.title ?? "") }))
             .sort((a, b) => b.rel - a.rel || b.d.pre_llm_score - a.d.pre_llm_score)
             .slice(0, topK)
             .map((x) => x.d)

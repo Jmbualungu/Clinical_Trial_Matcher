@@ -37,7 +37,7 @@ import {
   runBatchesParallel,
 } from "./llm-batch";
 import { assembleMatchResult, rankSurvivors, type FannedVerdict } from "./rank";
-import { conditionRelevance } from "./condition-synonyms";
+import { retrievalRelevance } from "./condition-synonyms";
 
 export interface TrialInput {
   trial: TrialNormalized;
@@ -161,7 +161,7 @@ export async function runLayeredPilot(
     llmSurvivors = [...survivors]
       .map((d) => ({
         d,
-        rel: conditionRelevance(patientFacts.conditions, trialByNct.get(d.nct_id)?.conditions ?? []),
+        rel: retrievalRelevance(patientFacts.conditions, trialByNct.get(d.nct_id)?.conditions ?? [], trialByNct.get(d.nct_id)?.title ?? ""),
       }))
       .sort((a, b) => b.rel - a.rel || b.d.pre_llm_score - a.d.pre_llm_score)
       .slice(0, opts.llmTopK)

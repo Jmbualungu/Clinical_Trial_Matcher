@@ -26,6 +26,7 @@ import { criterionToCacheRow, requiresLlmReview } from "@/lib/matching/layered/p
 import { assembleMatchResult, type FannedVerdict } from "@/lib/matching/layered/rank";
 import { parseLlmBatchOutput, batchCanonicals, runBatchesParallel } from "@/lib/matching/layered/llm-batch";
 import { isCandidate } from "@/lib/matching/layered/candidates";
+import { retrievalRelevance } from "@/lib/matching/layered/condition-synonyms";
 import { haversineMiles } from "@/lib/matching/layered/geo";
 import { VerdictCache } from "@/lib/matching/layered/dedup";
 import { prioritizeMissingFacts, isFactMissing, type MissingFactCandidate } from "@/lib/matching/layered/adaptive";
@@ -561,6 +562,19 @@ async function main() {
     check("questions: treatment 'No' pushes nothing", txNo.prior_treatments.length === 0);
     const stageApplied = applyAnswersToFacts(base, [{ mapsTo: "condition_stage", answer_type: "single", value: "Yes — metastatic / spread to other organs" }]);
     check("questions: stage option → condition_stage = metastatic", stageApplied.condition_stage === "metastatic");
+
+    // retrievalRelevance (Phase 3a): the trial TITLE recovers relevance when the
+    // condition field is generic; exclusion-style noise + confident mismatch stay safe.
+    check("retrieval: exact concept match (condition field) → 1",
+      retrievalRelevance(["breast cancer"], ["Breast Cancer"], "any title") === 1);
+    check("retrieval: generic condition + disease in title → recovered (synonym)",
+      retrievalRelevance(["lung cancer"], ["Solid Tumor"], "A Study of Osimertinib in NSCLC") >= 0.9);
+    check("retrieval: generic condition + token in title → recovered (>=0.7)",
+      retrievalRelevance(["lung cancer"], ["Solid Tumor"], "Immunotherapy for advanced lung tumors") >= 0.7);
+    check("retrieval: unrelated title → no relevance",
+      retrievalRelevance(["lung cancer"], ["Solid Tumor"], "A trial of kidney function in donors") === 0);
+    check("retrieval: confident condition mismatch caps incidental title mention",
+      retrievalRelevance(["lung cancer"], ["Type 2 Diabetes"], "Lung function changes in diabetics") <= 0.5);
 
     // Pricing: monotonic + haiku < sonnet < opus for equal usage.
     const u = (input: number): LlmUsage => ({ input_tokens: input, output_tokens: 500, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 });

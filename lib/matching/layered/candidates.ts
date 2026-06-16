@@ -12,7 +12,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PatientFacts, TrialNormalized } from "./types";
-import { conditionRelevance, conceptOf } from "./condition-synonyms";
+import { retrievalRelevance, conceptOf } from "./condition-synonyms";
 
 const RECRUITING = /recruit/i;
 
@@ -30,12 +30,12 @@ export function isCandidate(trial: TrialNormalized, facts: PatientFacts): boolea
   // Sex — exclude only on a clear incompatibility.
   if (facts.sex && trial.sex !== "all" && trial.sex !== facts.sex) return false;
 
-  // Condition — keep when relevant OR when we can't resolve either side
-  // (recall-first: an unresolved condition is not a reason to drop a trial).
-  const rel = conditionRelevance(facts.conditions, trial.conditions);
+  // Condition — keep when relevant (now also via the trial TITLE) OR when we
+  // can't resolve either side (recall-first: unresolved is not a reason to drop).
+  const rel = retrievalRelevance(facts.conditions, trial.conditions, trial.title);
   if (rel === 0) {
-    // rel 0 means either no overlap among RESOLVED concepts, or a side didn't
-    // resolve. Drop only on a confident mismatch (both sides resolve, differ).
+    // rel 0 means no overlap among RESOLVED concepts and no title signal. Drop
+    // only on a confident mismatch (both sides resolve, differ).
     const pResolved = facts.conditions.some((c) => conceptOf(c));
     const tResolved = trial.conditions.some((c) => conceptOf(c));
     if (pResolved && tResolved) return false;
@@ -88,7 +88,15 @@ export async function candidateQuery(
 
   const terms = conditionSearchTerms(facts.conditions);
   if (terms.length > 0) {
-    const ors = terms.map((t) => `condition.ilike.%${t.replace(/[%,()]/g, "")}%`).join(",");
+    // Recall-first: match the term against condition AND the title fields, so a
+    // trial whose condition column is generic but whose title names the disease
+    // is still retrieved (the in-memory retrievalRelevance then re-ranks it).
+    const ors = terms
+      .flatMap((t) => {
+        const e = t.replace(/[%,()]/g, "");
+        return [`condition.ilike.%${e}%`, `title.ilike.%${e}%`, `brief_title.ilike.%${e}%`];
+      })
+      .join(",");
     q = q.or(ors);
   }
 

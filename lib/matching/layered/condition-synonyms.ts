@@ -144,3 +144,58 @@ export function conditionRelevance(
   for (const w of p) if (t.has(w)) shared++;
   return shared / p.size;
 }
+
+/**
+ * Expand a patient's conditions to all known surface synonyms (of the concepts
+ * they resolve to) plus the raw phrases and significant tokens — for matching
+ * against free-text fields like a trial title (e.g. patient "lung cancer" →
+ * "nsclc", "non-small cell lung", … so an "NSCLC ..." title matches).
+ */
+export function expandConditionTerms(conditions: string[]): { strong: string[]; tokens: Set<string> } {
+  const strong = new Set<string>();
+  for (const c of conditions) {
+    const phrase = c.trim().toLowerCase();
+    if (phrase.length > 3) strong.add(phrase);
+    const concept = conceptOf(c);
+    if (concept) for (const s of CONDITION_SYNONYMS[concept]) if (s.length > 3) strong.add(s);
+  }
+  return { strong: [...strong], tokens: significantTokens(conditions) };
+}
+
+/**
+ * Multi-field retrieval relevance (Phase 3a). Extends `conditionRelevance` — which
+ * only sees the trial's condition field — with the trial TITLE, so a trial whose
+ * condition field is generic ("Solid Tumor") but whose title names the disease
+ * still surfaces and ranks. TITLE ONLY: eligibility text is deliberately excluded
+ * because exclusion criteria there name OTHER conditions and would manufacture
+ * false relevance. A confident condition-field mismatch caps the title signal so
+ * an incidental mention can't fully override it.
+ */
+export function retrievalRelevance(
+  patientConditions: string[],
+  trialConditions: string[],
+  trialTitle: string
+): number {
+  const base = conditionRelevance(patientConditions, trialConditions);
+  if (base >= 1) return 1;
+
+  const title = (trialTitle ?? "").toLowerCase();
+  if (!title) return base;
+
+  const { strong, tokens } = expandConditionTerms(patientConditions);
+  let titleSignal = 0;
+  if (strong.some((s) => title.includes(s))) {
+    titleSignal = 0.9;
+  } else {
+    for (const t of tokens) {
+      if (new RegExp(`\\b${t}\\b`, "i").test(title)) {
+        titleSignal = 0.7;
+        break;
+      }
+    }
+  }
+
+  const mismatch = matchCondition(patientConditions, trialConditions).mismatch;
+  const titleContribution = mismatch ? Math.min(titleSignal, 0.5) : titleSignal;
+  return Math.max(base, titleContribution);
+}

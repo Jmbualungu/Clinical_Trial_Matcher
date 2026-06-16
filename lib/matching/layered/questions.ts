@@ -11,7 +11,7 @@
 
 import type { DeterministicMatchResult, PatientFacts, TrialNormalized } from "./types";
 import { buildCanonicalSet } from "./dedup";
-import { conditionRelevance } from "./condition-synonyms";
+import { retrievalRelevance } from "./condition-synonyms";
 import { prioritizeMissingFacts } from "./adaptive";
 import { generateSecondaryForm, type AnswerType, type SecondaryQuestion } from "./question-bank";
 import { clonePatientFacts } from "./adaptive-sim";
@@ -32,7 +32,7 @@ export function buildSuggestedQuestions(
   max = 5
 ): SecondaryQuestion[] {
   if (survivors.length === 0) return [];
-  const relOf = (nct: string) => conditionRelevance(facts.conditions, trialByNct.get(nct)?.conditions ?? []);
+  const relOf = (nct: string) => retrievalRelevance(facts.conditions, trialByNct.get(nct)?.conditions ?? [], trialByNct.get(nct)?.title ?? "");
   const cohort = [...survivors].sort((a, b) => relOf(b.nct_id) - relOf(a.nct_id)).slice(0, QUESTION_COHORT_CAP);
 
   const items = cohort.flatMap((d) => d.llm_required_criteria.map((c) => ({ nct_id: d.nct_id, criterion: c })));
