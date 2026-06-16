@@ -1,31 +1,38 @@
 {
-  "generated_with_llm": true,
+  "generated_with_llm": false,
   "trial_count": 70,
   "profiles": [
     {
       "profile_id": "p_htn",
       "label": "Common — Hypertension, 62F",
-      "duration_ms": 46950,
+      "duration_ms": 22,
       "stats": {
         "total_trials": 32,
         "trials_removed_by_hard_filters": 0,
         "pct_trials_removed": 0,
         "trials_retained": 32,
         "criteria_extracted_total": 764,
-        "criteria_classified_without_llm": 211,
-        "pct_criteria_without_llm": 0.2761780104712042,
-        "criteria_routed_to_llm_before_dedup": 99,
-        "canonical_criteria_after_dedup": 99,
-        "dedup_compression_ratio": 0,
-        "pct_criteria_to_llm_after_dedup": 0.12958115183246074,
-        "llm_batches": 7,
-        "est_layered_input_tokens_total": 7223,
-        "est_full_context_tokens_total": 22055,
-        "est_layered_tokens_per_trial": 226,
-        "est_full_context_tokens_per_trial": 689,
-        "est_token_reduction_pct": 0.672500566764906,
+        "criteria_classified_without_llm": 234,
+        "pct_criteria_without_llm": 0.306282722513089,
+        "criteria_routed_to_llm_before_dedup": 530,
+        "canonical_criteria_after_dedup": 513,
+        "dedup_compression_ratio": 0.0320754716981132,
+        "pct_criteria_to_llm_after_dedup": 0.6714659685863874,
+        "llm_batches": 35,
+        "est_layered_input_tokens_total": 36121,
+        "est_full_context_tokens_total": 22286,
+        "est_layered_tokens_per_trial": 1129,
+        "est_full_context_tokens_per_trial": 696,
+        "est_token_reduction_pct": -0.6207933231625236,
         "verdict_cache_hits": 0,
-        "verdict_cache_misses": 99,
+        "verdict_cache_misses": 513,
+        "llm_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "llm_cost_usd": 0,
         "hard_excluded_nct_ids": [],
         "explainability_ok": true
       },
@@ -34,31 +41,31 @@
           "nct_id": "NCT05963126",
           "title": "Modified Urine Fetuin A as a Predictor of Deterioration of Renal Function in Patients With Resistant and Non-resistant Hypertension",
           "status": "possible_match_missing_info",
-          "rank_score": 0.5
+          "rank_score": 0.273
         },
         {
           "nct_id": "NCT07465549",
           "title": "Efficacy and Safety of Cuffless Ambulatory Blood Pressure Monitoring Device-Guided Blood Pressure Management Compared With Usual Care in Korean Patients With Uncontrolled Hypertension: A Multicenter Prospective Randomized Controlled Trial",
           "status": "possible_match_missing_info",
-          "rank_score": 0.393
+          "rank_score": 0.4
         },
         {
           "nct_id": "NCT06518915",
           "title": "Baroloop MCT - A Multicenter Trial of Safety and Performance of Baroloop",
           "status": "possible_match_missing_info",
-          "rank_score": 0.092
+          "rank_score": 0.122
         },
         {
           "nct_id": "NCT06475781",
           "title": "A Multinational Phase 2, Randomized, Double-Blinded, Placebo-Controlled, Multiple-Dose Study to Evaluate the Safety and Efficacy of Mirivadelgat, an Aldehyde Dehydrogenase 2 Activator, in Patients With Pulmonary Hypertension Associated With Interstitial Lung Disease (PH-ILD)",
           "status": "possible_match_missing_info",
-          "rank_score": 0
+          "rank_score": 0.105
         },
         {
-          "nct_id": "NCT06194669",
-          "title": "Mechanisms of Somatic Mutation and Tumor Initiation in Pre-malignant Kidney Tubule Cells",
+          "nct_id": "NCT06952348",
+          "title": "HYPERtension Reduction Through WALKing Stairs Versus Brisk Walking in Individuals With Increased Cardiometabolic Risk - The HYPERWALK Randomized Controlled Trial",
           "status": "possible_match_missing_info",
-          "rank_score": 0.4
+          "rank_score": 0.174
         }
       ],
       "excluded_with_reasons": []
@@ -66,27 +73,34 @@
     {
       "profile_id": "p_breast",
       "label": "Cancer — Breast cancer, 48F, HER2-negative",
-      "duration_ms": 44716,
+      "duration_ms": 14,
       "stats": {
         "total_trials": 35,
         "trials_removed_by_hard_filters": 0,
         "pct_trials_removed": 0,
         "trials_retained": 35,
         "criteria_extracted_total": 859,
-        "criteria_classified_without_llm": 219,
-        "pct_criteria_without_llm": 0.2549476135040745,
-        "criteria_routed_to_llm_before_dedup": 95,
-        "canonical_criteria_after_dedup": 95,
-        "dedup_compression_ratio": 0,
-        "pct_criteria_to_llm_after_dedup": 0.11059371362048893,
-        "llm_batches": 7,
-        "est_layered_input_tokens_total": 6621,
+        "criteria_classified_without_llm": 253,
+        "pct_criteria_without_llm": 0.29452852153667053,
+        "criteria_routed_to_llm_before_dedup": 606,
+        "canonical_criteria_after_dedup": 588,
+        "dedup_compression_ratio": 0.02970297029702973,
+        "pct_criteria_to_llm_after_dedup": 0.6845168800931315,
+        "llm_batches": 40,
+        "est_layered_input_tokens_total": 41413,
         "est_full_context_tokens_total": 24998,
-        "est_layered_tokens_per_trial": 189,
+        "est_layered_tokens_per_trial": 1183,
         "est_full_context_tokens_per_trial": 714,
-        "est_token_reduction_pct": 0.7351388111048884,
+        "est_token_reduction_pct": -0.6566525322025762,
         "verdict_cache_hits": 0,
-        "verdict_cache_misses": 95,
+        "verdict_cache_misses": 588,
+        "llm_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "llm_cost_usd": 0,
         "hard_excluded_nct_ids": [],
         "explainability_ok": true
       },
@@ -95,31 +109,31 @@
           "nct_id": "NCT06993714",
           "title": "A Prospective, Multicenter, Controlled Clinical Study of 3D-printed Biodegradable Breast Implants for Breast Restoration",
           "status": "possible_match_missing_info",
-          "rank_score": 0.333
-        },
-        {
-          "nct_id": "NCT06643585",
-          "title": "SURVIVE HERoes - A Randomized Secondary Adjuvant Treatment Intervention Study Comparing Trastuzumab-Deruxtecan to SOC Therapy in eBC Patients With Molecular Relapse",
-          "status": "possible_match_missing_info",
-          "rank_score": 0.072
+          "rank_score": 0.368
         },
         {
           "nct_id": "NCT04362826",
           "title": "A Randomized, Double-blind, Placebo Controlled, Parallel Study to Investigate Efficacy of a Novel Probiotic on the Bacteriome and Mycobiome of Breast Cancer Patients",
           "status": "possible_match_missing_info",
-          "rank_score": 0.076
-        },
-        {
-          "nct_id": "NCT06693024",
-          "title": "A Cohort Study of Adjuvant Therapy With Naratinib in HER2 Positive Early Breast Cancer",
-          "status": "possible_match_missing_info",
-          "rank_score": 0
+          "rank_score": 0.227
         },
         {
           "nct_id": "NCT07233499",
           "title": "Evaluation of the Cardioprotective Effect of Nebivolol on Trastuzumab-Induced Cardiotoxicity in Breast Cancer Patients",
           "status": "possible_match_missing_info",
-          "rank_score": 0.121
+          "rank_score": 0.353
+        },
+        {
+          "nct_id": "NCT06693024",
+          "title": "A Cohort Study of Adjuvant Therapy With Naratinib in HER2 Positive Early Breast Cancer",
+          "status": "possible_match_missing_info",
+          "rank_score": 0.125
+        },
+        {
+          "nct_id": "NCT06643585",
+          "title": "SURVIVE HERoes - A Randomized Secondary Adjuvant Treatment Intervention Study Comparing Trastuzumab-Deruxtecan to SOC Therapy in eBC Patients With Molecular Relapse",
+          "status": "possible_match_missing_info",
+          "rank_score": 0.084
         }
       ],
       "excluded_with_reasons": []
@@ -127,60 +141,67 @@
     {
       "profile_id": "p_vhl",
       "label": "Rare — Von Hippel-Lindau, 35M",
-      "duration_ms": 24434,
+      "duration_ms": 10,
       "stats": {
         "total_trials": 36,
         "trials_removed_by_hard_filters": 0,
         "pct_trials_removed": 0,
         "trials_retained": 36,
         "criteria_extracted_total": 763,
-        "criteria_classified_without_llm": 202,
-        "pct_criteria_without_llm": 0.26474442988204455,
-        "criteria_routed_to_llm_before_dedup": 29,
-        "canonical_criteria_after_dedup": 29,
-        "dedup_compression_ratio": 0,
-        "pct_criteria_to_llm_after_dedup": 0.03800786369593709,
-        "llm_batches": 2,
-        "est_layered_input_tokens_total": 2047,
+        "criteria_classified_without_llm": 229,
+        "pct_criteria_without_llm": 0.30013106159895153,
+        "criteria_routed_to_llm_before_dedup": 534,
+        "canonical_criteria_after_dedup": 515,
+        "dedup_compression_ratio": 0.035580524344569264,
+        "pct_criteria_to_llm_after_dedup": 0.6749672346002621,
+        "llm_batches": 35,
+        "est_layered_input_tokens_total": 35334,
         "est_full_context_tokens_total": 21793,
-        "est_layered_tokens_per_trial": 57,
+        "est_layered_tokens_per_trial": 982,
         "est_full_context_tokens_per_trial": 605,
-        "est_token_reduction_pct": 0.9060707566649842,
+        "est_token_reduction_pct": -0.6213463038590372,
         "verdict_cache_hits": 0,
-        "verdict_cache_misses": 29,
+        "verdict_cache_misses": 515,
+        "llm_usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0
+        },
+        "llm_cost_usd": 0,
         "hard_excluded_nct_ids": [],
         "explainability_ok": true
       },
       "top_matches": [
         {
+          "nct_id": "NCT02420067",
+          "title": "An International Collaborative Study: Screening for Endolymphatic Sac Tumours (ELSTs) in Von Hippel-Lindau (vHL) Patients",
+          "status": "possible_match_missing_info",
+          "rank_score": 0.6
+        },
+        {
           "nct_id": "NCT03749980",
           "title": "MyVHL: Patient Natural History Study",
           "status": "possible_match_missing_info",
-          "rank_score": 0.833
+          "rank_score": 0.5
         },
         {
           "nct_id": "NCT05955014",
           "title": "Data Collection Protocol for Patients With Von Hippel Lindau Disease",
           "status": "possible_match_missing_info",
-          "rank_score": 0.5
+          "rank_score": 0.4
         },
         {
-          "nct_id": "NCT02420067",
-          "title": "An International Collaborative Study: Screening for Endolymphatic Sac Tumours (ELSTs) in Von Hippel-Lindau (vHL) Patients",
+          "nct_id": "NCT07405164",
+          "title": "A Multicenter, Open-label, Phase 3 Extension Study to Evaluate the Long-term Efficacy and Safety in Participants Who Are Currently on Treatment in a Belzutifan Study (LITESPARK-043)",
           "status": "possible_match_missing_info",
-          "rank_score": 0.438
+          "rank_score": 0.286
         },
         {
           "nct_id": "NCT04074135",
           "title": "Evaluation of the Natural History and Management of Von Hippel-Lindau (VHL) Associated Pancreatic Neuroendocrine Tumors",
           "status": "possible_match_missing_info",
           "rank_score": 0.2
-        },
-        {
-          "nct_id": "NCT07167329",
-          "title": "The BELIEVE-VHL Trial: A Real-world Longitudinal Study on Belzutifan's Effectiveness, Pharmacogenetics, and Pharmacoeconomics in Von Hippel-Lindau (VHL) Syndrome Using the HIF2α Inhibitor Belzutifan",
-          "status": "possible_match_missing_info",
-          "rank_score": 0.182
         }
       ],
       "excluded_with_reasons": []

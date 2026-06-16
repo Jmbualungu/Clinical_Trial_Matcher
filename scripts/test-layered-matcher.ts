@@ -11,7 +11,7 @@
 import type { CTMLDocument, Criterion, CriterionGroup } from "@/lib/schema/ctml";
 import type { TrialNormalized } from "@/lib/matching/layered/types";
 import { extractBinaryCriteria } from "@/lib/matching/layered/extractors";
-import { evaluateDeterministicCriteria } from "@/lib/matching/layered/deterministic";
+import { evaluateDeterministicCriteria, evaluateCriterion } from "@/lib/matching/layered/deterministic";
 import { extractLabThreshold, compareLab } from "@/lib/matching/layered/labs";
 import { buildCanonicalSet, normalizeCriterionText } from "@/lib/matching/layered/dedup";
 import {
@@ -186,18 +186,22 @@ async function main() {
     check("non-standard lab wording → routed to LLM", det.llm_required_criteria.some((c) => c.criterion_id === "inc_001"));
   }
 
-  // 9. Prior-treatment criterion → routed to LLM
+  // 9. Prior-treatment criterion → now resolved deterministically (no LLM)
   {
     const ctml = makeCtml("NCT_PT", [inc("inc_001", "Patients must have received prior platinum-based chemotherapy")], []);
     const trial = makeTrial({ nct_id: "NCT_PT" });
     const { det, criteria } = detFor(trial, ctml, facts({ conditions: ["x"] }));
     check("prior-treatment typed", criteria.some((c) => c.criterion_id === "inc_001" && c.type === "prior_treatment"));
-    check("prior-treatment → routed to LLM", det.llm_required_criteria.some((c) => c.criterion_id === "inc_001"));
+    check("prior-treatment NOT routed to LLM when patient has no tx data (unknown)",
+      !det.llm_required_criteria.some((c) => c.criterion_id === "inc_001"));
+    const withTx = detFor(trial, ctml, facts({ conditions: ["x"], prior_treatments: ["carboplatin"] })).det;
+    check("prior-treatment met deterministically when patient had platinum",
+      withTx.met_criteria.some((m) => m.criterion_id === "inc_001"));
   }
 
   // 10. Two trials, identical criterion text → ONE canonical, fanned to both
   {
-    const sharedText = "Patients must have received prior platinum-based chemotherapy";
+    const sharedText = "Measurable disease per RECIST 1.1 with at least one target lesion";
     const tA = makeTrial({ nct_id: "NCT_A" });
     const tB = makeTrial({ nct_id: "NCT_B" });
     const cA = makeCtml("NCT_A", [inc("inc_001", sharedText)], []);
@@ -379,7 +383,7 @@ async function main() {
       inc("inc_002", "ECOG performance status 0-1"),
       inc("inc_003", "LVEF ≥ 50%"),
       inc("inc_004", "Able to provide written informed consent"),
-      inc("inc_005", "Histologically confirmed metastatic disease with measurable lesions"),
+      inc("inc_005", "Measurable disease per RECIST 1.1 with at least one target lesion"),
     ], []);
     const criteria = extractBinaryCriteria(trial, ctml);
     const byId = new Map(criteria.map((c) => [c.criterion_id, c]));
@@ -575,6 +579,39 @@ async function main() {
       retrievalRelevance(["lung cancer"], ["Solid Tumor"], "A trial of kidney function in donors") === 0);
     check("retrieval: confident condition mismatch caps incidental title mention",
       retrievalRelevance(["lung cancer"], ["Type 2 Diabetes"], "Lung function changes in diabetics") <= 0.5);
+
+    // Deterministic clinical evaluators (Phase: widen deterministic extraction).
+    const bioInc = bc({ criterion_id: "b1", type: "biomarker", source_text: "Patients must have HER2-positive disease", inclusion_or_exclusion: "inclusion" });
+    check("det: biomarker inclusion met when patient matches required polarity",
+      evaluateCriterion(bioInc, facts({ biomarkers: { HER2: "positive" } })) === "met");
+    check("det: biomarker inclusion not_met on opposite polarity",
+      evaluateCriterion(bioInc, facts({ biomarkers: { HER2: "negative" } })) === "not_met");
+    check("det: biomarker unknown when patient lacks the marker (no LLM)",
+      evaluateCriterion(bioInc, facts({})) === "unknown_patient_data");
+    const bioExc = bc({ criterion_id: "b2", type: "biomarker", source_text: "Exclude patients with EGFR mutation (T790M)", inclusion_or_exclusion: "exclusion" });
+    check("det: biomarker exclusion → met when patient does NOT have it",
+      evaluateCriterion(bioExc, facts({ biomarkers: { EGFR: "negative" } })) === "met");
+    check("det: ambiguous biomarker (two markers) → LLM",
+      evaluateCriterion(bc({ criterion_id: "b3", type: "biomarker", source_text: "ER-positive and HER2-negative" }), facts({ biomarkers: { ER: "positive", HER2: "negative" } })) === "requires_llm_review");
+
+    const stageInc = bc({ criterion_id: "s1", type: "stage", source_text: "Metastatic disease required", inclusion_or_exclusion: "inclusion" });
+    check("det: stage met when patient stage matches band",
+      evaluateCriterion(stageInc, facts({ condition_stage: "metastatic" })) === "met");
+    check("det: stage extreme mismatch (early vs metastatic) → not_met",
+      evaluateCriterion(stageInc, facts({ condition_stage: "early stage" })) === "not_met");
+    check("det: stage range ambiguity stays unknown (no false miss)",
+      evaluateCriterion(bc({ criterion_id: "s2", type: "stage", source_text: "Stage III disease", inclusion_or_exclusion: "inclusion" }), facts({ condition_stage: "metastatic" })) === "unknown_patient_data");
+
+    const txInc = bc({ criterion_id: "t1", type: "prior_treatment", source_text: "Must have received prior platinum chemotherapy", inclusion_or_exclusion: "inclusion" });
+    check("det: prior-tx inclusion met when patient had the class",
+      evaluateCriterion(txInc, facts({ prior_treatments: ["carboplatin"] })) === "met");
+    check("det: prior-tx inclusion not_met when patient had other tx but not this class",
+      evaluateCriterion(txInc, facts({ prior_treatments: ["tamoxifen"] })) === "not_met");
+    check("det: prior-tx unknown when no treatments provided at all",
+      evaluateCriterion(txInc, facts({})) === "unknown_patient_data");
+    const txExc = bc({ criterion_id: "t2", type: "prior_treatment", source_text: "Previously received a CDK4/6 inhibitor such as palbociclib", inclusion_or_exclusion: "exclusion" });
+    check("det: prior-tx exclusion → not_met (excluded) when patient had it",
+      evaluateCriterion(txExc, facts({ prior_treatments: ["palbociclib"] })) === "not_met");
 
     // Pricing: monotonic + haiku < sonnet < opus for equal usage.
     const u = (input: number): LlmUsage => ({ input_tokens: input, output_tokens: 500, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 });

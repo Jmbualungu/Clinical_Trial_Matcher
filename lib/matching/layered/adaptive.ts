@@ -63,7 +63,7 @@ const STAGE_RE = /\bmetasta|locally advanced|\badvanced\b|\bstage\s+(i{1,3}v?|[1
 // is the kidney lab (caught by canonicalAnalyte → lab:eGFR).
 const EGFR_BIOMARKER_CONTEXT = /(mutation|exon|mutant|alteration|tki|inhibitor|rearrang|amplif|l858r|del19|activating|t790m|\begfr[\s-]?(positive|negative)\b)/;
 
-function biomarkerHits(text: string): string[] {
+export function biomarkerHits(text: string): string[] {
   const hits: string[] = [];
   for (const [re, key] of BIOMARKER_PATTERNS) {
     if (!re.test(text)) continue;
@@ -72,8 +72,13 @@ function biomarkerHits(text: string): string[] {
   }
   return hits;
 }
-function treatmentHits(text: string): string[] {
+export function treatmentHits(text: string): string[] {
   return TREATMENT_CLASS_PATTERNS.filter(([re]) => re.test(text)).map(([, key]) => key);
+}
+
+/** True when a criterion line states a disease stage (Stage I–IV / metastatic / advanced). */
+export function mentionsStage(text: string): boolean {
+  return STAGE_RE.test(text);
 }
 
 /** Entries in `pool` (prior treatments / meds) belonging to a treatment class —

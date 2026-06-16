@@ -17,6 +17,88 @@ import type {
 } from "./types";
 import { extractLabThreshold, compareLab } from "./labs";
 import { matchCondition } from "./condition-synonyms";
+import { biomarkerHits, treatmentHits, mentionsStage, drugsMatchingClass } from "./adaptive";
+
+// ── Deterministic resolution of clinical criteria the regex layer used to punt to
+// the LLM (biomarker / stage / prior treatment). All are hard_filter_allowed=false,
+// so a wrong verdict is only a soft ranking signal — NEVER a hard exclusion. Each
+// parses conservatively and falls back to requires_llm_review when unsure. ──
+
+/** Required polarity stated by a biomarker criterion line, or null if ambiguous. */
+function biomarkerPolarity(text: string): "positive" | "negative" | null {
+  const neg = /\bnegative\b|\bwild[\s-]?type\b|\bwt\b|non-?amplified|\bnot (mutat|amplif|express)|\babsence of\b/i.test(text);
+  const pos = /\bpositive\b|\bmutat(ion|ed|ant)\b|amplif|\bexpress(ion|ing|es)?\b|rearrang|\balteration\b|\bharbor|\bpresence of\b|\b(l858r|del19|t790m|v600|exon\s*\d+)\b/i.test(text);
+  if (pos && !neg) return "positive";
+  if (neg && !pos) return "negative";
+  return null; // ambiguous or mixed → let the LLM decide
+}
+
+function patientBiomarkerStatus(v: string | undefined): "positive" | "negative" | null {
+  if (!v) return null;
+  if (/^pos|\bpositive\b|\+|mutat|amplif|\bhigh\b/i.test(v)) return "positive";
+  if (/^neg|\bnegative\b|wild|^-|\babsent\b|\blow\b/i.test(v)) return "negative";
+  return null;
+}
+
+function evalBiomarker(c: BinaryCriterion, p: PatientFacts): CriterionStatus {
+  const text = c.source_text.toLowerCase();
+  const markers = biomarkerHits(text);
+  if (markers.length !== 1) return "requires_llm_review"; // 0 or multiple markers → ambiguous
+  const required = biomarkerPolarity(text);
+  if (!required) return "requires_llm_review";
+  const status = patientBiomarkerStatus(p.biomarkers[markers[0]]);
+  if (status === null) return "unknown_patient_data"; // patient hasn't provided it → no LLM either
+  const satisfies = status === required;
+  const eligible = c.inclusion_or_exclusion === "inclusion" ? satisfies : !satisfies;
+  return eligible ? "met" : "not_met";
+}
+
+/** Coarse stage band: 1 = early/localized, 2 = locally advanced/regional, 3 = advanced/metastatic. */
+function stageBand(text: string): number | null {
+  const t = text.toLowerCase();
+  if (/locally advanced|\bstage\s*(iii|3)\b|regional/.test(t) && !/\bmetasta|\bstage\s*(iv|4)\b/.test(t)) return 2;
+  if (/\bmetasta|\bm1\b|\bstage\s*(iv|4)\b|\badvanced\b/.test(t)) return 3;
+  if (/\bearly\b|\blocaliz(ed|ation)\b|\bstage\s*(i|ii|1|2)\b|\bresectable\b|\bin situ\b|non-?metasta/.test(t)) return 1;
+  return null;
+}
+
+function evalStage(c: BinaryCriterion, p: PatientFacts): CriterionStatus {
+  if (!mentionsStage(c.source_text.toLowerCase())) return "requires_llm_review";
+  const req = stageBand(c.source_text);
+  if (req == null) return "requires_llm_review";
+  if (!p.condition_stage) return "unknown_patient_data";
+  const pat = stageBand(p.condition_stage);
+  if (pat == null) return "unknown_patient_data";
+  if (pat === req) return c.inclusion_or_exclusion === "inclusion" ? "met" : "not_met";
+  // Only the unambiguous extremes (early vs metastatic) become a soft miss; adjacent
+  // bands stay unknown to avoid misreading stage RANGES like "III–IV".
+  if (Math.abs(pat - req) >= 2) return c.inclusion_or_exclusion === "inclusion" ? "not_met" : "met";
+  return "unknown_patient_data";
+}
+
+function evalPriorTreatment(c: BinaryCriterion, p: PatientFacts): CriterionStatus {
+  const text = c.source_text.toLowerCase();
+  const classes = treatmentHits(text);
+  if (classes.length !== 1) return "requires_llm_review"; // 0 or multiple → ambiguous
+  const pool = [...p.prior_treatments, ...p.medications];
+  const had = drugsMatchingClass(classes[0], pool).length > 0;
+
+  const naive = /\bna[iï]ve\b|no prior|without (any )?prior|never (received|been treated|treated)|no previous/.test(text);
+  const requiresPrior = /previously (received|treated)|refractory|relapsed|progress(ed|ion) (on|after|following)|received at least|must have (had|received)|\bprior\b/.test(text);
+  // "naive"/"no prior" wins over a bare "prior" mention (e.g. "no prior X" contains
+  // "prior" but means treatment-naive).
+  let mustHave: boolean;
+  if (naive) mustHave = false;
+  else if (requiresPrior) mustHave = true;
+  else return "requires_llm_review"; // ambiguous direction
+
+  // Can't confirm absence if the patient listed no treatments at all.
+  if (!had && pool.length === 0) return "unknown_patient_data";
+
+  const satisfies = mustHave === had;
+  const eligible = c.inclusion_or_exclusion === "inclusion" ? satisfies : !satisfies;
+  return eligible ? "met" : "not_met";
+}
 
 function evalAge(c: BinaryCriterion, p: PatientFacts): CriterionStatus {
   if (p.age == null) return "unknown_patient_data";
@@ -85,9 +167,14 @@ export function evaluateCriterion(c: BinaryCriterion, p: PatientFacts): Criterio
       // resolvable, but NEVER worth an LLM call. Stays an open "confirm with
       // study team" item at zero LLM cost.
       return "unknown_patient_data";
+    case "biomarker":
+      return evalBiomarker(c, p);
+    case "stage":
+      return evalStage(c, p);
+    case "prior_treatment":
+      return evalPriorTreatment(c, p);
     default:
-      // stage / biomarker / prior_treatment / other → not deterministically
-      // resolvable; route to the LLM.
+      // "other" residue → not deterministically resolvable; route to the LLM.
       return "requires_llm_review";
   }
 }
