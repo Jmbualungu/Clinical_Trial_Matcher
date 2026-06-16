@@ -36,6 +36,7 @@ import { type LlmUsage, ZERO_USAGE } from "@/lib/llm/client";
 import { estimateCost, sumUsage } from "@/lib/llm/pricing";
 import { buildSuggestedQuestions } from "./questions";
 import type { SecondaryQuestion } from "./question-bank";
+import { effectiveCanonicalCap, selectCanonicalsWithinBudget } from "./budget";
 
 const DEFAULT_MODEL = "claude-sonnet-4-6";
 
@@ -50,6 +51,11 @@ export interface LiveMatchOptions {
   llmTopK?: number;
   /** Max secondary-form questions to suggest (the pre-LLM gate). Default 5. */
   maxQuestions?: number;
+  /** Hard cap on canonical criteria sent to the LLM per match (default 200).
+   *  Over-cap criteria degrade to deterministic "needs more info". */
+  maxLlmCanonicals?: number;
+  /** Optional $/match ceiling — converted to a canonical cap for the model. */
+  maxCostUsd?: number;
 }
 
 const DEFAULT_LLM_TOP_K = 25;
@@ -70,6 +76,9 @@ export interface LiveMatchStats {
   cost_usd: number;
   /** Model used for the verdict pass (drives the cost estimate). */
   model: string;
+  /** Per-match LLM budget enforcement. `capped` = the canonical cap bound this
+   *  match; `dropped` canonicals degraded to deterministic "needs more info". */
+  budget: { max_canonicals: number; capped: boolean; dropped: number };
 }
 
 export interface LiveMatchResult {
@@ -127,6 +136,9 @@ export async function runLiveMatch(
   let cacheMisses = 0;
   let llmBatches = 0;
   let llmUsage: LlmUsage = { ...ZERO_USAGE };
+  const canonicalCap = effectiveCanonicalCap(opts, opts.model ?? DEFAULT_MODEL);
+  let budgetCapped = false;
+  let budgetDropped = 0;
 
   if (set.canonicals.length > 0) {
     await persistCanonicalBatch(supabase, items);
@@ -147,7 +159,12 @@ export async function runLiveMatch(
     if (opts.llm && missing.length > 0) {
       const missingHashes = new Set(missing.map((id) => hashByDbId.get(id)).filter(Boolean) as string[]);
       const missCanon = set.canonicals.filter((c) => missingHashes.has(c.canonical_hash));
-      const batches = batchCanonicals(projectedAll, missCanon);
+      // Hard budget cap: review at most `canonicalCap` cache-miss canonicals,
+      // keeping the highest-impact ones. The rest degrade to "needs more info".
+      const sel = selectCanonicalsWithinBudget(missCanon, set.edges, canonicalCap);
+      budgetCapped = sel.capped;
+      budgetDropped = sel.dropped;
+      const batches = batchCanonicals(projectedAll, sel.kept);
       llmBatches = batches.length;
       const outs = await runBatchesParallel(
         batches,
@@ -221,6 +238,7 @@ export async function runLiveMatch(
       llm_usage: llmUsage,
       cost_usd: estimateCost(llmUsage, model),
       model,
+      budget: { max_canonicals: canonicalCap, capped: budgetCapped, dropped: budgetDropped },
     },
   };
 }

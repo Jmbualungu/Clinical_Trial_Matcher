@@ -34,6 +34,7 @@ import { generateSecondaryForm } from "@/lib/matching/layered/question-bank";
 import { toGenericProfile, applyAnswers } from "@/lib/matching/layered/adaptive-sim";
 import { applyAnswersToFacts } from "@/lib/matching/layered/questions";
 import { estimateCost } from "@/lib/llm/pricing";
+import { selectCanonicalsWithinBudget, effectiveCanonicalCap, maxCanonicalsForCost } from "@/lib/matching/layered/budget";
 import type { LlmUsage } from "@/lib/llm/client";
 import type { BinaryCriterion, CanonicalCriterion } from "@/lib/matching/layered/types";
 
@@ -612,6 +613,27 @@ async function main() {
     const txExc = bc({ criterion_id: "t2", type: "prior_treatment", source_text: "Previously received a CDK4/6 inhibitor such as palbociclib", inclusion_or_exclusion: "exclusion" });
     check("det: prior-tx exclusion → not_met (excluded) when patient had it",
       evaluateCriterion(txExc, facts({ prior_treatments: ["palbociclib"] })) === "not_met");
+
+    // Per-match budget caps.
+    const canon = (id: string): CanonicalCriterion => ({
+      canonical_id: id, criteria_version: "v0.2", canonical_hash: `h_${id}`, normalized_text: id,
+      raw_exemplar_text: id, criterion_type: "other", referenced_fact_fields: [], hard_filter_allowed: false, inclusion_or_exclusion: "inclusion",
+    });
+    const cs = ["a", "b", "c", "d"].map(canon);
+    const es = [
+      { canonical_id: "a", nct_id: "T1", trial_criterion_id: "x" },
+      { canonical_id: "a", nct_id: "T2", trial_criterion_id: "y" }, // a gates 2 trials
+      { canonical_id: "b", nct_id: "T1", trial_criterion_id: "z" }, // b gates 1
+    ];
+    const under = selectCanonicalsWithinBudget(cs, es, 10);
+    check("budget: under cap keeps all, not capped", under.kept.length === 4 && !under.capped && under.dropped === 0);
+    const over = selectCanonicalsWithinBudget(cs, es, 2);
+    check("budget: over cap drops the rest", over.kept.length === 2 && over.capped && over.dropped === 2);
+    check("budget: keeps the highest-impact canonical (most trials)", over.kept[0].canonical_id === "a");
+    check("budget: cheaper model allows more canonicals for the same $",
+      maxCanonicalsForCost(0.1, "claude-haiku-4-5") > maxCanonicalsForCost(0.1, "claude-sonnet-4-6"));
+    check("budget: effective cap is the min of count and cost caps",
+      effectiveCanonicalCap({ maxLlmCanonicals: 50, maxCostUsd: 1000 }, "claude-sonnet-4-6") === 50);
 
     // Pricing: monotonic + haiku < sonnet < opus for equal usage.
     const u = (input: number): LlmUsage => ({ input_tokens: input, output_tokens: 500, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 });

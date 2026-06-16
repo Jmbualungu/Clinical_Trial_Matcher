@@ -124,10 +124,15 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    // Hard per-match cost ceiling (configurable; defaults to $0.50). Caps how
+    // many criteria the LLM reviews — over-cap criteria degrade to "needs info".
+    const maxCostUsd = Number(process.env.MAX_MATCH_COST_USD ?? "0.5") || undefined;
+
     const match = await runLiveMatch(supabase, facts, {
       llm,
       model: process.env.ANTHROPIC_MODEL,
       candidateLimit: 500,
+      maxCostUsd,
     });
 
     const max = typeof body.max_results === "number" ? body.max_results : 25;
