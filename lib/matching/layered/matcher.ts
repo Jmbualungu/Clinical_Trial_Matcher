@@ -34,6 +34,8 @@ import { assembleMatchResult, rankSurvivors, type FannedVerdict } from "./rank";
 import { conditionRelevance } from "./condition-synonyms";
 import { type LlmUsage, ZERO_USAGE } from "@/lib/llm/client";
 import { estimateCost, sumUsage } from "@/lib/llm/pricing";
+import { buildSuggestedQuestions } from "./questions";
+import type { SecondaryQuestion } from "./question-bank";
 
 const DEFAULT_MODEL = "claude-sonnet-4-6";
 
@@ -46,6 +48,8 @@ export interface LiveMatchOptions {
    *  (ranked by condition relevance, then pre-LLM score). Bounds cost/latency;
    *  trials beyond the cap still appear with deterministic-only verdicts. */
   llmTopK?: number;
+  /** Max secondary-form questions to suggest (the pre-LLM gate). Default 5. */
+  maxQuestions?: number;
 }
 
 const DEFAULT_LLM_TOP_K = 25;
@@ -72,6 +76,9 @@ export interface LiveMatchResult {
   results: LayeredMatchResult[];
   removed: { nct_id: string; reasons: string[] }[];
   stats: LiveMatchStats;
+  /** Highest-value missing-fact questions to ask this patient before spending on
+   *  LLM review (the pre-LLM gate). Empty when nothing material is unresolved. */
+  suggested_questions: SecondaryQuestion[];
 }
 
 export async function runLiveMatch(
@@ -202,6 +209,7 @@ export async function runLiveMatch(
   return {
     results,
     removed: removedDet.map((d) => ({ nct_id: d.nct_id, reasons: d.hard_exclusions.map((h) => `${h.criterion_id}: ${h.reason ?? ""}`) })),
+    suggested_questions: buildSuggestedQuestions(survivors, facts, trialByNct, opts.maxQuestions ?? 5),
     stats: {
       candidates: trials.length,
       survivors: survivors.length,

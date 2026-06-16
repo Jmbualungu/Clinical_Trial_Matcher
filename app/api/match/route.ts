@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { runLiveMatch } from "@/lib/matching/layered/matcher";
+import { applyAnswersToFacts, type AnswerInput } from "@/lib/matching/layered/questions";
 import type { PatientFacts } from "@/lib/matching/layered/types";
 
 export const runtime = "nodejs";
@@ -30,6 +31,8 @@ interface IntakeBody {
   travel_radius_miles?: number | string;
   llm?: boolean;
   max_results?: number;
+  /** Secondary-form answers from the "Refine your matches" step (pre-LLM gate). */
+  answers?: AnswerInput[];
 }
 
 /** "HER2 negative, EGFR positive; PD-L1 high" → { HER2: "negative", EGFR: "positive", "PD-L1": "high" } */
@@ -82,7 +85,7 @@ export async function POST(req: NextRequest) {
   const labs: Record<string, number> = {};
   if (ecog != null && ecog >= 0 && ecog <= 5) labs.ECOG = ecog;
 
-  const facts: PatientFacts = {
+  let facts: PatientFacts = {
     age: toNumber(body.age),
     sex,
     pregnant: typeof body.pregnant === "boolean" ? body.pregnant : null,
@@ -99,6 +102,11 @@ export async function POST(req: NextRequest) {
     travel_radius_miles: toNumber(body.travel_radius_miles),
     preferences: {},
   };
+
+  // Fold in any "Refine your matches" answers (the pre-LLM gate) before matching.
+  if (Array.isArray(body.answers) && body.answers.length > 0) {
+    facts = applyAnswersToFacts(facts, body.answers.slice(0, 20));
+  }
 
   // Deterministic by default (instant, honest "needs more info" for soft
   // criteria). The AI verdict pass is an explicit opt-in (`llm:true`, e.g. the
@@ -126,6 +134,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       results: match.results.slice(0, max),
       removed_count: match.removed.length,
+      suggested_questions: match.suggested_questions,
       stats: { ...match.stats, llm_used: llm },
     });
   } catch (err) {

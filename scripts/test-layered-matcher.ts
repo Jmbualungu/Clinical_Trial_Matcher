@@ -31,6 +31,7 @@ import { VerdictCache } from "@/lib/matching/layered/dedup";
 import { prioritizeMissingFacts, isFactMissing, type MissingFactCandidate } from "@/lib/matching/layered/adaptive";
 import { generateSecondaryForm } from "@/lib/matching/layered/question-bank";
 import { toGenericProfile, applyAnswers } from "@/lib/matching/layered/adaptive-sim";
+import { applyAnswersToFacts } from "@/lib/matching/layered/questions";
 import { estimateCost } from "@/lib/llm/pricing";
 import type { LlmUsage } from "@/lib/llm/client";
 import type { BinaryCriterion, CanonicalCriterion } from "@/lib/matching/layered/types";
@@ -544,6 +545,22 @@ async function main() {
     const wasUnknown = before.unknown_criteria.some((c) => c.criterion_id === "inc_e");
     const nowMet = after.met_criteria.some((c) => c.criterion_id === "inc_e");
     check("adaptive: answering ECOG resolves an unknown criterion to met", wasUnknown && nowMet);
+
+    // applyAnswersToFacts (live): normalize answers onto facts that the matcher reads.
+    const base = facts({ conditions: ["breast cancer"] });
+    const bioApplied = applyAnswersToFacts(base, [{ mapsTo: "biomarkers.HER2", answer_type: "single", value: "Negative" }]);
+    check("questions: biomarker 'Negative' → biomarkers.HER2 = negative", bioApplied.biomarkers.HER2 === "negative");
+    check("questions: original facts not mutated", base.biomarkers.HER2 === undefined);
+    const unsureApplied = applyAnswersToFacts(base, [{ mapsTo: "biomarkers.HER2", answer_type: "single", value: "Not sure" }]);
+    check("questions: 'Not sure' leaves biomarker missing", unsureApplied.biomarkers.HER2 === undefined);
+    const ecogApplied = applyAnswersToFacts(base, [{ mapsTo: "labs.ECOG", answer_type: "single", value: "2 — Up and about more than half the day, no work" }]);
+    check("questions: ECOG option text → labs.ECOG = 2", ecogApplied.labs.ECOG === 2);
+    const txApplied = applyAnswersToFacts(base, [{ mapsTo: "prior_treatments[]", answer_type: "yesno", value: "Yes", store_term: "palbociclib" }]);
+    check("questions: treatment 'Yes' pushes store_term", txApplied.prior_treatments.includes("palbociclib"));
+    const txNo = applyAnswersToFacts(base, [{ mapsTo: "prior_treatments[]", answer_type: "yesno", value: "No", store_term: "palbociclib" }]);
+    check("questions: treatment 'No' pushes nothing", txNo.prior_treatments.length === 0);
+    const stageApplied = applyAnswersToFacts(base, [{ mapsTo: "condition_stage", answer_type: "single", value: "Yes — metastatic / spread to other organs" }]);
+    check("questions: stage option → condition_stage = metastatic", stageApplied.condition_stage === "metastatic");
 
     // Pricing: monotonic + haiku < sonnet < opus for equal usage.
     const u = (input: number): LlmUsage => ({ input_tokens: input, output_tokens: 500, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 });

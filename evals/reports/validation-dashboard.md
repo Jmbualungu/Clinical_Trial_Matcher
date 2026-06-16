@@ -12,7 +12,6 @@ Corpus: 70 trials · Patients: 3 · Labeled rows: **210**
 | Precision@10 | 53.3% [36.1–69.8] (16/30) | improves over baseline |
 | Unknown-data rate | 12.4% [11.1–13.7] (295/2386) | decreases as intake improves |
 | Explanation completeness | n/a (0 labeled) | 100% (exclusions cite criterion + source) |
-| **Cost per match (LLM path)** | avg $0.3753 · p50 $0.3753 · p95 $0.3753 (n=1, model claude-sonnet-4-6) | minimize per quality |
 
 ## Per patient
 

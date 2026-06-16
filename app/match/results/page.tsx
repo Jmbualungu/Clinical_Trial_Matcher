@@ -4,12 +4,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { emitMatcherEvent, isEmbedModeFromWindow } from "@/lib/embed/events";
 import type { LayeredMatchResult, MatchTier } from "@/lib/matching/layered/types";
+import type { SecondaryQuestion } from "@/lib/matching/layered/question-bank";
+import type { AnswerInput } from "@/lib/matching/layered/questions";
 
 interface MatchResponse {
   results: LayeredMatchResult[];
   removed_count: number;
+  suggested_questions?: SecondaryQuestion[];
   stats: {
     candidates: number;
     survivors: number;
@@ -35,16 +39,32 @@ const EMPTY: MatchResponse = {
   stats: { candidates: 0, survivors: 0, excluded: 0, llm_used: false },
 };
 
-/** Read embed mode + the match payload stashed by the intake page (browser-only). */
-function readMatchState(): { embedded: boolean; data: MatchResponse } {
+interface Loaded {
+  embedded: boolean;
+  data: MatchResponse;
+  answers: AnswerInput[];
+}
+
+/** Read embed mode + the match payload + accumulated answers (browser-only). */
+function readMatchState(): Loaded {
   let data = EMPTY;
+  let answers: AnswerInput[] = [];
   try {
     const raw = sessionStorage.getItem("matchResults");
     if (raw) data = JSON.parse(raw) as MatchResponse;
+    const a = sessionStorage.getItem("matchAnswers");
+    if (a) answers = JSON.parse(a) as AnswerInput[];
   } catch {
     data = EMPTY;
   }
-  return { embedded: isEmbedModeFromWindow(), data };
+  return { embedded: isEmbedModeFromWindow(), data, answers };
+}
+
+/** Merge new answers into the accumulated set; latest answer per write-path wins. */
+function mergeAnswers(prev: AnswerInput[], next: AnswerInput[]): AnswerInput[] {
+  const byPath = new Map(prev.map((a) => [a.mapsTo, a]));
+  for (const a of next) byPath.set(a.mapsTo, a);
+  return [...byPath.values()];
 }
 
 export default function ResultsPage() {
@@ -52,10 +72,11 @@ export default function ResultsPage() {
   // written by the intake page on navigation), so this page is inherently
   // client-only and reads them once on mount. The set-state-in-effect rule
   // targets derivable state; this is a legitimate one-shot external read.
-  const [loaded, setLoaded] = useState<{ embedded: boolean; data: MatchResponse } | null>(null);
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
+  const [refining, setRefining] = useState(false);
 
   useEffect(() => {
     const state = readMatchState();
@@ -76,41 +97,63 @@ export default function ResultsPage() {
     );
   }
 
-  const { embedded, data } = loaded;
+  const { embedded, data, answers } = loaded;
   const results = data.results ?? [];
   const hasResults = results.length > 0;
+  const questions = data.suggested_questions ?? [];
 
-  // Opt-in AI review: re-run the same profile with the LLM verdict pass on. This
-  // resolves the soft "needs more information" criteria and warms the per-profile
-  // verdict cache. Slower (~tens of seconds cold); the deterministic results above
-  // stay visible until it returns.
+  // Re-run the stored profile with the accumulated answers folded in. `llm`
+  // controls whether the (paid) verdict pass runs. Used by both "Run AI review"
+  // and the Refine step so answers always travel with the request.
+  async function rerun(opts: { llm: boolean; newAnswers?: AnswerInput[] }) {
+    const merged = mergeAnswers(answers, opts.newAnswers ?? []);
+    const raw = sessionStorage.getItem("matchProfile");
+    const profile = raw ? JSON.parse(raw) : {};
+    const res = await fetch("/api/match", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...profile, answers: merged, llm: opts.llm }),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body.error ?? "Something went wrong. Please try again.");
+    }
+    const next = (await res.json()) as MatchResponse;
+    sessionStorage.setItem("matchResults", JSON.stringify(next));
+    sessionStorage.setItem("matchAnswers", JSON.stringify(merged));
+    setLoaded({ embedded, data: next, answers: merged });
+    return next;
+  }
+
+  // Opt-in AI review (the expensive last mile). Folds in any answers given.
   async function runAiReview() {
     setAiLoading(true);
     setAiError(null);
     try {
-      const raw = sessionStorage.getItem("matchProfile");
-      const profile = raw ? JSON.parse(raw) : {};
-      const res = await fetch("/api/match", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...profile, llm: true }),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        setAiError(body.error ?? "AI review failed. Please try again.");
-        return;
-      }
-      const next = (await res.json()) as MatchResponse;
-      sessionStorage.setItem("matchResults", JSON.stringify(next));
-      setLoaded({ embedded, data: next });
+      const next = await rerun({ llm: true });
       emitMatcherEvent("results_shown", {
         mode: "patient",
         payload: { result_count: next.results?.length ?? 0, ai: true },
       });
-    } catch {
-      setAiError("Unable to reach the server. Please try again.");
+    } catch (e) {
+      setAiError(e instanceof Error ? e.message : "Unable to reach the server.");
     } finally {
       setAiLoading(false);
+    }
+  }
+
+  // Refine: apply the secondary-form answers and re-run deterministically (free,
+  // instant). This is the pre-LLM gate — sharpen the set before paying for AI.
+  async function applyRefine(newAnswers: AnswerInput[]) {
+    if (newAnswers.length === 0) return;
+    setRefining(true);
+    setAiError(null);
+    try {
+      await rerun({ llm: false, newAnswers });
+    } catch (e) {
+      setAiError(e instanceof Error ? e.message : "Unable to reach the server.");
+    } finally {
+      setRefining(false);
     }
   }
 
@@ -143,13 +186,15 @@ export default function ResultsPage() {
 
           {!data.stats.llm_used && hasResults && (
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <Button onClick={runAiReview} disabled={aiLoading} size="sm">
+              <Button onClick={runAiReview} disabled={aiLoading || refining} size="sm">
                 {aiLoading ? "Reviewing eligibility with AI…" : "Run AI review"}
               </Button>
               <span className="text-xs text-gray-400">
                 {aiLoading
                   ? "This can take up to a minute."
-                  : "Resolves open criteria against your details — may take up to a minute."}
+                  : questions.length > 0
+                    ? "Tip: answer the questions below first — AI review is more accurate (and worth the wait) once they're filled in."
+                    : "Resolves open criteria against your details — may take up to a minute."}
               </span>
             </div>
           )}
@@ -164,6 +209,15 @@ export default function ResultsPage() {
             </p>
           )}
         </div>
+
+        {questions.length > 0 && (
+          <RefineCard
+            key={results.length + ":" + questions.map((q) => q.mapsTo).join(",")}
+            questions={questions}
+            busy={refining || aiLoading}
+            onApply={applyRefine}
+          />
+        )}
 
         {!hasResults && (
           <div className="rounded-lg border border-gray-200 bg-white p-6 text-sm text-gray-600">
@@ -270,5 +324,100 @@ function ExplBlock({ title, tone, items }: { title: string; tone: string; items:
         ))}
       </ul>
     </div>
+  );
+}
+
+/**
+ * "Refine your matches" — the pre-LLM gate. Renders the highest-value missing-fact
+ * questions; answering them re-runs matching (free) with the answers folded in,
+ * sharpening the set before the patient spends on AI review.
+ */
+function RefineCard({
+  questions,
+  busy,
+  onApply,
+}: {
+  questions: SecondaryQuestion[];
+  busy: boolean;
+  onApply: (answers: AnswerInput[]) => void;
+}) {
+  const [draft, setDraft] = useState<Record<string, string>>({});
+
+  function set(mapsTo: string, value: string) {
+    setDraft((d) => ({ ...d, [mapsTo]: value }));
+  }
+
+  function submit() {
+    const answers: AnswerInput[] = questions
+      .filter((q) => (draft[q.mapsTo] ?? "").trim() !== "")
+      .map((q) => ({ mapsTo: q.mapsTo, answer_type: q.answer_type, value: draft[q.mapsTo], store_term: q.store_term }));
+    onApply(answers);
+  }
+
+  const answeredCount = questions.filter((q) => (draft[q.mapsTo] ?? "").trim() !== "").length;
+
+  return (
+    <section className="rounded-lg border border-blue-200 bg-blue-50/40 p-5">
+      <h2 className="text-base font-semibold text-gray-900">Refine your matches</h2>
+      <p className="mt-1 text-sm text-gray-600">
+        A few quick questions resolve the most common eligibility gaps. Answer what
+        you can — it sharpens the list and makes AI review more accurate. Skip
+        anything you don&rsquo;t know.
+      </p>
+
+      <div className="mt-4 space-y-5">
+        {questions.map((q) => (
+          <div key={q.mapsTo}>
+            <p className="text-sm font-medium text-gray-900">{q.question}</p>
+            <p className="mt-0.5 text-xs text-gray-500">{q.lay_explanation}</p>
+            <div className="mt-2">
+              {q.answer_type === "number" ? (
+                <Input
+                  type="number"
+                  inputMode="decimal"
+                  className="max-w-[200px] bg-white"
+                  placeholder="Enter a value"
+                  value={draft[q.mapsTo] ?? ""}
+                  onChange={(e) => set(q.mapsTo, e.target.value)}
+                />
+              ) : q.answer_type === "text" ? (
+                <Input
+                  className="max-w-sm bg-white"
+                  value={draft[q.mapsTo] ?? ""}
+                  onChange={(e) => set(q.mapsTo, e.target.value)}
+                />
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {(q.options ?? ["Yes", "No"]).map((opt) => {
+                    const active = draft[q.mapsTo] === opt;
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => set(q.mapsTo, active ? "" : opt)}
+                        className={`rounded-full border px-3 py-1 text-sm transition-colors ${
+                          active
+                            ? "border-blue-600 bg-blue-600 text-white"
+                            : "border-gray-300 bg-white text-gray-700 hover:border-blue-400"
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-5 flex items-center gap-3">
+        <Button onClick={submit} disabled={busy || answeredCount === 0} size="sm">
+          {busy ? "Updating…" : `Apply ${answeredCount || ""} answer${answeredCount === 1 ? "" : "s"}`.trim()}
+        </Button>
+        <span className="text-xs text-gray-400">Updates your matches instantly — no AI cost.</span>
+      </div>
+    </section>
   );
 }

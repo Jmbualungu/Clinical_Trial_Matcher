@@ -24,6 +24,10 @@ export interface BankEntry {
   mapsTo: string;
   burden: "low" | "medium" | "high";
   topic: "biomarkers" | "performance" | "labs" | "treatment history" | "disease" | "general";
+  /** For list write-paths (`prior_treatments[]`, `comorbidities[]`), the term to
+   *  append when the patient answers "Yes" (chosen to match the deterministic
+   *  matcher's class patterns so the fact actually resolves). */
+  store_term?: string;
 }
 
 /** Lower burden = cheaper to ask. Drives the prioritizer's `÷ burden` term. */
@@ -46,6 +50,9 @@ function biomarkerEntry(key: string, label: string): BankEntry {
 }
 
 function priorTreatmentEntry(label: string, examples: string): BankEntry {
+  // store_term = a representative drug from the examples, which the matcher's
+  // treatment-class patterns match — so a "Yes" actually resolves the fact.
+  const storeTerm = (examples.split(",")[0] || label).trim();
   return {
     question: `Have you previously received ${label}${examples ? ` (such as ${examples})` : ""}?`,
     answer_type: "yesno",
@@ -54,6 +61,7 @@ function priorTreatmentEntry(label: string, examples: string): BankEntry {
     mapsTo: "prior_treatments[]",
     burden: "low",
     topic: "treatment history",
+    store_term: storeTerm,
   };
 }
 
@@ -77,6 +85,7 @@ function comorbidityEntry(key: string, label: string): BankEntry {
     mapsTo: "comorbidities[]",
     burden: "low",
     topic: "disease",
+    store_term: label,
   };
 }
 
