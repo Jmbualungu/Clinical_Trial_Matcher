@@ -32,6 +32,10 @@ import {
 } from "./llm-batch";
 import { assembleMatchResult, rankSurvivors, type FannedVerdict } from "./rank";
 import { conditionRelevance } from "./condition-synonyms";
+import { type LlmUsage, ZERO_USAGE } from "@/lib/llm/client";
+import { estimateCost, sumUsage } from "@/lib/llm/pricing";
+
+const DEFAULT_MODEL = "claude-sonnet-4-6";
 
 export interface LiveMatchOptions {
   llm?: boolean;
@@ -54,6 +58,14 @@ export interface LiveMatchStats {
   cache_hits: number;
   cache_misses: number;
   llm_batches: number;
+  /** Provider token usage for this match's LLM verdict pass (zeroed when no LLM
+   *  ran or every canonical was cache-hit). */
+  llm_usage: LlmUsage;
+  /** Estimated USD for this match (cache reads/writes priced per pricing.ts). 0
+   *  for deterministic-only or fully cache-hit runs. */
+  cost_usd: number;
+  /** Model used for the verdict pass (drives the cost estimate). */
+  model: string;
 }
 
 export interface LiveMatchResult {
@@ -107,6 +119,7 @@ export async function runLiveMatch(
   let cacheHits = 0;
   let cacheMisses = 0;
   let llmBatches = 0;
+  let llmUsage: LlmUsage = { ...ZERO_USAGE };
 
   if (set.canonicals.length > 0) {
     await persistCanonicalBatch(supabase, items);
@@ -134,6 +147,7 @@ export async function runLiveMatch(
         (b) => runBatchReview(prepareLlmBatchReviewInput(projectedAll, b), opts.model),
         opts.concurrency ?? 5
       );
+      llmUsage = sumUsage(outs.map((o) => o.usage));
       // Map synthetic canonical_id → hash for fan + cache.
       const hashBySyntheticId = new Map(set.canonicals.map((c) => [c.canonical_id, c.canonical_hash]));
       const toCache: CanonicalVerdict[] = [];
@@ -184,6 +198,7 @@ export async function runLiveMatch(
     )
   );
 
+  const model = opts.model ?? DEFAULT_MODEL;
   return {
     results,
     removed: removedDet.map((d) => ({ nct_id: d.nct_id, reasons: d.hard_exclusions.map((h) => `${h.criterion_id}: ${h.reason ?? ""}`) })),
@@ -195,6 +210,9 @@ export async function runLiveMatch(
       cache_hits: cacheHits,
       cache_misses: cacheMisses,
       llm_batches: llmBatches,
+      llm_usage: llmUsage,
+      cost_usd: estimateCost(llmUsage, model),
+      model,
     },
   };
 }

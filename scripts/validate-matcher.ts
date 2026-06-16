@@ -56,6 +56,13 @@ async function main() {
   }).profiles;
   const labels = (JSON.parse(readFileSync(resolve(process.cwd(), "evals/fixtures/layered-validation.json"), "utf8")) as { entries: LabelEntry[] }).entries ?? [];
 
+  // Flags: --gate (write JSON + threshold exit code), --llm --sample=N (cost-per-match).
+  const argv = process.argv.slice(2);
+  const GATE = argv.includes("--gate");
+  const WITH_LLM = argv.includes("--llm");
+  const sampleArg = argv.find((a) => a.startsWith("--sample="));
+  const SAMPLE = sampleArg ? Math.max(1, parseInt(sampleArg.split("=")[1], 10) || profiles.length) : profiles.length;
+
   // Accumulators.
   let shouldKeep = 0, falseExcl = 0;
   let goldTotal = 0, recall50 = 0, recall20 = 0;
@@ -83,7 +90,8 @@ async function main() {
     }
 
     // Label-driven metrics.
-    let pFalse = 0, pKeep = 0, pGold = goldNcts.size, pR50 = 0, pR20 = 0;
+    const pGold = goldNcts.size;
+    let pFalse = 0, pKeep = 0, pR50 = 0, pR20 = 0;
     for (const l of labels.filter((e) => e.profile_id === profile.profile_id)) {
       if (l.label !== "non_match") {
         shouldKeep++; pKeep++;
@@ -102,6 +110,24 @@ async function main() {
     perProfile.push(`| ${profile.label} | ${cand.length} | ${out.stats.trials_retained} | ${pKeep} | ${pFalse} | ${pGold} | ${pR50}/${pR20} |`);
   }
 
+  // Cost-per-match (opt-in, LLM path over a sample). Kept separate from the
+  // deterministic metrics above so those stay free + reproducible.
+  let costLine = "";
+  if (WITH_LLM) {
+    const costs: number[] = [];
+    for (const profile of profiles.slice(0, SAMPLE)) {
+      const facts = normalizePatientProfile(profile);
+      const cand = trials.filter((t) => isCandidate(t.trial, facts));
+      const out = await runLayeredPilot(cand, facts, { llm: true });
+      costs.push(out.stats.llm_cost_usd ?? 0);
+    }
+    costs.sort((a, b) => a - b);
+    const avg = costs.reduce((a, b) => a + b, 0) / costs.length;
+    const q = (p: number) => costs[Math.min(costs.length - 1, Math.floor(p * costs.length))];
+    costLine = `avg $${avg.toFixed(4)} · p50 $${q(0.5).toFixed(4)} · p95 $${q(0.95).toFixed(4)} (n=${costs.length}, model claude-sonnet-4-6)`;
+    console.log(`  cost per match       : ${costLine}`);
+  }
+
   // Dashboard.
   const md: string[] = [];
   md.push(`# Matcher Validation Dashboard`, "");
@@ -114,6 +140,7 @@ async function main() {
   md.push(`| Precision@10 | ${pctCI(p10Num, p10Den)} | improves over baseline |`);
   md.push(`| Unknown-data rate | ${pctCI(critUnknown, critTotal)} | decreases as intake improves |`);
   md.push(`| Explanation completeness | ${pctCI(exclWithEvidence, exclTotal)} | 100% (exclusions cite criterion + source) |`);
+  if (costLine) md.push(`| **Cost per match (LLM path)** | ${costLine} | minimize per quality |`);
   md.push("", `## Per patient`, "");
   md.push(`| Patient | Candidates | Kept | should-keep labeled | false-excl | gold | recall@50/@20 |`, `|---|---|---|---|---|---|---|`);
   md.push(...perProfile);
@@ -127,6 +154,44 @@ async function main() {
   console.log(`  unknown-data rate    : ${pctCI(critUnknown, critTotal)}`);
   console.log(`  explanation complete : ${pctCI(exclWithEvidence, exclTotal)}`);
   if (labels.length === 0) console.log(`\n  (0 labels — recall/precision/false-exclusion activate once you label trials.)`);
+
+  // Gate: write machine-readable metrics + fail CI on regressions. Thresholds use
+  // POINT estimates (the gold set is small, so Wilson CI bounds are loose). They
+  // sit below the current baseline so the gate is green now and catches drops.
+  if (GATE) {
+    const recall50pt = goldTotal ? recall50 / goldTotal : 1;
+    const recall20pt = goldTotal ? recall20 / goldTotal : 1;
+    const explComplete = exclTotal ? exclWithEvidence / exclTotal : 1;
+    const THRESHOLDS = { max_false_exclusions: 0, min_recall_at_50: 0.9, min_explanation_completeness: 1 };
+    const checks = [
+      { name: "false_exclusions == 0 (safety)", pass: falseExcl <= THRESHOLDS.max_false_exclusions, value: `${falseExcl}/${shouldKeep}` },
+      { name: "recall@50 >= 90%", pass: recall50pt >= THRESHOLDS.min_recall_at_50, value: `${(recall50pt * 100).toFixed(1)}%` },
+      { name: "explanation completeness == 100%", pass: explComplete >= THRESHOLDS.min_explanation_completeness, value: exclTotal ? `${(explComplete * 100).toFixed(1)}%` : "n/a (0 exclusions)" },
+    ];
+    const failed = checks.filter((c) => !c.pass);
+    const report = {
+      generated_by: "scripts/validate-matcher.ts --gate",
+      labels: labels.length,
+      metrics: {
+        false_exclusions: falseExcl, should_keep: shouldKeep,
+        recall_at_50: recall50pt, recall_at_20: recall20pt, gold_total: goldTotal,
+        precision_at_10: p10Den ? p10Num / p10Den : null,
+        unknown_data_rate: critTotal ? critUnknown / critTotal : null,
+        explanation_completeness: exclTotal ? explComplete : null,
+      },
+      thresholds: THRESHOLDS,
+      checks,
+      passed: failed.length === 0,
+    };
+    writeFileSync(resolve(process.cwd(), "evals/reports/validation.json"), JSON.stringify(report, null, 2));
+    console.log(`\nGate (→ evals/reports/validation.json):`);
+    for (const c of checks) console.log(`  ${c.pass ? "✓" : "✗"} ${c.name}  [${c.value}]`);
+    if (failed.length > 0) {
+      console.error(`\nGATE FAILED: ${failed.map((c) => c.name).join("; ")}`);
+      process.exit(1);
+    }
+    console.log(`\nGate PASSED.`);
+  }
 }
 
 main().catch((e) => {

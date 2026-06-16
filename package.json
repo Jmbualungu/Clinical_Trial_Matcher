@@ -14,6 +14,8 @@
     "compare:adaptive": "tsx scripts/compare-adaptive-vs-holistic.ts",
     "test:layered": "tsx scripts/test-layered-matcher.ts",
     "validate:matcher": "tsx scripts/validate-matcher.ts",
+    "gold:build": "tsx scripts/build-gold-set.ts",
+    "eval:gate": "tsx scripts/validate-matcher.ts --gate",
     "test:aact": "tsx scripts/test-aact-connection.ts",
     "extract:criteria": "tsx scripts/import/extract-criteria-batch.ts",
     "dedup:criteria": "tsx scripts/import/dedup-batch.ts",

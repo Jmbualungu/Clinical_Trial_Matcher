@@ -1,4 +1,1903 @@
 {
-  "_instructions": "Hand-labeled validation set (spec §Phase 5). Each entry links a patient profile_id (from layered-patients.json) to a trial nct_id with a human label. `gold_match: true` marks a trial that SHOULD appear as a match for that patient (used for recall@K / precision@10); `should_keep` (label != non_match) means the trial must NOT be hard-excluded (used for the safety-critical false-exclusion rate). Aim for the §10.2 mix (~20 match / 20 non_match / 20 ambiguous / 10 random). Ships EMPTY — `npm run validate:matcher` reports 'N labeled' honestly and computes only over present rows.",
-  "entries": []
+  "_instructions": "Machine-seeded relevance gold set (source: llm-seed-v0). gold_match drives recall@K / precision@10; label != non_match means the trial must NOT be hard-excluded (false-exclusion metric). These are MACHINE-PROPOSED v0 labels — review/correct in docs/eval/GOLD_SET_REVIEW.md, then bump source as you verify. Regenerate with `npm run gold:build`.",
+  "_meta": {
+    "judge_model": "claude-sonnet-4-6",
+    "generated_by": "scripts/build-gold-set.ts",
+    "profiles": 3,
+    "trials": 70,
+    "entries": 210,
+    "est_cost_usd": 0.2347
+  },
+  "entries": [
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT04546126",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Radiotracer imaging in normal subjects; not hypertension trial"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05963126",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Resistant and non-resistant hypertension study; patient fits"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT04033614",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Abdominal compartment syndrome; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06152614",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "HTN with systolic BP ≥140; cognitive decline prevention; patient fits age/BP"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05286814",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Metastatic colorectal/cancer trial; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06518915",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Resistant hypertension device trial; patient fits condition and BP criteria"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07465549",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Uncontrolled hypertension management trial; patient fits"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06952348",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Requires overweight/obesity (BMI 27-40); patient BMI unknown but metabolic disease focus"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07228221",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Open angle glaucoma; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT04675216",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Intracranial pressure/posterior fossa pathology; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06475781",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Group 3 pulmonary hypertension/ILD; different disease"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06871293",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Long COVID-19 rehabilitation; patient has no COVID history stated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07586826",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Chemotherapy-induced thrombocytopenia in cancer patients; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT04362826",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer probiotic study; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05900206",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "HER2-positive breast cancer; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05076760",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Advanced solid tumors oncology trial; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05322460",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer survivors QOL; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06693024",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "HER2-positive breast cancer adjuvant therapy; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07233499",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "HER2-positive breast cancer cardiotoxicity; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06993714",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer reconstruction; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07009093",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Young women breast cancer app; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06643585",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer adjuvant trial; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05032768",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Radiation dermatitis in breast cancer; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06895291",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Lymphoma whole body MRI; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT00001238",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Von Hippel-Lindau/renal cancer; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07171905",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL disease CAIX imaging; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05424016",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL CNS hemangioblastoma propranolol trial; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07405164",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL/solid tumor belzutifan extension; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05955014",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Von Hippel-Lindau disease registry; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT03050268",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Childhood cancer predisposition genetics; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07167329",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL syndrome belzutifan study; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT04924075",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Pheochromocytoma/VHL tumors; unrelated to essential HTN"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06553339",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL/renal cell carcinoma; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06573723",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Rare diseases registry; not hypertension-focused"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT02420067",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL endolymphatic sac tumors; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT01496625",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Retinal diseases biorepository; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07557225",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "CAIX PET imaging for tumors; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT04074135",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL pancreatic neuroendocrine tumors; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06523582",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Neuroendocrine neoplasms genetics; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06194669",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL renal cell carcinoma mechanisms; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT03749980",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Von Hippel-Lindau natural history; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06801834",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Extensive stage small cell lung cancer; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06945484",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "NSCLC exercise intervention; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06627738",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Non-small cell lung cancer radiotherapy; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05557552",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Stage III NSCLC chemo-immunotherapy; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06196008",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Lung cancer perioperative exercise; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06221800",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Metastatic NSCLC gut microbiome; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06846411",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes treatment; patient HbA1c 5.6% not diabetic"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07140848",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Prediabetes DPP intervention; patient HbA1c 5.6% borderline but trial is diabetes-focused"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06647550",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes mellitus drug trial; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06319716",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes Chinese American; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07223333",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Healthy volunteers T2D drug PK; not hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05142189",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "NSCLC immunotherapy phase 1; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06574035",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes males only study; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06562907",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Healthy volunteers weight management PK; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06893055",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease exercise; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06074614",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease breathing; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07151378",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease levodopa therapy; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07606547",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease dysphagia; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07359716",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease VR therapy; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06092125",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Neurological disorders PET/MR; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT04165798",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Stage IV NSCLC umbrella study; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT00595491",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Allergic asthma allergen challenge; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07328035",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Severe asthma remission study; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07453615",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Children skin prick testing anxiety; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT06785272",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Pediatric acute asthma magnesium trial; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT04898283",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Allergic rhinitis immunotherapy; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT05572177",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Asthma adolescent mHealth; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT04331353",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Childhood asthma allergen reduction; unrelated"
+    },
+    {
+      "profile_id": "p_htn",
+      "nct_id": "NCT07620691",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Asthma/cardiorespiratory golfers wildfire; unrelated to hypertension"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT04546126",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Healthy volunteer radiotracer study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05963126",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Hypertension/renal function study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT04033614",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Abdominal compartment syndrome study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06152614",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Cognitive decline/hypertension prevention, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05286814",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Colorectal/cholangiocarcinoma/adrenocortical cancer, not breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06518915",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Resistant hypertension device trial, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07465549",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Hypertension management study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06952348",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Cardiometabolic risk/hypertension exercise, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07228221",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Glaucoma treatment study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT04675216",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Intracranial pressure study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06475781",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Pulmonary hypertension study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06871293",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Long COVID rehabilitation study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07586826",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Targets breast cancer patients with chemotherapy-induced thrombocytopenia"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT04362826",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer probiotic trial; female, age 48 within 18-65 range"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05900206",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Requires HER2-positive breast cancer; patient is HER2-negative"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05076760",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Requires TNBC or specific tumor types; patient is ER/PR-positive HER2-negative"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05322460",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Requires completion of active treatment >5 years prior; patient is active"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06693024",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Requires HER2-positive breast cancer; patient is HER2-negative"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07233499",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Requires HER2-positive breast cancer; patient is HER2-negative"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06993714",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer reconstruction trial; female patient with breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07009093",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Age limit ≤45; patient is 48 years old"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06643585",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer phase 3 trial; patient age 48 within 18-75 range"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05032768",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer radiation dermatitis study; female breast cancer patient"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06895291",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Lymphoma/oncology imaging study, not breast cancer focused"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT00001238",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL/renal/urologic malignancy study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07171905",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Von Hippel-Lindau disease study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05424016",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL hemangioblastoma study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07405164",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL/belzutifan extension study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05955014",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL disease natural history study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT03050268",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Childhood cancer predisposition/leukemia study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07167329",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL syndrome belzutifan study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT04924075",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Pheochromocytoma/VHL/pNET study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06553339",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL/clear cell RCC study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06573723",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Rare diseases registry, not breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT02420067",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL endolymphatic sac tumor study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT01496625",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Retinal disease biorepository, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07557225",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "CAIX PET imaging for RCC/VHL tumors, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT04074135",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL pancreatic neuroendocrine tumor study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06523582",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Neuroendocrine neoplasm genetic study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06194669",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL/renal cell carcinoma somatic mutation study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT03749980",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL disease natural history study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06801834",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Small cell lung cancer study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06945484",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "NSCLC exercise intervention study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06627738",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Stage III NSCLC radiochemotherapy study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05557552",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Stage III NSCLC chemo-immunotherapy study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06196008",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Lung cancer perioperative exercise study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06221800",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Metastatic NSCLC microbiome study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06846411",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes glucose management study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07140848",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Prediabetes prevention study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06647550",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes drug study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06319716",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes management study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07223333",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes healthy volunteer study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05142189",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "NSCLC immunotherapy study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06574035",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes male-only study; patient is female with breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06562907",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Weight management/GLP-1 pharmacokinetics study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06893055",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease exercise study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06074614",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease breathing study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07151378",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease levodopa therapy, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07606547",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease swallowing study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07359716",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease physical therapy, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06092125",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Neurological disorders PET/MR imaging, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT04165798",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Stage IV NSCLC pembrolizumab study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT00595491",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Allergic asthma allergen challenge study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07328035",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Severe asthma remission study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07453615",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Pediatric skin prick test anxiety study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT06785272",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Pediatric acute asthma magnesium trial, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT04898283",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Allergic rhinitis immunotherapy study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT05572177",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Adolescent asthma mHealth study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT04331353",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Pediatric asthma allergen reduction study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_breast",
+      "nct_id": "NCT07620691",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Asthma/wildfire cardiorespiratory study, unrelated to breast cancer"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT04546126",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Normal volunteers study for adrenal imaging; patient has active disease"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05963126",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Hypertension study; unrelated to VHL disease"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT04033614",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Abdominal compartment syndrome; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06152614",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Cognitive decline/HTN in Black adults; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05286814",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Colorectal/cholangiocarcinoma/adrenocortical cancer; not VHL-related"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06518915",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Resistant hypertension device trial; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07465549",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Hypertension management; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06952348",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Cardiometabolic risk/hypertension study; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07228221",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Glaucoma trial; unrelated to VHL disease"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT04675216",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Posterior fossa ICP in trauma/ischemia; not VHL hemangioblastoma study"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06475781",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Pulmonary hypertension-ILD; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06871293",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Long COVID rehabilitation; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07586826",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Chemotherapy-induced thrombocytopenia in gynecologic/breast/lung cancers"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT04362826",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer probiotic study; wrong disease and sex"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05900206",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "HER2-positive breast cancer; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05076760",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Solid tumor oncolytic virus; does not target VHL-associated tumors"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05322460",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer survivors QoL; wrong disease and sex"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06693024",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "HER2-positive breast cancer adjuvant therapy; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07233499",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "HER2-positive breast cancer cardiotoxicity; wrong disease"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06993714",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer reconstruction; wrong disease and sex"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07009093",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Breast cancer mobile app; wrong disease and sex"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06643585",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "HER2-positive early breast cancer; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05032768",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Radiation dermatitis in breast cancer; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06895291",
+      "label": "ambiguous",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Whole body MRI in oncology; could include VHL tumors but primarily lymphoma"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT00001238",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL disease natural history study; directly targets patient's condition"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07171905",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "CAIX diagnostic study in VHL disease; directly relevant"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05424016",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Propranolol for CNS hemangioblastomas in VHL; patient has CNS hemangioblastoma"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07405164",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Belzutifan extension study for VHL-related neoplasms; directly relevant"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05955014",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL disease natural history data collection; patient qualifies"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT03050268",
+      "label": "ambiguous",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Cancer predisposition genetics study; may include VHL but focused on childhood"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07167329",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Belzutifan real-world study in VHL; patient age 35 meets ≥14 criteria"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT04924075",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Belzutifan for pheochromocytoma/VHL; patient has pheo and VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06553339",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "HIF-2α inhibitor for VHL-associated tumors/ccRCC; patient matches"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06573723",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Rare disease registry including VHL; patient qualifies"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT02420067",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Endolymphatic sac tumor screening in VHL patients; directly relevant"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT01496625",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Retinal disease biorepository; not VHL-specific"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07557225",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "CAIX PET imaging for ccRCC/VHL tumors; patient has VHL with RCC"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT04074135",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL pancreatic neuroendocrine tumor study; patient has VHL disease"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06523582",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Genetic study of NETs including pheochromocytoma; patient has pheo and VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06194669",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL disease kidney tumor study; patient has VHL with RCC"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT03749980",
+      "label": "match",
+      "gold_match": true,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "VHL natural history study; all VHL patients eligible"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06801834",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Small cell lung cancer; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06945484",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Stage II-III NSCLC exercise study; wrong disease"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06627738",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Locally advanced NSCLC radiotherapy; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05557552",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Stage III NSCLC chemo-immunotherapy; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06196008",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Older adults with lung cancer; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06221800",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Metastatic NSCLC microbiome study; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06846411",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes medication trial; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07140848",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Prediabetes prevention; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06647550",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes drug trial; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06319716",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes management in Chinese Americans; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07223333",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Healthy volunteers type 2 diabetes drug; patient has VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05142189",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "NSCLC immunotherapy trial; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06574035",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Type 2 diabetes in Black males; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06562907",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Healthy volunteers weight management pharmacokinetics; not VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06893055",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease exercise trial; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06074614",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease breathing study; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07151378",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease levodopa therapy; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07606547",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease swallowing therapy; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07359716",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Parkinson's disease physical therapy; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06092125",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Neurological disorders PET/MR imaging; not VHL-specific"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT04165798",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Stage IV NSCLC pembrolizumab umbrella study; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT00595491",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Allergic asthma allergen challenge; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07328035",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Severe asthma remission study; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07453615",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Pediatric skin prick testing anxiety; wrong disease and age"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT06785272",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Acute asthma in children; wrong disease and age"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT04898283",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Allergic rhinitis immunotherapy; unrelated to VHL"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT05572177",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Adolescent asthma mHealth; wrong disease and age"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT04331353",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Childhood asthma allergen reduction; wrong disease and age"
+    },
+    {
+      "profile_id": "p_vhl",
+      "nct_id": "NCT07620691",
+      "label": "non_match",
+      "gold_match": false,
+      "source": "llm-seed-v0",
+      "model": "claude-sonnet-4-6",
+      "rationale": "Cardiorespiratory health of golfers; unrelated to VHL"
+    }
+  ]
 }

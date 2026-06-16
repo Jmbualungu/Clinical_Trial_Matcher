@@ -36,12 +36,12 @@ jobs:
         run: npm run build
 
   eval-gates:
-    # Score the committed results.raw.json fixture against the launch gates
-    # so PRs that regress safety can't merge. The expensive `eval:run` step
-    # (live retrieval + Anthropic) runs separately via workflow_dispatch.
+    # Deterministic matcher eval gate: runs the matcher (llm:false) over the
+    # committed gold set and fails the PR on safety/recall regressions. Free and
+    # reproducible — no LLM/DB. The LLM cost-per-match pass runs manually
+    # (`npm run validate:matcher -- --llm`); gold-set reseeding via `npm run gold:build`.
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    if: hashFiles('evals/reports/results.raw.json') != ''
 
     steps:
       - uses: actions/checkout@v4
@@ -50,20 +50,7 @@ jobs:
           node-version: "20"
           cache: "npm"
       - run: npm ci
-      - name: Score evals
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: npm run eval:score
-      - name: Enforce safety launch gates
-        run: |
-          node -e "
-            const r = require('./evals/reports/report.json');
-            const fail = [];
-            if (r.launch_gates.critical_exclusion_safety === 'FAIL') fail.push('critical_exclusion_safety');
-            if (r.launch_gates.explanation_auto === 'FAIL') fail.push('explanation_auto');
-            if (fail.length) {
-              console.error('Safety gates failed:', fail.join(', '));
-              process.exit(1);
-            }
-            console.log('Safety gates PASS.');
-          "
+      - name: Unit tests (layered engine)
+        run: npm run test:layered
+      - name: Matcher eval gate
+        run: npm run eval:gate

@@ -31,6 +31,7 @@ function getSupabase(): SupabaseClient {
   return createClient(url, key);
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Supabase query-builder transform; its concrete generic type is internal/unstable to name here
 async function countRows(supabase: SupabaseClient, table: string, filter?: (q: any) => any): Promise<number> {
   let q = supabase.from(table).select("*", { count: "exact", head: true });
   if (filter) q = filter(q);
