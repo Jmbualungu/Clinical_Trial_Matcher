@@ -10,16 +10,23 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 
-// The three patient archetypes + distractors so the matcher must discriminate.
+// One condition per synthetic patient profile (plus the rare archetype), so the
+// gold set spans common / cancer / rare and the matcher must discriminate across
+// a realistic mix. Aligned with the condition-synonym map + layered-patients.json.
 const CONDITIONS: { cond: string; n: number }[] = [
-  { cond: "hypertension", n: 12 },        // common
-  { cond: "breast cancer", n: 12 },       // cancer
-  { cond: "von hippel-lindau", n: 20 },   // rare (≈17 recruiting; grab all)
-  // distractors
-  { cond: "lung cancer", n: 8 },
-  { cond: "type 2 diabetes", n: 8 },
-  { cond: "parkinson disease", n: 8 },
-  { cond: "asthma", n: 8 },
+  { cond: "hypertension", n: 15 },
+  { cond: "breast cancer", n: 18 },
+  { cond: "von hippel-lindau", n: 20 },        // rare (grab ~all recruiting)
+  { cond: "non-small cell lung cancer", n: 16 },
+  { cond: "prostate cancer", n: 15 },
+  { cond: "ovarian cancer", n: 15 },
+  { cond: "type 2 diabetes", n: 15 },
+  { cond: "parkinson disease", n: 12 },
+  { cond: "multiple sclerosis", n: 12 },
+  { cond: "chronic kidney disease", n: 14 },
+  { cond: "heart failure", n: 14 },
+  { cond: "asthma", n: 12 },
+  { cond: "major depressive disorder", n: 12 },
 ];
 
 interface DemoTrial {

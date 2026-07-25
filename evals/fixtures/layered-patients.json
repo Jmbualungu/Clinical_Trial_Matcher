@@ -1,133 +1,226 @@
 {
-  "_comment": "Three mock patients across disease archetypes (common / cancer / rare) for the matcher demo. Shape = PatientFormInput. Enriched with comorbidities, current medications, and vitals/ECOG/labs so the LLM can resolve criteria the trials actually gate on.",
+  "_comment": "Synthetic patients across disease archetypes (common / cancer / rare) for the matcher eval. Shape = PatientFormInput. Enriched with comorbidities, current medications, biomarkers, and vitals/ECOG/labs so the matcher can resolve criteria the trials gate on. One profile per fetched condition in scripts/fetch-demo-trials.ts.",
   "profiles": [
     {
       "profile_id": "p_htn",
-      "label": "Common \u2014 Hypertension, 62F",
+      "label": "Common — Hypertension, 62F",
       "age": 62,
       "sex": "female",
       "pregnant": false,
-      "conditions": [
-        "hypertension"
-      ],
+      "conditions": ["hypertension"],
       "condition_stage": "resistant",
-      "comorbidities": [
-        "hyperlipidemia",
-        "obstructive sleep apnea"
-      ],
+      "comorbidities": ["hyperlipidemia", "obstructive sleep apnea"],
       "biomarkers": {},
       "prior_treatments": [],
-      "medications": [
-        "lisinopril",
-        "amlodipine",
-        "hydrochlorothiazide"
-      ],
-      "labs": {
-        "systolic_bp": 152,
-        "diastolic_bp": 94,
-        "creatinine_clearance": 72,
-        "eGFR": 68,
-        "platelets": 240000,
-        "potassium": 4.3,
-        "HbA1c": 5.6,
-        "hemoglobin": 13.1,
-        "ECOG": 0
-      },
-      "location": {
-        "city": "Atlanta",
-        "state": "GA",
-        "zip": "30303",
-        "lat": 33.749,
-        "lng": -84.388
-      },
+      "medications": ["lisinopril", "amlodipine", "hydrochlorothiazide"],
+      "labs": { "systolic_bp": 152, "diastolic_bp": 94, "creatinine_clearance": 72, "eGFR": 68, "platelets": 240000, "potassium": 4.3, "HbA1c": 5.6, "hemoglobin": 13.1, "ECOG": 0 },
+      "location": { "city": "Atlanta", "state": "GA", "zip": "30303", "lat": 33.749, "lng": -84.388 },
       "travel_radius_miles": 50,
-      "preferences": {
-        "remote_visits_ok": true
-      }
+      "preferences": { "remote_visits_ok": true }
     },
     {
       "profile_id": "p_breast",
-      "label": "Cancer \u2014 Breast cancer, 48F, HER2-negative",
+      "label": "Cancer — Breast cancer, 48F, HER2-negative",
       "age": 48,
       "sex": "female",
       "pregnant": false,
-      "conditions": [
-        "breast cancer"
-      ],
+      "conditions": ["breast cancer"],
       "condition_stage": "II",
-      "comorbidities": [
-        "hypothyroidism"
-      ],
-      "biomarkers": {
-        "HER2": "negative",
-        "ER": "positive",
-        "PR": "positive"
-      },
-      "prior_treatments": [
-        "doxorubicin",
-        "cyclophosphamide"
-      ],
-      "medications": [
-        "levothyroxine"
-      ],
-      "labs": {
-        "ANC": 2100,
-        "platelets": 230000,
-        "AST": 24,
-        "ALT": 27,
-        "creatinine_clearance": 88,
-        "LVEF": 62,
-        "ECOG": 0,
-        "hemoglobin": 12.4
-      },
-      "location": {
-        "city": "Chicago",
-        "state": "IL",
-        "zip": "60611",
-        "lat": 41.878,
-        "lng": -87.629
-      },
+      "comorbidities": ["hypothyroidism"],
+      "biomarkers": { "HER2": "negative", "ER": "positive", "PR": "positive" },
+      "prior_treatments": ["doxorubicin", "cyclophosphamide"],
+      "medications": ["levothyroxine"],
+      "labs": { "ANC": 2100, "platelets": 230000, "AST": 24, "ALT": 27, "creatinine_clearance": 88, "LVEF": 62, "ECOG": 0, "hemoglobin": 12.4 },
+      "location": { "city": "Chicago", "state": "IL", "zip": "60611", "lat": 41.878, "lng": -87.629 },
       "travel_radius_miles": 100,
       "preferences": {}
     },
     {
       "profile_id": "p_vhl",
-      "label": "Rare \u2014 Von Hippel-Lindau, 35M",
+      "label": "Rare — Von Hippel-Lindau, 35M",
       "age": 35,
       "sex": "male",
       "pregnant": false,
-      "conditions": [
-        "von hippel-lindau disease"
-      ],
+      "conditions": ["von hippel-lindau disease"],
       "condition_stage": null,
-      "comorbidities": [
-        "renal cell carcinoma",
-        "pheochromocytoma",
-        "CNS hemangioblastoma"
-      ],
-      "biomarkers": {
-        "VHL": "germline mutation"
-      },
-      "prior_treatments": [
-        "partial nephrectomy"
-      ],
+      "comorbidities": ["renal cell carcinoma", "pheochromocytoma", "CNS hemangioblastoma"],
+      "biomarkers": { "VHL": "germline mutation" },
+      "prior_treatments": ["partial nephrectomy"],
       "medications": [],
-      "labs": {
-        "creatinine_clearance": 80,
-        "hemoglobin": 14.2,
-        "ECOG": 1
-      },
-      "location": {
-        "city": "Boston",
-        "state": "MA",
-        "zip": "02114",
-        "lat": 42.36,
-        "lng": -71.058
-      },
+      "labs": { "creatinine_clearance": 80, "hemoglobin": 14.2, "ECOG": 1 },
+      "location": { "city": "Boston", "state": "MA", "zip": "02114", "lat": 42.36, "lng": -71.058 },
       "travel_radius_miles": 250,
-      "preferences": {
-        "remote_visits_ok": false
-      }
+      "preferences": { "remote_visits_ok": false }
+    },
+    {
+      "profile_id": "p_nsclc",
+      "label": "Cancer — NSCLC, 64M, EGFR-mutated, metastatic",
+      "age": 64,
+      "sex": "male",
+      "pregnant": false,
+      "conditions": ["non-small cell lung cancer"],
+      "condition_stage": "metastatic",
+      "comorbidities": ["COPD"],
+      "biomarkers": { "EGFR": "positive", "ALK": "negative", "PDL1": "negative" },
+      "prior_treatments": ["osimertinib"],
+      "medications": ["tiotropium"],
+      "labs": { "ANC": 3200, "platelets": 260000, "AST": 30, "ALT": 28, "creatinine_clearance": 76, "hemoglobin": 12.8, "ECOG": 1 },
+      "location": { "city": "Houston", "state": "TX", "zip": "77030", "lat": 29.71, "lng": -95.4 },
+      "travel_radius_miles": 150,
+      "preferences": {}
+    },
+    {
+      "profile_id": "p_prostate",
+      "label": "Cancer — Prostate cancer, 70M, metastatic CRPC",
+      "age": 70,
+      "sex": "male",
+      "pregnant": false,
+      "conditions": ["prostate cancer"],
+      "condition_stage": "metastatic",
+      "comorbidities": ["hypertension", "coronary artery disease"],
+      "biomarkers": { "BRCA": "negative" },
+      "prior_treatments": ["leuprolide", "abiraterone"],
+      "medications": ["metoprolol", "atorvastatin"],
+      "labs": { "ANC": 3800, "platelets": 210000, "AST": 22, "ALT": 20, "creatinine_clearance": 70, "hemoglobin": 12.1, "ECOG": 1 },
+      "location": { "city": "Phoenix", "state": "AZ", "zip": "85054", "lat": 33.66, "lng": -111.96 },
+      "travel_radius_miles": 100,
+      "preferences": { "remote_visits_ok": true }
+    },
+    {
+      "profile_id": "p_ovarian",
+      "label": "Cancer — Ovarian cancer, 58F, BRCA+, stage III",
+      "age": 58,
+      "sex": "female",
+      "pregnant": false,
+      "conditions": ["ovarian cancer"],
+      "condition_stage": "III",
+      "comorbidities": [],
+      "biomarkers": { "BRCA": "positive" },
+      "prior_treatments": ["carboplatin", "paclitaxel"],
+      "medications": [],
+      "labs": { "ANC": 2400, "platelets": 180000, "AST": 26, "ALT": 25, "creatinine_clearance": 82, "hemoglobin": 11.6, "ECOG": 1 },
+      "location": { "city": "Philadelphia", "state": "PA", "zip": "19104", "lat": 39.95, "lng": -75.19 },
+      "travel_radius_miles": 120,
+      "preferences": {}
+    },
+    {
+      "profile_id": "p_t2d",
+      "label": "Common — Type 2 diabetes, 55F, HbA1c 8.2",
+      "age": 55,
+      "sex": "female",
+      "pregnant": false,
+      "conditions": ["type 2 diabetes"],
+      "condition_stage": null,
+      "comorbidities": ["obesity", "hypertension"],
+      "biomarkers": {},
+      "prior_treatments": [],
+      "medications": ["metformin", "empagliflozin"],
+      "labs": { "HbA1c": 8.2, "eGFR": 78, "creatinine_clearance": 85, "systolic_bp": 138, "BMI": 33, "hemoglobin": 13.6, "ECOG": 0 },
+      "location": { "city": "Dallas", "state": "TX", "zip": "75201", "lat": 32.78, "lng": -96.8 },
+      "travel_radius_miles": 60,
+      "preferences": { "remote_visits_ok": true }
+    },
+    {
+      "profile_id": "p_parkinsons",
+      "label": "Neuro — Parkinson's disease, 67M",
+      "age": 67,
+      "sex": "male",
+      "pregnant": false,
+      "conditions": ["parkinson's disease"],
+      "condition_stage": null,
+      "comorbidities": ["depression"],
+      "biomarkers": {},
+      "prior_treatments": [],
+      "medications": ["carbidopa-levodopa", "pramipexole"],
+      "labs": { "creatinine_clearance": 74, "hemoglobin": 14.0, "ECOG": 1 },
+      "location": { "city": "Minneapolis", "state": "MN", "zip": "55455", "lat": 44.97, "lng": -93.23 },
+      "travel_radius_miles": 80,
+      "preferences": {}
+    },
+    {
+      "profile_id": "p_ms",
+      "label": "Neuro — Multiple sclerosis, 38F, relapsing-remitting",
+      "age": 38,
+      "sex": "female",
+      "pregnant": false,
+      "conditions": ["multiple sclerosis"],
+      "condition_stage": "relapsing-remitting",
+      "comorbidities": ["migraine"],
+      "biomarkers": {},
+      "prior_treatments": ["ocrelizumab"],
+      "medications": ["vitamin D"],
+      "labs": { "ANC": 2600, "platelets": 250000, "creatinine_clearance": 95, "hemoglobin": 13.2, "ECOG": 1 },
+      "location": { "city": "Denver", "state": "CO", "zip": "80045", "lat": 39.74, "lng": -104.84 },
+      "travel_radius_miles": 100,
+      "preferences": { "remote_visits_ok": true }
+    },
+    {
+      "profile_id": "p_ckd",
+      "label": "Renal — Chronic kidney disease, 60M, stage 3b",
+      "age": 60,
+      "sex": "male",
+      "pregnant": false,
+      "conditions": ["chronic kidney disease"],
+      "condition_stage": "3b",
+      "comorbidities": ["type 2 diabetes", "hypertension"],
+      "biomarkers": {},
+      "prior_treatments": [],
+      "medications": ["losartan", "metformin", "furosemide"],
+      "labs": { "eGFR": 38, "creatinine_clearance": 41, "creatinine": 2.0, "potassium": 4.8, "HbA1c": 7.4, "systolic_bp": 142, "hemoglobin": 11.2, "ECOG": 1 },
+      "location": { "city": "Cleveland", "state": "OH", "zip": "44195", "lat": 41.5, "lng": -81.62 },
+      "travel_radius_miles": 75,
+      "preferences": {}
+    },
+    {
+      "profile_id": "p_hf",
+      "label": "Cardiac — Heart failure, 66M, HFrEF (LVEF 32)",
+      "age": 66,
+      "sex": "male",
+      "pregnant": false,
+      "conditions": ["heart failure"],
+      "condition_stage": "NYHA III",
+      "comorbidities": ["hypertension", "atrial fibrillation"],
+      "biomarkers": {},
+      "prior_treatments": [],
+      "medications": ["sacubitril-valsartan", "carvedilol", "spironolactone", "empagliflozin"],
+      "labs": { "LVEF": 32, "eGFR": 58, "creatinine_clearance": 62, "potassium": 4.5, "systolic_bp": 118, "hemoglobin": 13.0, "ECOG": 2 },
+      "location": { "city": "Nashville", "state": "TN", "zip": "37232", "lat": 36.14, "lng": -86.8 },
+      "travel_radius_miles": 90,
+      "preferences": { "remote_visits_ok": true }
+    },
+    {
+      "profile_id": "p_asthma",
+      "label": "Pulmonary — Asthma, 29F, moderate-severe",
+      "age": 29,
+      "sex": "female",
+      "pregnant": false,
+      "conditions": ["asthma"],
+      "condition_stage": "moderate-severe",
+      "comorbidities": ["allergic rhinitis", "eczema"],
+      "biomarkers": {},
+      "prior_treatments": [],
+      "medications": ["fluticasone-salmeterol", "albuterol", "montelukast"],
+      "labs": { "hemoglobin": 13.4, "ECOG": 0 },
+      "location": { "city": "Seattle", "state": "WA", "zip": "98109", "lat": 47.62, "lng": -122.34 },
+      "travel_radius_miles": 50,
+      "preferences": { "remote_visits_ok": true }
+    },
+    {
+      "profile_id": "p_mdd",
+      "label": "Psych — Major depressive disorder, 42F",
+      "age": 42,
+      "sex": "female",
+      "pregnant": false,
+      "conditions": ["major depressive disorder"],
+      "condition_stage": "moderate",
+      "comorbidities": ["generalized anxiety disorder"],
+      "biomarkers": {},
+      "prior_treatments": ["sertraline", "bupropion"],
+      "medications": ["escitalopram"],
+      "labs": { "hemoglobin": 13.0, "ECOG": 0 },
+      "location": { "city": "Portland", "state": "OR", "zip": "97239", "lat": 45.5, "lng": -122.68 },
+      "travel_radius_miles": 60,
+      "preferences": { "remote_visits_ok": true }
     }
   ]
 }

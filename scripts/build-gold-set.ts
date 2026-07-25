@@ -102,31 +102,37 @@ async function main() {
   const entries: LabelEntry[] = [];
   const usages: LlmUsage[] = [];
 
+  // Chunk trials per profile so the judge's JSON output never truncates.
+  const CHUNK = 50;
+  const trialChunks: AppTrialRow[][] = [];
+  for (let i = 0; i < trials.length; i += CHUNK) trialChunks.push(trials.slice(i, i + CHUNK));
+
   for (const profile of profiles) {
-    const user = `PATIENT (${profile.profile_id} — ${profile.label}):\n${patientSummary(profile)}\n\nTRIALS (${trials.length}):\n${trials.map(trialBlurb).join("\n---\n")}`;
-    const { text, usage } = await llmCompleteWithUsage({
-      system: [{ text: SYSTEM, cache: true }],
-      messages: [{ role: "user", content: user }],
-      maxTokens: 6000,
-      model: JUDGE_MODEL,
-    });
-    usages.push(usage);
-    const judged = parseJudge(text);
     const counts = { match: 0, non_match: 0, ambiguous: 0 };
-    for (const j of judged) {
-      if (!trialById.has(j.nct_id)) continue;
-      entries.push({
-        profile_id: profile.profile_id,
-        nct_id: j.nct_id,
-        label: j.label,
-        gold_match: j.label === "match",
-        source: "llm-seed-v0",
+    for (const tchunk of trialChunks) {
+      const user = `PATIENT (${profile.profile_id} — ${profile.label}):\n${patientSummary(profile)}\n\nTRIALS (${tchunk.length}):\n${tchunk.map(trialBlurb).join("\n---\n")}`;
+      const { text, usage } = await llmCompleteWithUsage({
+        system: [{ text: SYSTEM, cache: true }],
+        messages: [{ role: "user", content: user }],
+        maxTokens: 4096,
         model: JUDGE_MODEL,
-        rationale: j.rationale,
       });
-      counts[j.label]++;
+      usages.push(usage);
+      for (const j of parseJudge(text)) {
+        if (!trialById.has(j.nct_id)) continue;
+        entries.push({
+          profile_id: profile.profile_id,
+          nct_id: j.nct_id,
+          label: j.label,
+          gold_match: j.label === "match",
+          source: "llm-seed-v0",
+          model: JUDGE_MODEL,
+          rationale: j.rationale,
+        });
+        counts[j.label]++;
+      }
     }
-    console.log(`  ${profile.profile_id}: ${judged.length} judged → ${counts.match} match / ${counts.ambiguous} ambiguous / ${counts.non_match} non_match`);
+    console.log(`  ${profile.profile_id}: → ${counts.match} match / ${counts.ambiguous} ambiguous / ${counts.non_match} non_match`);
   }
 
   const totalUsage = sumUsage(usages);
