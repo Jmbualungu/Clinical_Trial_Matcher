@@ -1,3 +1,5 @@
+> **Archived 2026-12. Retired.** This repository is an early clinical trial matcher prototype. It is kept read-only for history. Active work: [`Jmbualungu/cairava`](https://github.com/Jmbualungu/cairava) (see `docs/adr/0008-repository-topology.md`).
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
